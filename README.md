@@ -20,16 +20,17 @@ but a local server is closer to the real thing (relative paths, 404 page).
 1. Create a **public** repository named `<your-username>.github.io` (for example
    `Sega7654.github.io`). A repository with that exact name gives you the short URL
    `https://<your-username>.github.io`, which produces a smaller, easier-to-scan QR code.
-2. Push this folder to it:
+2. This folder is **already a Git repository with an initial commit**, so you only need to
+   rename the branch, add the remote and push:
 
    ```powershell
-   git init
-   git add .
-   git commit -m "Initial portfolio"
    git branch -M main
    git remote add origin https://github.com/<your-username>/<your-username>.github.io.git
    git push -u origin main
    ```
+
+   (`git init` and the first commit were already done for you; if you ever need to recreate them,
+   use `git init`, `git add .`, `git commit -m "Initial portfolio"`.)
 
 3. In the repository: **Settings -> Pages -> Build and deployment**, Source
    "Deploy from a branch", Branch `main`, folder `/ (root)`. Save.
