@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Spacecraft design for a mission to asteroid Psyche - Gleb Koykov</title>
+  <meta name="description" content="Master's thesis: heliocentric transfer optimisation with chemical and electric propulsion, spacecraft system design and 3D layout in Autodesk Inventor, and a plasma-thruster descent to the surface of asteroid (16) Psyche.">
+
+  <!-- TODO: replace USERNAME with your GitHub username once Pages is live -->
+  <link rel="canonical" href="https://USERNAME.github.io/projects/psyche-spacecraft.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Spacecraft design for a mission to asteroid Psyche">
+  <meta property="og:description" content="Trajectory optimisation, system design and 3D layout of a spacecraft mission to asteroid (16) Psyche.">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        Gleb Koykov
+        <small>Aerospace engineer</small>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <p class="eyebrow"><a href="../index.html#projects">&larr; All projects</a></p>
+        <h1>Spacecraft design for a mission to asteroid Psyche</h1>
+        <p class="lede">
+          Master's thesis: the transfer problem, the propulsion architecture and the 3D layout of a
+          spacecraft able to reach asteroid (16) Psyche and descend to its surface.
+        </p>
+
+        <dl class="meta">
+          <div>
+            <dt>Role</dt>
+            <dd>Spacecraft design and trajectory analysis (MSc thesis)</dd>
+          </div>
+          <div>
+            <dt>Context</dt>
+            <dd>Bauman Moscow State Technical University, MSc Aeronautics and Space</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Autodesk Inventor, numerical methods for optimal control</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Astrodynamics, optimal control, systems layout, electric propulsion</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="project-body">
+
+        <figure class="figure">
+          <div class="figure-ph" aria-hidden="true">Project image</div>
+          <figcaption>General view of the designed spacecraft.</figcaption>
+        </figure>
+
+        <h2>Objective</h2>
+        <p>
+          Design a spacecraft and its mission architecture for a flight from Earth to the main-belt
+          asteroid (16) Psyche, selecting a transfer that minimises the required propellant mass, and
+          develop the vehicle layout and systems around that choice.
+        </p>
+
+        <h2>My contribution</h2>
+        <ul class="plain-list">
+          <li>
+            Solved the heliocentric transfer with a chemical propulsion system by solving Lambert's
+            problem over a 1000-day launch window (01/01/2018 to 27/09/2020), with minimum transfer
+            mass as the selection criterion, and mapped the resulting trajectory solutions.
+          </li>
+          <li>
+            Analysed the same mission with an electric propulsion system, treating the engine as ideal
+            but constrained to a maximum thrust of 10 N, with ideal control in both direction and
+            magnitude.
+          </li>
+          <li>
+            Formulated and attempted to solve the flight differential-equation system with Pontryagin's
+            maximum principle and the parameter continuation method; when the full system did not
+            converge, produced simplified solutions for the same problem on a heliocentric flight to
+            Mercury using the Lagrange multiplier method.
+          </li>
+          <li>
+            Developed the spacecraft architecture and systems: structural layout, power supply,
+            communications, navigation, control and correction, and main propulsion, all modelled in
+            3D with Autodesk Inventor.
+          </li>
+          <li>
+            Designed the descent stage for the final approach from a circular orbit around Psyche to
+            the surface using a stationary plasma thruster, sizing the xenon and boost-gas masses,
+            tanks and the required power plant, and computing the descent trajectory under
+            constant engine operation.
+          </li>
+        </ul>
+
+        <h2>Approach</h2>
+        <p>
+          The work ran in two coupled loops. On the trajectory side, a Lambert solver scanned the
+          launch-date space for the chemical case, and an optimal-control formulation was used for the
+          low-thrust case. On the vehicle side, the resulting mass and power requirements drove the
+          subsystem design, which was then checked against the flight environment and the thermal and
+          power conditions near Psyche.
+        </p>
+
+        <h2>Results</h2>
+        <div class="figure-grid">
+          <figure class="figure">
+            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <figcaption>Alternative heliocentric transfer solutions from Earth to asteroid Psyche.</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <figcaption>Simplified low-thrust solution for a heliocentric flight to Mercury.</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <figcaption>Internal configuration and general view of the spacecraft.</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <figcaption>Descent trajectory from Psyche orbit to the surface.</figcaption>
+          </figure>
+        </div>
+        <p>
+          The deliverables were a ranked set of transfer solutions against the minimum-mass criterion,
+          a complete 3D layout of the spacecraft with its subsystems, and a sized electric-propulsion
+          descent stage with its trajectory.
+        </p>
+
+        <h2>Takeaways</h2>
+        <ul class="plain-list">
+          <li>
+            <strong>What worked:</strong> scanning the launch window with Lambert's problem gave a
+            clear, defensible baseline, and the systems layout stayed consistent with the mass and
+            power budgets coming out of the trajectory work.
+          </li>
+          <li>
+            <strong>Limits:</strong> the optimal-control system for the low-thrust case was not fully
+            solved to convergence &ndash; this is documented honestly, with a simplified problem solved
+            instead. The engine model was ideal, and the structure was not sized in detail.
+          </li>
+          <li>
+            <strong>Next:</strong> a better continuation and initial-guess strategy for the
+            Pontryagin system, a non-ideal thrust model, and a structural mass sizing loop coupled to
+            the trajectory solution.
+          </li>
+        </ul>
+
+        <nav class="pager" aria-label="Project navigation">
+          <a href="pipeline-shm.html">&larr; Automated FEA pipeline for pipe damage detection</a>
+          <a href="shaft-nonlinear.html">Non-linear vibration of a shaft&ndash;blisk rotor &rarr;</a>
+        </nav>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span data-year>2026</span> Gleb Koykov &middot; Lyon, France</p>
+      <p><a href="../index.html#contact">Get in touch</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Automated FEA pipeline for pipe damage detection - Gleb Koykov</title>
+  <meta name="description" content="Python and PyAnsys automation of Ansys SpaceClaim and Mechanical to build a parametric database of defective and defect-free pipes under torsion loading, for structural health monitoring.">
+
+  <!-- TODO: replace USERNAME with your GitHub username once Pages is live -->
+  <link rel="canonical" href="https://USERNAME.github.io/projects/pipeline-shm.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Automated FEA pipeline for pipe damage detection">
+  <meta property="og:description" content="Python and PyAnsys automation of Ansys SpaceClaim and Mechanical for a parametric pipe-damage database.">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        Gleb Koykov
+        <small>Aerospace engineer</small>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <p class="eyebrow"><a href="../index.html#projects">&larr; All projects</a></p>
+        <h1>Automated FEA pipeline for pipe damage detection</h1>
+        <p class="lede">
+          A Python program that drove Ansys SpaceClaim and Ansys Mechanical end to end, generating a
+          parametric database of pipe responses with and without defects under torsion loading.
+        </p>
+
+        <dl class="meta">
+          <div>
+            <dt>Role</dt>
+            <dd>Simulation and automation engineer (MSc project)</dd>
+          </div>
+          <div>
+            <dt>Context</dt>
+            <dd>École Centrale de Lyon, MSc Aeronautics and Space</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Python, PyAnsys, Ansys SpaceClaim, Ansys Mechanical</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Structural health monitoring, parametric FEA, data generation</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="project-body">
+
+        <figure class="figure">
+          <div class="figure-ph" aria-hidden="true">Project image</div>
+          <figcaption>Pipeline structural health monitoring configuration and the automated model loop.</figcaption>
+        </figure>
+
+        <h2>Objective</h2>
+        <p>
+          Structural health monitoring needs data: examples of how a structure responds when damage
+          is present, and what it looks like when it is not. Building those cases by hand in a
+          pre-processor does not scale, so the objective was to create a repeatable workflow that
+          produced a consistent database of pipe simulations, comparing defective and defect-free
+          pipes under torsion loading.
+        </p>
+
+        <h2>My contribution</h2>
+        <ul class="plain-list">
+          <li>
+            Wrote a Python program on top of the PyAnsys API that controlled the whole chain from
+            geometry to exported results, without manual interaction in the Ansys interface.
+          </li>
+          <li>
+            Generated two parametric CAD variants per case in SpaceClaim: a reference pipe and a pipe
+            with a defect, driven by geometry parameters.
+          </li>
+          <li>
+            Imported each model into Mechanical, applied the analysis parameters and torsion load
+            case, meshed, solved, and exported results from selected probe points on the pipe.
+          </li>
+          <li>
+            Implemented the case loop so that each iteration incremented the parameters, producing the
+            full database in one run.
+          </li>
+          <li>
+            Post-processed the exported data into amplitude comparisons between the cracked and
+            defect-free configurations.
+          </li>
+        </ul>
+
+        <h2>Approach</h2>
+        <p>
+          The workflow was built as a chain of explicit stages: parametric model generation and
+          preparation in SpaceClaim, model import into Mechanical, simulation with the current
+          parameter set, results export, post-processing, then increment <em>i &rarr; i+1</em> and
+          repeat. Keeping the stages separate made a single case debuggable while the rest of the
+          database continued to build.
+        </p>
+
+        <h2>Results</h2>
+        <div class="figure-grid">
+          <figure class="figure">
+            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <figcaption>Reference pipe model and pipe model containing a defect.</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <figcaption>Amplitude comparison between the pipe with and without a defect.</figcaption>
+          </figure>
+        </div>
+        <p>
+          The program produced a structured dataset of probe-point results across parameter cases,
+          ready to be used as training input for data-driven damage detection, together with the
+          amplitude response that highlights how the defect changes the torsional behaviour of the
+          pipe.
+        </p>
+
+        <h2>Takeaways</h2>
+        <ul class="plain-list">
+          <li>
+            <strong>What worked:</strong> automation removed the repetitive model rebuilds, so a
+            parameter sweep that would have taken days of clicks ran unattended and produced
+            reproducible cases.
+          </li>
+          <li>
+            <strong>Limits:</strong> the extracted features were probe-point responses rather than
+            full-field data, the defect geometry was idealised, and the models were not yet validated
+            against experimental measurements.
+          </li>
+          <li>
+            <strong>Next:</strong> enrich the feature set (modal indicators, frequency shifts), add a
+            mesh-convergence study, and validate the numerical trends on measured pipeline data.
+          </li>
+        </ul>
+
+        <nav class="pager" aria-label="Project navigation">
+          <a href="shaft-nonlinear.html">&larr; Non-linear vibration of a shaft&ndash;blisk rotor</a>
+          <a href="psyche-spacecraft.html">Spacecraft design for a mission to Psyche &rarr;</a>
+        </nav>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span data-year>2026</span> Gleb Koykov &middot; Lyon, France</p>
+      <p><a href="../index.html#contact">Get in touch</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

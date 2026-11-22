@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Non-linear vibration of a shaft-blisk rotor - Gleb Koykov</title>
+  <meta name="description" content="Research internship at LTDS: non-linear stator-rotor contact and squeeze-film damper models of a shaft with blisk, solved in MATLAB by time integration and compared with the harmonic balance method.">
+
+  <!-- TODO: replace USERNAME with your GitHub username once Pages is live -->
+  <link rel="canonical" href="https://USERNAME.github.io/projects/shaft-nonlinear.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Non-linear vibration of a shaft-blisk rotor">
+  <meta property="og:description" content="Non-linear rotor dynamics in MATLAB: stator-rotor contact, squeeze-film damper, time integration versus harmonic balance.">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        Gleb Koykov
+        <small>Aerospace engineer</small>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <p class="eyebrow"><a href="../index.html#projects">&larr; All projects</a></p>
+        <h1>Non-linear vibration of a shaft&ndash;blisk rotor</h1>
+        <p class="lede">
+          Research internship at the Laboratory of Tribology and Systems Dynamics (LTDS): how
+          stator&ndash;rotor contact and squeeze-film damper non-linearities change the forced response
+          of a shaft carrying a blisk.
+        </p>
+
+        <dl class="meta">
+          <div>
+            <dt>Role</dt>
+            <dd>Research intern, modelling and numerical simulation</dd>
+          </div>
+          <div>
+            <dt>Context</dt>
+            <dd>LTDS, École Centrale de Lyon (Jun. &ndash; Aug. 2024)</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>MATLAB, time integration, harmonic balance method</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Non-linear structural dynamics, rotor dynamics, frequency response</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="project-body">
+
+        <figure class="figure">
+          <div class="figure-ph" aria-hidden="true">Project image</div>
+          <figcaption>Shaft with blisk model and the non-linear contact and damper models applied to it.</figcaption>
+        </figure>
+
+        <h2>Objective</h2>
+        <p>
+          Linear rotor-dynamics models are fast but stop being valid once contact between stator and
+          rotor, or the behaviour of a squeeze-film damper, becomes significant. The objective was to
+          quantify how each of those non-linearities deforms the frequency response of a shaft with a
+          blisk, and to check which solution methods remain trustworthy.
+        </p>
+
+        <h2>My contribution</h2>
+        <ul class="plain-list">
+          <li>
+            Built the shaft-with-blisk model and studied several alternative non-linear formulations
+            of the problem in MATLAB.
+          </li>
+          <li>
+            Analysed stator&ndash;rotor interaction using two levels of fidelity: a radial contact
+            force only, and a full contact force with both radial and tangential components.
+          </li>
+          <li>
+            Modelled the squeeze-film damper non-linearity as a separate case and solved it with the
+            same tools.
+          </li>
+          <li>
+            Obtained the response using time integration, and compared it against Harmonic Balance
+            Method solutions and against the linear baseline.
+          </li>
+          <li>
+            Studied the sensitivity of the non-linear results to the initial conditions for the
+            stator&ndash;rotor interaction model.
+          </li>
+        </ul>
+
+        <h2>Approach</h2>
+        <p>
+          Each non-linearity was added to a common baseline model so the effect of one change could be
+          read directly on the frequency response function. Time integration was used as the reference
+          solver because it makes no assumption about the shape of the response; HBM was used as the
+          efficient alternative once periodicity could be assumed, which gave a cross-check between
+          two independent methods.
+        </p>
+
+        <h2>Results</h2>
+        <div class="figure-grid">
+          <figure class="figure">
+            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <figcaption>Frequency response of the linear reference model.</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <figcaption>Response for the stator&ndash;rotor interaction model with radial force only.</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <figcaption>Linear, HBM and time-integration results compared for the full contact model.</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <figcaption>Time-integration results for the squeeze-film damper model.</figcaption>
+          </figure>
+        </div>
+        <p>
+          The comparisons showed where the non-linear models depart from the linear prediction and
+          where the two numerical approaches agree, which is what makes the result usable: it tells
+          you when a cheap HBM solution is enough and when time integration is required.
+        </p>
+
+        <h2>Takeaways</h2>
+        <ul class="plain-list">
+          <li>
+            <strong>What worked:</strong> keeping one baseline model and changing one non-linearity at
+            a time made the influence of each effect visible, and using two solvers exposed numerical
+            artefacts that a single method would have hidden.
+          </li>
+          <li>
+            <strong>Limits:</strong> time integration is robust but expensive for parameter sweeps, and
+            the model was not yet compared against experimental rig measurements.
+          </li>
+          <li>
+            <strong>Next:</strong> add clearance and parametric uncertainty to the contact models, and
+            validate the predicted frequency shifts against measured data.
+          </li>
+        </ul>
+
+        <nav class="pager" aria-label="Project navigation">
+          <a href="psyche-spacecraft.html">&larr; Spacecraft design for a mission to Psyche</a>
+          <a href="pipeline-shm.html">Automated FEA pipeline for pipe damage detection &rarr;</a>
+        </nav>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span data-year>2026</span> Gleb Koykov &middot; Lyon, France</p>
+      <p><a href="../index.html#contact">Get in touch</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

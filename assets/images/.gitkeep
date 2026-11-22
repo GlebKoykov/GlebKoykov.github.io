@@ -1,0 +1,9 @@
+Placeholder file so the images folder is tracked by Git.
+Drop your exported images here (prefer .webp / .jpg, ~1600 px wide max)
+and update the <figure> blocks in index.html and projects/*.html.
+
+Suggested names used by the current markup:
+  profile.webp                - optional portrait for the hero / about section
+  pipeline-shm-1.webp         - Python-Ansys pipeline project
+  psyche-spacecraft-1.webp    - Psyche spacecraft project
+  shaft-nonlinear-1.webp      - LTDS shaft dynamics project

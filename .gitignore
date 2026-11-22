@@ -1,0 +1,14 @@
+# --- Private source documents: never commit or publish these ---
+_ghub_ignore_my_pdfs/
+
+# --- OS / editor cruft ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+*.tmp
+
+# --- Local virtual environments / caches ---
+.venv/
+__pycache__/
+*.pyc
