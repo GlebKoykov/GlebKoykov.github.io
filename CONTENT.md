@@ -30,7 +30,7 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
 ## TODO before publishing
 
 - [x] Canonical and Open Graph URLs point at `https://glebkoykov.github.io/` in `index.html` and
-      at `https://glebkoykov.github.io/projects/<page>.html` in the three files in `projects/`
+      at `https://glebkoykov.github.io/projects/<page>.html` in the eight files in `projects/`
       (done when the site moved to the user-site root).
 - [ ] Decide on the CV download (see "Enabling the CV download" in `README.md`).
 - [ ] Add images: each `figure-ph` placeholder marks a figure. Captions already describe what the
