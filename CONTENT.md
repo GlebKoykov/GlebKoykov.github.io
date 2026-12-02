@@ -11,7 +11,9 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       section of `index.html` if you would rather not publish it.
 - [ ] **LinkedIn URL** - assumed `https://www.linkedin.com/in/gkoykov` (from the `@gkoykov` handle
       on your CV). Check the exact profile slug.
-- [ ] **GitHub URL** - `https://github.com/Sega7654` (from the CV).
+- [ ] **GitHub URL** - `https://github.com/GlebKoykov` (the account was renamed from
+      `Sega7654`; GitHub redirects the old address, but the site and `CONTENT.md` now use the new
+      one).
 - [ ] **Location and availability** - "Lyon, France / Mobility: Europe / open to freelance" was
       taken from the CV.
 - [ ] **Two overlapping entries** in the timeline: the MSc at Bauman (2021-2023) and the junior
@@ -24,8 +26,9 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
 
 ## TODO before publishing
 
-- [ ] Replace `USERNAME` with your GitHub username in `index.html` and the three files in
-      `projects/` (canonical + Open Graph URLs).
+- [x] Canonical and Open Graph URLs point at `https://glebkoykov.github.io/` in `index.html` and
+      at `https://glebkoykov.github.io/projects/<page>.html` in the three files in `projects/`
+      (done when the site moved to the user-site root).
 - [ ] Decide on the CV download (see "Enabling the CV download" in `README.md`).
 - [ ] Add images: each `figure-ph` placeholder marks a figure. Captions already describe what the
       figure should show, taken from the portfolio PDF:
