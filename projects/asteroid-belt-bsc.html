@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Spacecraft design for a mission to the asteroid belt - Gleb Koykov</title>
+  <meta name="description" content="Bachelor's thesis at Bauman Moscow State Technical University: heliocentric transfer to asteroid (16) Psyche built from Lambert's problem with a launch-window search on transfer mass, and the spacecraft's systems laid out and modelled in Autodesk Inventor.">
+
+  <link rel="canonical" href="https://glebkoykov.github.io/projects/asteroid-belt-bsc.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Spacecraft design for a mission to the asteroid belt">
+  <meta property="og:description" content="Bachelor's thesis: Lambert's problem and launch-window optimisation for a transfer to asteroid (16) Psyche, plus spacecraft layout and systems in Autodesk Inventor.">
+  <meta property="og:url" content="https://glebkoykov.github.io/projects/asteroid-belt-bsc.html">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        Gleb Koykov
+        <small>Aerospace engineer</small>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <p class="eyebrow"><a href="../index.html#projects">&larr; All projects</a></p>
+        <h1>Spacecraft design for a mission to the asteroid belt</h1>
+        <p class="lede">
+          Bachelor's thesis: a spacecraft able to fly from Earth to asteroid (16) Psyche. The
+          heliocentric transfer was built from Lambert's problem, the departure date came out of a
+          mass criterion, and the vehicle and its systems were designed and modelled in 3D.
+        </p>
+
+        <dl class="meta">
+          <div>
+            <dt>Role</dt>
+            <dd>Trajectory analysis and spacecraft design (bachelor's thesis)</dd>
+          </div>
+          <div>
+            <dt>Context</dt>
+            <dd>Bauman Moscow State Technical University, BSc Aeronautics and Space</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Lambert's problem solver, launch-window search, Autodesk Inventor</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Astrodynamics, spacecraft systems, 3D layout</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="project-body">
+        <figure class="figure">
+          <div class="figure-ph" aria-hidden="true">Project image</div>
+          <figcaption>Different solutions for the heliocentric transfer from Earth to asteroid Psyche, coming out of the departure-date sweep.</figcaption>
+        </figure>
+
+        <h2>Objective</h2>
+        <p>
+          The thesis had to answer two questions at once: which trajectory takes a spacecraft from
+          Earth to asteroid (16) Psyche, and what does the vehicle that flies it look like? The first
+          is a boundary-value problem in orbital mechanics; the second is a system design problem,
+          and its mass and volume envelope is set by the answer to the first.
+        </p>
+
+        <h2>My contribution</h2>
+        <ul class="plain-list">
+          <li>
+            Solved Lambert's problem for the Earth&ndash;Psyche transfer with a chemical propulsion
+            stage, turning each pair of departure and arrival dates into a required velocity increment.
+          </li>
+          <li>
+            Swept the departure date over the window 01/01/2018 &ndash; 27/09/2020 (about 1000 days)
+            and ranked the solutions by the propellant mass each transfer would need, so the departure
+            date became a design output instead of an assumption.
+          </li>
+          <li>
+            Compared the resulting trajectories and kept the one that minimised the required transfer
+            mass.
+          </li>
+          <li>
+            Designed the structural layout scheme of the spacecraft: power supply, communications,
+            navigation, control and correction, and main propulsion systems.
+          </li>
+          <li>
+            Studied each system and modelled the complete vehicle &ndash; main layout and general view
+            &ndash; in Autodesk Inventor.
+          </li>
+        </ul>
+
+        <h2>Approach</h2>
+        <p>
+          The work ran on two coupled tracks. The trajectory track treated the transfer as a Lambert
+          arc: fix the departure and arrival dates, solve the boundary-value problem, convert the
+          result into a velocity increment and a propellant mass. Sweeping the departure date turned
+          mission design into a one-dimensional search with a physical criterion, rather than a
+          hand-picked launch date. The design track then sized and placed each subsystem inside the
+          mass and volume envelope the trajectory allowed, so the layout stayed consistent with the
+          mission instead of being drawn first and justified afterwards.
+        </p>
+
+        <h2>Results</h2>
+        <figure class="figure">
+          <div class="figure-ph" aria-hidden="true">Project image</div>
+          <figcaption>3D model of the designed spacecraft with its systems and primary layout.</figcaption>
+        </figure>
+        <p>
+          The outcome was a set of feasible transfers across the departure window and a complete 3D
+          layout of the spacecraft for the selected one, including the arrangement of its power,
+          communications, navigation, control and propulsion systems. The mass and geometry produced
+          by the trajectory solution were carried straight into the vehicle layout, so the two halves
+          of the thesis ended up on the same drawing.
+        </p>
+
+        <h2>Takeaways</h2>
+        <ul class="plain-list">
+          <li>
+            <strong>What worked:</strong> treating the departure date as a search variable instead of
+            a guess turned a picked trajectory into a justified one, and the mass criterion made the
+            comparison between candidate solutions objective.
+          </li>
+          <li>
+            <strong>Limits:</strong> the transfer assumed chemical propulsion and an impulsive
+            two-body model, the structure was not sized in detail, and the system masses were
+            first-order estimates.
+          </li>
+          <li>
+            <strong>Next:</strong> allow low-thrust and gravity-assist options, add a structural
+            sizing loop, and compare the chemical baseline against an electric-propulsion transfer
+            &ndash; which is what the master's thesis went on to do.
+          </li>
+        </ul>
+
+        <p class="muted">
+          This page is a summary. The full technical report is available on request.
+        </p>
+
+        <nav class="pager" aria-label="Project navigation">
+          <a href="shaft-nonlinear.html">&larr; Non-linear vibration of a shaft&ndash;blisk rotor</a>
+          <a href="electric-propulsion.html">Electric propulsion system for landing on asteroid Psyche &rarr;</a>
+        </nav>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span data-year>2026</span> Gleb Koykov &middot; Batumi, Georgia</p>
+      <p><a href="../index.html#contact">Get in touch</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Electric propulsion system for landing on asteroid Psyche - Gleb Koykov</title>
+  <meta name="description" content="Sizing of a stationary plasma thruster system for the descent from a circular orbit around asteroid (16) Psyche to its surface: xenon propellant, boost gas, tanks and power plant, with the constant-thrust descent trajectory calculated.">
+
+  <link rel="canonical" href="https://glebkoykov.github.io/projects/electric-propulsion.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Electric propulsion system for landing on asteroid Psyche">
+  <meta property="og:description" content="Stationary plasma thruster sized for the descent to the surface of asteroid (16) Psyche, with the constant-thrust descent trajectory calculated.">
+  <meta property="og:url" content="https://glebkoykov.github.io/projects/electric-propulsion.html">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        Gleb Koykov
+        <small>Aerospace engineer</small>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <p class="eyebrow"><a href="../index.html#projects">&larr; All projects</a></p>
+        <h1>Electric propulsion system for landing on asteroid Psyche</h1>
+        <p class="lede">
+          MSc project: the descent from a circular orbit around asteroid (16) Psyche to its surface,
+          flown by a stationary plasma thruster. The engine system was sized, the tanks and the power
+          plant defined, and the descent trajectory calculated for continuous engine operation.
+        </p>
+
+        <dl class="meta">
+          <div>
+            <dt>Role</dt>
+            <dd>Propulsion sizing and trajectory analysis (MSc project)</dd>
+          </div>
+          <div>
+            <dt>Context</dt>
+            <dd>Bauman Moscow State Technical University, MSc Aeronautics and Space</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Stationary plasma thruster model, propellant budget, trajectory integration</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Electric propulsion, propellant and power budgets, descent trajectory</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="project-body">
+        <figure class="figure">
+          <div class="figure-ph" aria-hidden="true">Project image</div>
+          <figcaption>Stationary plasma engine used for the descent stage.</figcaption>
+        </figure>
+
+        <h2>Objective</h2>
+        <p>
+          Landing on a small body is a low-thrust problem: the engine runs for a long time, the
+          vehicle mass changes continuously while it burns, and the trajectory has to be found for the
+          engine mode the vehicle actually flies. The objective was to size an electric propulsion
+          system able to take a spacecraft from a circular orbit around Psyche down to the surface,
+          and to check that design by computing the descent trajectory it produces.
+        </p>
+
+        <h2>My contribution</h2>
+        <ul class="plain-list">
+          <li>
+            Selected and sized a stationary plasma thruster concept for the descent, starting from the
+            velocity change the manoeuvre requires and the thrust and specific impulse the engine
+            delivers.
+          </li>
+          <li>
+            Calculated the total xenon propellant mass needed for the descent, and the boost gas mass
+            required to keep feeding the propellant as tank pressure falls.
+          </li>
+          <li>
+            Sized the tanks for both the xenon and the boost gas, and defined the power-plant capacity
+            the thruster demands while it is running.
+          </li>
+          <li>
+            Calculated the descent trajectory under the conditions of continuous engine operation,
+            from the circular parking orbit around Psyche down to its surface.
+          </li>
+          <li>
+            Assembled the result into one consistent electric-propulsion stage: propellant, tanks,
+            power plant and trajectory.
+          </li>
+        </ul>
+
+        <h2>Approach</h2>
+        <p>
+          The problem is circular. The propellant mass depends on the trajectory, the trajectory
+          depends on the thrust-to-mass ratio, and the thrust-to-mass ratio depends on the propellant
+          mass still on board. It was closed by iteration: start from an initial mass estimate,
+          integrate the descent under constant engine operation, update the propellant consumed along
+          that trajectory, and repeat until the mass budget stopped moving. Tank volumes and
+          power-plant capacity followed from the converged propellant and thrust values, so all three
+          subsystems were sized against the same descent.
+        </p>
+
+        <h2>Results</h2>
+        <figure class="figure">
+          <div class="figure-ph" aria-hidden="true">Project image</div>
+          <figcaption>Calculated descent trajectory from the circular orbit around Psyche to its surface.</figcaption>
+        </figure>
+        <p>
+          The result was a closed mass and power budget for the descent stage &ndash; total xenon,
+          boost gas, tank volumes and the power the thruster needs &ndash; together with the descent
+          trajectory the stage flies while the engine runs continuously. The exercise also made the
+          trade-off explicit: the longer the engine runs at low thrust, the smaller the propellant
+          mass, but the larger the power plant and the tighter the operational timeline.
+        </p>
+
+        <h2>Takeaways</h2>
+        <ul class="plain-list">
+          <li>
+            <strong>What worked:</strong> iterating the mass budget against the integrated trajectory
+            gave a design that is self-consistent from the start &ndash; every subsystem is sized
+            against the same descent, not against an assumed one.
+          </li>
+          <li>
+            <strong>Limits:</strong> the vehicle was treated as a point mass, engine performance was
+            idealised, and the thruster itself was sized on paper with no thermal or structural design
+            behind it.
+          </li>
+          <li>
+            <strong>Next:</strong> a realistic gravity model of the asteroid, throttle profiles instead
+            of constant operation, and a thermal model of the thruster and its power conditioning.
+          </li>
+        </ul>
+
+        <p class="muted">
+          This page is a summary. The full technical report is available on request.
+        </p>
+
+        <nav class="pager" aria-label="Project navigation">
+          <a href="asteroid-belt-bsc.html">&larr; Spacecraft design for a mission to the asteroid belt</a>
+          <a href="piezo-wing.html">Control of aerospace structures using smart materials &rarr;</a>
+        </nav>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span data-year>2026</span> Gleb Koykov &middot; Batumi, Georgia</p>
+      <p><a href="../index.html#contact">Get in touch</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

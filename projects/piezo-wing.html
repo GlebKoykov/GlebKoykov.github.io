@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Control of aerospace structures using smart materials - Gleb Koykov</title>
+  <meta name="description" content="Vibration control of an aircraft wing with piezoelectric actuators and sensors: material selection in Granta EduPack (PLZT actuators, lithium niobate sensors) and Ansys Mechanical simulations with the active control on and off.">
+
+  <link rel="canonical" href="https://glebkoykov.github.io/projects/piezo-wing.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Control of aerospace structures using smart materials">
+  <meta property="og:description" content="Piezoelectric actuation and sensing applied to an aircraft wing: material selection in Granta EduPack and vibration simulations in Ansys Mechanical.">
+  <meta property="og:url" content="https://glebkoykov.github.io/projects/piezo-wing.html">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        Gleb Koykov
+        <small>Aerospace engineer</small>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <p class="eyebrow"><a href="../index.html#projects">&larr; All projects</a></p>
+        <h1>Control of aerospace structures using smart materials</h1>
+        <p class="lede">
+          MSc project on active vibration control: a piezoelectric actuator and sensor set chosen
+          through a structured material-selection process, then applied to an aircraft wing model so
+          the structural response could be compared with the control system on and off.
+        </p>
+
+        <dl class="meta">
+          <div>
+            <dt>Role</dt>
+            <dd>Structural dynamics and material selection (MSc project)</dd>
+          </div>
+          <div>
+            <dt>Context</dt>
+            <dd>École Centrale de Lyon, MSc Aeronautics and Space</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Ansys Mechanical, Granta EduPack</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Smart materials, piezoelectric actuation, vibration control, FEA</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="project-body">
+        <figure class="figure">
+          <div class="figure-ph" aria-hidden="true">Project image</div>
+          <figcaption>Material selection in Granta EduPack, used to choose the actuator and the sensor material.</figcaption>
+        </figure>
+
+        <h2>Objective</h2>
+        <p>
+          A vibrating wing is a wing that fatigues, radiates noise and loses precision. Active control
+          with smart materials is an alternative to adding a conventional hydraulic system: the
+          structure carries its own actuator. The project asked two questions &ndash; which smart
+          material suits actuation and which suits sensing &ndash; and what difference an active
+          piezoelectric layer actually makes to the dynamic response of a wing.
+        </p>
+
+        <h2>My contribution</h2>
+        <ul class="plain-list">
+          <li>
+            Surveyed the candidate families of smart materials (piezoelectric ceramics and polymers,
+            shape memory alloys, magnetostrictive materials) and matched them to the two roles in the
+            control loop: actuation and sensing.
+          </li>
+          <li>
+            Ran the material-selection procedure in Granta EduPack, screening the candidates on
+            actuation strain, stiffness, coupling behaviour and density.
+          </li>
+          <li>
+            Selected lead lanthanum zirconate titanate (PLZT) for the actuators and lithium niobate for
+            the sensors on the basis of that selection process.
+          </li>
+          <li>
+            Built the wing model with its piezoelectric patches in Ansys Mechanical in two stages: a
+            simplified model first, then the full model.
+          </li>
+          <li>
+            Simulated the vibration response with the actuators active and inactive, and compared the
+            deformation results.
+          </li>
+        </ul>
+
+        <h2>Approach</h2>
+        <p>
+          The work was ordered as a funnel: material first, mechanics second. Choosing the actuator and
+          sensor materials before touching the mesh kept the simulation honest, because the patch
+          properties came from a documented selection process rather than from whatever made the model
+          behave. The analysis then ran in two stages &ndash; a simplified model to get the boundary
+          conditions, loading and contact setup right at low cost, and the full model to produce the
+          results. The comparison that matters is the same structure with the piezoelectric patches
+          switched on and off.
+        </p>
+
+        <h2>Results</h2>
+        <div class="figure-grid">
+          <figure class="figure">
+            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <figcaption>Simplified wing model setup with its piezoelectric patches.</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <figcaption>Deformation results for the simplified model.</figcaption>
+          </figure>
+        </div>
+        <div class="figure-grid">
+          <figure class="figure">
+            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <figcaption>Full model setup.</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <figcaption>Deformation results for the full model.</figcaption>
+          </figure>
+        </div>
+        <p>
+          Comparing the two configurations isolates the effect of the active layer: with the actuators
+          running, the deformation pattern and the amplitude of the dynamic response change, and that
+          difference is what a control system has to work with. The staged modelling paid off as well
+          &ndash; set-up mistakes showed up in the small model, where they were cheap to find.
+        </p>
+
+        <h2>Takeaways</h2>
+        <ul class="plain-list">
+          <li>
+            <strong>What worked:</strong> making the material choice explicit and documented gave the
+            simulation a defensible starting point, and the simplified-then-full progression kept the
+            model readable.
+          </li>
+          <li>
+            <strong>Limits:</strong> nothing was validated experimentally, the electromechanical
+            coupling and the control law stayed simple, and the comparison is a qualitative on/off
+            rather than a tuned controller.
+          </li>
+          <li>
+            <strong>Next:</strong> close the loop with an actual controller, validate on a test
+            specimen, and treat patch placement and sizing as an optimisation problem instead of a
+            design choice.
+          </li>
+        </ul>
+
+        <p class="muted">
+          This page is a summary. The full technical report is available on request.
+        </p>
+
+        <nav class="pager" aria-label="Project navigation">
+          <a href="electric-propulsion.html">&larr; Electric propulsion system for landing on asteroid Psyche</a>
+          <a href="sma-solar-array.html">Solar array deployment using shape memory alloys &rarr;</a>
+        </nav>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span data-year>2026</span> Gleb Koykov &middot; Batumi, Georgia</p>
+      <p><a href="../index.html#contact">Get in touch</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

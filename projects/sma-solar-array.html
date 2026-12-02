@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Solar array deployment using shape memory alloys - Gleb Koykov</title>
+  <meta name="description" content="Deployment system for the solar panels of a 3U CubeSat based on a shape memory alloy opening rod, simulated in COMSOL Multiphysics with the Lagoudas model for a smooth, shock-free opening sequence.">
+
+  <link rel="canonical" href="https://glebkoykov.github.io/projects/sma-solar-array.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Solar array deployment using shape memory alloys">
+  <meta property="og:description" content="Shape memory alloy opening rod for the solar panels of a 3U CubeSat, simulated in COMSOL Multiphysics with the Lagoudas model.">
+  <meta property="og:url" content="https://glebkoykov.github.io/projects/sma-solar-array.html">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        Gleb Koykov
+        <small>Aerospace engineer</small>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <p class="eyebrow"><a href="../index.html#projects">&larr; All projects</a></p>
+        <h1>Solar array deployment using shape memory alloys</h1>
+        <p class="lede">
+          MSc project on a shock-free deployment mechanism: a shape memory alloy rod opens the solar
+          panels of a 3U CubeSat, modelled in COMSOL Multiphysics with the Lagoudas model to see how
+          the material behaves when the array is stowed.
+        </p>
+
+        <dl class="meta">
+          <div>
+            <dt>Role</dt>
+            <dd>Mechanism design and SMA simulation (MSc project)</dd>
+          </div>
+          <div>
+            <dt>Context</dt>
+            <dd>École Centrale de Lyon, MSc Aeronautics and Space</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>COMSOL Multiphysics with the Lagoudas shape memory alloy model</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Deployment mechanisms, shape memory alloys, CubeSat systems</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="project-body">
+        <figure class="figure">
+          <div class="figure-ph" aria-hidden="true">Project image</div>
+          <figcaption>3U CubeSat model with the solar panels in their folded configuration.</figcaption>
+        </figure>
+
+        <h2>Objective</h2>
+        <p>
+          Deployment is one of the few irreversible events on a small satellite: hinges, springs and
+          latches open once, and the shock at that instant can damage the panels or disturb the
+          attitude. A shape memory alloy offers a different route &ndash; a component that changes shape
+          on command and releases the array smoothly. The project examined whether an SMA opening rod is
+          a viable deployment device for the solar panels of a 3U CubeSat.
+        </p>
+
+        <h2>My contribution</h2>
+        <ul class="plain-list">
+          <li>
+            Analysed the 3U CubeSat configuration and the volume and mass available for the stowed
+            panels and for the deployment device.
+          </li>
+          <li>
+            Proposed a deployment system in which an SMA rod drives the opening of the solar panels,
+            chosen to give a smooth, shock-free release instead of a spring impulse.
+          </li>
+          <li>
+            Modelled the rod in COMSOL Multiphysics with the Lagoudas constitutive model, which
+            represents the phase transformation and the shape change that comes with it.
+          </li>
+          <li>
+            Simulated the packaging phase, in which the rod is forced into its stowed shape, and
+            extracted the stress state at the end of it to check that the component survives the folded
+            configuration.
+          </li>
+        </ul>
+
+        <h2>Approach</h2>
+        <p>
+          Two states matter for this mechanism: stowed and deployed. The stowed state is the demanding
+          one, because the rod is held deformed for the whole launch and must not accumulate damage
+          while it waits. The simulation therefore concentrated on the packaging phase: load the rod
+          into its folded shape through the phase transformation, then read the stress distribution once
+          the packaging is complete. Using a constitutive model that represents the transformation
+          explicitly is what makes that result meaningful &ndash; an elastic model would predict stresses
+          the material never actually sees.
+        </p>
+
+        <h2>Results</h2>
+        <figure class="figure">
+          <div class="figure-ph" aria-hidden="true">Project image</div>
+          <figcaption>Von Mises stress distribution in the SMA rod at the end of the packaging phase.</figcaption>
+        </figure>
+        <p>
+          The analysis produced the stress state of the rod in its stowed configuration &ndash; the
+          quantity that decides whether the actuator can be packaged without being damaged before it is
+          ever used. It also showed how the concept fits the 3U envelope: a single actuated element
+          replaces the spring-and-hinge assembly, and the release becomes something the material does
+          rather than something a mechanism has to be tuned to do.
+        </p>
+
+        <h2>Takeaways</h2>
+        <ul class="plain-list">
+          <li>
+            <strong>What worked:</strong> modelling the transformation explicitly turned the packaged
+            state into a simulation output instead of an assumption, and produced a stress level to
+            design against.
+          </li>
+          <li>
+            <strong>Limits:</strong> the heating transient and the actuation timing were not simulated,
+            the rest of the mechanism (hinges, panel inertia, friction) was idealised, and the alloy was
+            not characterised experimentally.
+          </li>
+          <li>
+            <strong>Next:</strong> simulate the full thermal actuation and deployment transient, couple
+            the rod to the panel dynamics, and compare the resulting shock level with a conventional
+            spring-based deployment.
+          </li>
+        </ul>
+
+        <p class="muted">
+          This page is a summary. The full technical report is available on request.
+        </p>
+
+        <nav class="pager" aria-label="Project navigation">
+          <a href="piezo-wing.html">&larr; Control of aerospace structures using smart materials</a>
+          <a href="solar-system.html">Solar System simulation in Python &rarr;</a>
+        </nav>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span data-year>2026</span> Gleb Koykov &middot; Batumi, Georgia</p>
+      <p><a href="../index.html#contact">Get in touch</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

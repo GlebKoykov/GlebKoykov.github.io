@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Solar System simulation in Python (CS50) - Gleb Koykov</title>
+  <meta name="description" content="CS50P final project: a gravitational simulation of the Solar System in Python, where the user chooses the planets and adds asteroids or comets from a terminal interface, and the resulting orbits are plotted.">
+
+  <link rel="canonical" href="https://glebkoykov.github.io/projects/solar-system.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Solar System simulation in Python (CS50)">
+  <meta property="og:description" content="A gravitational simulation written for the CS50P final project: choose the planets, add asteroids or comets, and plot the resulting orbits.">
+  <meta property="og:url" content="https://glebkoykov.github.io/projects/solar-system.html">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        Gleb Koykov
+        <small>Aerospace engineer</small>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <p class="eyebrow"><a href="../index.html#projects">&larr; All projects</a></p>
+        <h1>Solar System simulation in Python</h1>
+        <p class="lede">
+          Final project for the CS50P course: a small simulation written from scratch. From a terminal
+          interface you choose which planets take part, add asteroids or comets to throw into the
+          system, and the program integrates the gravitational interaction and plots the result.
+        </p>
+
+        <dl class="meta">
+          <div>
+            <dt>Role</dt>
+            <dd>Sole developer (course final project)</dd>
+          </div>
+          <div>
+            <dt>Context</dt>
+            <dd>CS50P &ndash; Introduction to Programming with Python (edX)</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Python, NumPy, SciPy, matplotlib, colorama, pytest</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Numerical integration, terminal interface, plotting, unit tests</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="project-body">
+        <figure class="figure">
+          <div class="figure-ph" aria-hidden="true">Project image</div>
+          <figcaption>Earth and Mars with an asteroid, as plotted by the simulation.</figcaption>
+        </figure>
+
+        <h2>Objective</h2>
+        <p>
+          The CS50P final project had to be a program of my own choosing, written from scratch in
+          Python. I picked the gravitational n-body problem: a real physics problem with a genuine
+          numerical core, and one that can be made interactive without a graphical toolkit &ndash; the
+          user sets the system up in the terminal, the program computes and plots it.
+        </p>
+
+        <h2>My contribution</h2>
+        <ul class="plain-list">
+          <li>
+            Wrote the whole program: the front end that asks which planets to simulate and which
+            asteroids or comets to add, and the back end that integrates the motion.
+          </li>
+          <li>
+            Implemented the gravitational interaction between the Sun, the planets and the added bodies
+            with NumPy arrays, SciPy for the numerical work and matplotlib for the output.
+          </li>
+          <li>
+            Plotted the resulting trajectories so the effect of the user's choices is visible
+            immediately instead of being buried in numbers.
+          </li>
+          <li>
+            Kept the simulation back end separate from the interface, and wrote unit tests for the core
+            functions with pytest.
+          </li>
+          <li>
+            Recorded a demo of the program running and documented installation and usage in the
+            repository README.
+          </li>
+        </ul>
+
+        <h2>Approach</h2>
+        <p>
+          The program is split in two halves. The back end holds the physics: bodies with mass and
+          state, the force terms, the integration and the plotting. The front end is the terminal
+          dialogue, with colorama doing the work of keeping the menus readable. Separating them meant
+          the physics could be tested without driving the interface &ndash; which is what the pytest
+          file does &ndash; and the interface could change without touching the numerics.
+        </p>
+
+        <h2>Results</h2>
+        <p>
+          The simulation reproduces the orbital motion of the selected planets and shows how a body
+          thrown into the system is deflected by the gravity already there. Plotting the trajectories at
+          the end is what makes it a tool rather than an exercise: change the asteroid, and the plot
+          changes with it.
+        </p>
+        <ul class="link-row">
+          <li><a class="primary" href="https://github.com/GlebKoykov/Solar-System-project" target="_blank" rel="noopener">Code on GitHub</a></li>
+          <li><a href="https://www.youtube.com/watch?v=FJbSlaeV3_Q" target="_blank" rel="noopener">Demo video</a></li>
+        </ul>
+
+        <h2>Takeaways</h2>
+        <ul class="plain-list">
+          <li>
+            <strong>What worked:</strong> keeping the physics separate from the interface made the
+            project testable, and choosing a terminal interface kept the scope honest &ndash; the effort
+            went into the simulation and the plots rather than into widgets.
+          </li>
+          <li>
+            <strong>Limits:</strong> the bodies are point masses started from approximate initial
+            conditions rather than ephemeris data, the runs are short, and the energy drift of the
+            integrator was not characterised.
+          </li>
+          <li>
+            <strong>Next:</strong> an adaptive-step integrator, an energy-conservation check over long
+            runs, and initial conditions taken from real ephemerides.
+          </li>
+        </ul>
+
+        <p class="muted">
+          Source code, requirements and tests are in the repository linked above.
+        </p>
+
+        <nav class="pager" aria-label="Project navigation">
+          <a href="sma-solar-array.html">&larr; Solar array deployment using shape memory alloys</a>
+          <a href="../index.html#projects">All projects &rarr;</a>
+        </nav>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span data-year>2026</span> Gleb Koykov &middot; Batumi, Georgia</p>
+      <p><a href="../index.html#contact">Get in touch</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
