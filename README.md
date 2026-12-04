@@ -107,10 +107,13 @@ Two modifiers cover the layouts that do not want the plain full-width treatment:
 The Pontryagin system on `psyche-spacecraft.html` is the one thing not shipped as an image:
 `.math-block` holds a `<math display="block">` element, so it is real text - it follows the reader's
 font size, can be selected, copied and searched, and needs no script, no downloaded font and no
-WebP. Being display maths it centres itself, and `.math-block` scrolls sideways rather than let the
-widest line (about 430 px at 1.05 rem) push the page wide on a phone. The accent bars are
-`<mover accent="true">`, the partial-derivative fractions are plain `<mfrac>`, and the left brace is
-a `<mo stretchy="true">{` in front of an `<mtable>` of one `<mtr>` per equation.
+WebP. It is set at 1.2 rem (a little larger than body text, because the sub- and superscripts carry
+meaning), and because display maths centres itself the set sits in the middle of the column while
+`.math-block` scrolls sideways rather than let the widest line (about 475 px) push the page wide on a
+phone. `.figure--equation` wraps it in a `<figure>` so the sheet keeps the description it had as an
+image, as a `<figcaption>`, and drops the card's 1.5 rem bottom margin because it closes its bullet.
+The accent bars are `<mover accent="true">`, the partial-derivative fractions are plain `<mfrac>`, and
+the left brace is a `<mo stretchy="true">{` in front of an `<mtable>` of one `<mtr>` per equation.
 
 To add or replace a figure, drop the WebP next to the others and keep the markup shape:
 

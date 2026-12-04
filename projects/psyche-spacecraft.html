@@ -98,117 +98,91 @@
             maximum principle and the parameter continuation method; when the full system did not
             converge, produced simplified solutions for the same problem on a heliocentric flight to
             Mercury using the Lagrange multiplier method.
-            <div class="math-block">
-              <math display="block">
-                <mrow>
-                  <mo stretchy="true">{</mo>
-                  <mtable>
-                    <mtr>
-                      <mtd>
-                        <mfrac>
-                          <mrow><mi>d</mi><mover accent="true"><mi>V</mi><mo>&#175;</mo></mover></mrow>
-                          <mrow><mi>d</mi><mi>t</mi></mrow>
-                        </mfrac>
-                        <mo>=</mo>
-                        <msub><mover accent="true"><mi>&Omega;</mi><mo>&#175;</mo></mover><mi>r</mi></msub>
-                        <mo>+</mo>
-                        <mi>&eta;</mi>
-                        <mo>*</mo>
-                        <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
-                      </mtd>
-                    </mtr>
-                    <mtr>
-                      <mtd>
-                        <mfrac>
+            <figure class="figure figure--equation">
+              <div class="math-block">
+                <math display="block">
+                  <mrow>
+                    <mo stretchy="true">{</mo>
+                    <mtable>
+                      <mtr>
+                        <mtd>
+                          <mfrac>
+                            <mrow><mi>d</mi><mover accent="true"><mi>V</mi><mo>&#175;</mo></mover></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                          </mfrac>
+                          <mo>=</mo>
+                          <msub><mover accent="true"><mi>&Omega;</mi><mo>&#175;</mo></mover><mi>r</mi></msub>
+                          <mo>+</mo>
+                          <mi>&eta;</mi>
+                          <mo>*</mo>
+                          <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
+                        </mtd>
+                      </mtr>
+                      <mtr>
+                        <mtd>
+                          <mfrac>
+                            <mrow>
+                              <msup><mi>d</mi><mn>2</mn></msup>
+                              <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
+                            </mrow>
+                            <mrow><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow>
+                          </mfrac>
+                          <mo>=</mo>
+                          <msub>
+                            <mover accent="true"><mi>&Omega;</mi><mo>&#175;</mo></mover>
+                            <mrow><mi>r</mi><mi>r</mi></mrow>
+                          </msub>
+                          <mo>*</mo>
+                          <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
+                          <mo>+</mo>
+                          <mfrac><mn>1</mn><mn>2</mn></mfrac>
+                          <mo>*</mo>
+                          <msubsup><mi>p</mi><mi>v</mi><mn>2</mn></msubsup>
+                          <mo>*</mo>
+                          <mfrac>
+                            <mrow><mo>&part;</mo><mi>&eta;</mi></mrow>
+                            <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
+                          </mfrac>
+                        </mtd>
+                      </mtr>
+                      <mtr>
+                        <mtd>
+                          <mfrac>
+                            <mrow><mi>d</mi><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                          </mfrac>
+                          <mo>=</mo>
+                          <mover accent="true"><mi>V</mi><mo>&#175;</mo></mover>
+                        </mtd>
+                      </mtr>
+                      <mtr>
+                        <mtd>
+                          <mfrac>
+                            <mrow><msup><mi>d</mi><mn>2</mn></msup></mrow>
+                            <mrow><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow>
+                          </mfrac>
                           <mrow>
-                            <msup><mi>d</mi><mn>2</mn></msup>
-                            <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
+                            <mo>(</mo>
+                            <mfrac>
+                              <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
+                              <mrow><mo>&part;</mo><mi>e</mi></mrow>
+                            </mfrac>
+                            <mo>)</mo>
                           </mrow>
-                          <mrow><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow>
-                        </mfrac>
-                        <mo>=</mo>
-                        <msub>
-                          <mover accent="true"><mi>&Omega;</mi><mo>&#175;</mo></mover>
-                          <mrow><mi>r</mi><mi>r</mi></mrow>
-                        </msub>
-                        <mo>*</mo>
-                        <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
-                        <mo>+</mo>
-                        <mfrac><mn>1</mn><mn>2</mn></mfrac>
-                        <mo>*</mo>
-                        <msubsup><mi>p</mi><mi>v</mi><mn>2</mn></msubsup>
-                        <mo>*</mo>
-                        <mfrac>
-                          <mrow><mo>&part;</mo><mi>&eta;</mi></mrow>
-                          <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
-                        </mfrac>
-                      </mtd>
-                    </mtr>
-                    <mtr>
-                      <mtd>
-                        <mfrac>
-                          <mrow><mi>d</mi><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
-                          <mrow><mi>d</mi><mi>t</mi></mrow>
-                        </mfrac>
-                        <mo>=</mo>
-                        <mover accent="true"><mi>V</mi><mo>&#175;</mo></mover>
-                      </mtd>
-                    </mtr>
-                    <mtr>
-                      <mtd>
-                        <mfrac>
-                          <mrow><msup><mi>d</mi><mn>2</mn></msup></mrow>
-                          <mrow><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow>
-                        </mfrac>
-                        <mrow>
-                          <mo>(</mo>
+                          <mo>=</mo>
+                          <mfrac>
+                            <mrow>
+                              <mo>&part;</mo>
+                              <msub><mover accent="true"><mi>&Omega;</mi><mo>&#175;</mo></mover><mi>r</mi></msub>
+                            </mrow>
+                            <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
+                          </mfrac>
                           <mfrac>
                             <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
                             <mrow><mo>&part;</mo><mi>e</mi></mrow>
                           </mfrac>
-                          <mo>)</mo>
-                        </mrow>
-                        <mo>=</mo>
-                        <mfrac>
-                          <mrow>
-                            <mo>&part;</mo>
-                            <msub><mover accent="true"><mi>&Omega;</mi><mo>&#175;</mo></mover><mi>r</mi></msub>
-                          </mrow>
-                          <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
-                        </mfrac>
-                        <mfrac>
-                          <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
-                          <mrow><mo>&part;</mo><mi>e</mi></mrow>
-                        </mfrac>
-                        <mo>+</mo>
-                        <mi>&eta;</mi>
-                        <mfrac>
-                          <mrow>
-                            <mo>&part;</mo>
-                            <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
-                          </mrow>
-                          <mrow><mo>&part;</mo><mi>e</mi></mrow>
-                        </mfrac>
-                        <mo>+</mo>
-                        <mfrac>
-                          <mrow><mo>&part;</mo><mi>&eta;</mi></mrow>
-                          <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
-                        </mfrac>
-                        <mfrac>
-                          <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
-                          <mrow><mo>&part;</mo><mi>e</mi></mrow>
-                        </mfrac>
-                        <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
-                      </mtd>
-                    </mtr>
-                    <mtr>
-                      <mtd>
-                        <mfrac>
-                          <mrow><msup><mi>d</mi><mn>2</mn></msup></mrow>
-                          <mrow><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow>
-                        </mfrac>
-                        <mrow>
-                          <mo>(</mo>
+                          <mo>+</mo>
+                          <mi>&eta;</mi>
                           <mfrac>
                             <mrow>
                               <mo>&part;</mo>
@@ -216,70 +190,99 @@
                             </mrow>
                             <mrow><mo>&part;</mo><mi>e</mi></mrow>
                           </mfrac>
-                          <mo>)</mo>
-                        </mrow>
-                        <mo>=</mo>
-                        <mfrac>
-                          <mrow>
-                            <mo>&part;</mo>
-                            <msub>
-                              <mover accent="true"><mi>&Omega;</mi><mo>&#175;</mo></mover>
-                              <mrow><mi>r</mi><mi>r</mi></mrow>
-                            </msub>
-                          </mrow>
-                          <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
-                        </mfrac>
-                        <mfrac>
-                          <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
-                          <mrow><mo>&part;</mo><mi>e</mi></mrow>
-                        </mfrac>
-                        <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
-                        <mo>+</mo>
-                        <msub>
-                          <mover accent="true"><mi>&Omega;</mi><mo>&#175;</mo></mover>
-                          <mrow><mi>r</mi><mi>r</mi></mrow>
-                        </msub>
-                        <mfrac>
-                          <mrow>
-                            <mo>&part;</mo>
-                            <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
-                          </mrow>
-                          <mrow><mo>&part;</mo><mi>e</mi></mrow>
-                        </mfrac>
-                        <mo>+</mo>
-                        <mfrac>
-                          <mrow><mo>&part;</mo><mi>&eta;</mi></mrow>
-                          <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
-                        </mfrac>
-                        <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
-                        <mfrac>
-                          <mrow>
-                            <mo>&part;</mo>
-                            <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
-                          </mrow>
-                          <mrow><mo>&part;</mo><mi>e</mi></mrow>
-                        </mfrac>
-                        <mo>+</mo>
-                        <mfrac><mn>1</mn><mn>2</mn></mfrac>
-                        <mfrac>
-                          <mrow><mo>&part;</mo></mrow>
-                          <mrow><mo>&part;</mo><mi>e</mi></mrow>
-                        </mfrac>
-                        <mrow>
-                          <mo>(</mo>
+                          <mo>+</mo>
                           <mfrac>
                             <mrow><mo>&part;</mo><mi>&eta;</mi></mrow>
                             <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
                           </mfrac>
-                          <mo>)</mo>
-                        </mrow>
-                        <msubsup><mi>p</mi><mi>v</mi><mn>2</mn></msubsup>
-                      </mtd>
-                    </mtr>
-                  </mtable>
-                </mrow>
-              </math>
-            </div>
+                          <mfrac>
+                            <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
+                            <mrow><mo>&part;</mo><mi>e</mi></mrow>
+                          </mfrac>
+                          <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
+                        </mtd>
+                      </mtr>
+                      <mtr>
+                        <mtd>
+                          <mfrac>
+                            <mrow><msup><mi>d</mi><mn>2</mn></msup></mrow>
+                            <mrow><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow>
+                          </mfrac>
+                          <mrow>
+                            <mo>(</mo>
+                            <mfrac>
+                              <mrow>
+                                <mo>&part;</mo>
+                                <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
+                              </mrow>
+                              <mrow><mo>&part;</mo><mi>e</mi></mrow>
+                            </mfrac>
+                            <mo>)</mo>
+                          </mrow>
+                          <mo>=</mo>
+                          <mfrac>
+                            <mrow>
+                              <mo>&part;</mo>
+                              <msub>
+                                <mover accent="true"><mi>&Omega;</mi><mo>&#175;</mo></mover>
+                                <mrow><mi>r</mi><mi>r</mi></mrow>
+                              </msub>
+                            </mrow>
+                            <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
+                          </mfrac>
+                          <mfrac>
+                            <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
+                            <mrow><mo>&part;</mo><mi>e</mi></mrow>
+                          </mfrac>
+                          <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
+                          <mo>+</mo>
+                          <msub>
+                            <mover accent="true"><mi>&Omega;</mi><mo>&#175;</mo></mover>
+                            <mrow><mi>r</mi><mi>r</mi></mrow>
+                          </msub>
+                          <mfrac>
+                            <mrow>
+                              <mo>&part;</mo>
+                              <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
+                            </mrow>
+                            <mrow><mo>&part;</mo><mi>e</mi></mrow>
+                          </mfrac>
+                          <mo>+</mo>
+                          <mfrac>
+                            <mrow><mo>&part;</mo><mi>&eta;</mi></mrow>
+                            <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
+                          </mfrac>
+                          <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
+                          <mfrac>
+                            <mrow>
+                              <mo>&part;</mo>
+                              <msub><mover accent="true"><mi>p</mi><mo>&#175;</mo></mover><mi>v</mi></msub>
+                            </mrow>
+                            <mrow><mo>&part;</mo><mi>e</mi></mrow>
+                          </mfrac>
+                          <mo>+</mo>
+                          <mfrac><mn>1</mn><mn>2</mn></mfrac>
+                          <mfrac>
+                            <mrow><mo>&part;</mo></mrow>
+                            <mrow><mo>&part;</mo><mi>e</mi></mrow>
+                          </mfrac>
+                          <mrow>
+                            <mo>(</mo>
+                            <mfrac>
+                              <mrow><mo>&part;</mo><mi>&eta;</mi></mrow>
+                              <mrow><mo>&part;</mo><mover accent="true"><mi>r</mi><mo>&#175;</mo></mover></mrow>
+                            </mfrac>
+                            <mo>)</mo>
+                          </mrow>
+                          <msubsup><mi>p</mi><mi>v</mi><mn>2</mn></msubsup>
+                        </mtd>
+                      </mtr>
+                    </mtable>
+                  </mrow>
+                </math>
+              </div>
+              <figcaption>Differential equation system for the low-thrust flight problem, derived with Pontryagin's maximum principle.</figcaption>
+            </figure>
           </li>
           <li>
             Developed the spacecraft architecture and systems: structural layout, power supply,

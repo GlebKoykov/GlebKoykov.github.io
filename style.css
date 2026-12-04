@@ -357,8 +357,14 @@ p {
   display: block;
   width: max-content;
   margin-inline: auto;
-  font-size: 1.05rem;
+  font-size: 1.2rem;
   padding-block: 0.25rem;
+}
+
+/* the equation figure closes its bullet, so it does not take the card's default
+   space underneath - the list gap carries the rhythm into the next point */
+.figure--equation {
+  margin-bottom: 0.25rem;
 }
 
 /* card thumbnails: 640x400 crops, already at the 16:10 the card asks for */
