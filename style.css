@@ -343,6 +343,24 @@ p {
   object-fit: contain;
 }
 
+/* ---------- typeset equations ---------- */
+
+/* a formula set carried as text rather than as a picture: it follows the
+   reader's own text size, stays selectable and searchable, and scrolls
+   sideways instead of pushing the page wide on a narrow screen */
+.math-block {
+  margin: 0.75rem 0 0;
+  overflow-x: auto;
+}
+
+.math-block math {
+  display: block;
+  width: max-content;
+  margin-inline: auto;
+  font-size: 1.05rem;
+  padding-block: 0.25rem;
+}
+
 /* card thumbnails: 640x400 crops, already at the 16:10 the card asks for */
 .card img {
   display: block;
@@ -510,6 +528,13 @@ figcaption {
     grid-column: 1 / -1;
     width: calc(50% - var(--gap) / 2);
     margin-inline: auto;
+  }
+
+  /* a nearly square source next to a 6:5 one: at 85% of the column both images
+     reach the same height, so the row and its two captions sit level - the
+     ratio of the two aspect ratios, 496/486 over 978/815 */
+  .figure--match-height img {
+    width: 85.05%;
   }
 
   .meta {

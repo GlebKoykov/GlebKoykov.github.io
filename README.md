@@ -71,10 +71,11 @@ stops working. Remember to update the `canonical` and `og:url` tags afterwards.
 
 ## Images
 
-All 31 figures come from `Gleb KOYKOV project portfolio.pdf`, which numbers them and captions them;
-where the PDF copy was cropped or downsampled, the original media inside `Portfolio 1.docx` was used
-instead (18 EMF vector drawings re-rendered at 2880 px, 12 native rasters). The site ships 39 files
-totalling about 1.1 MB, and the largest is 78 KB.
+30 of the 31 figures come from `Gleb KOYKOV project portfolio.pdf`, which numbers them and captions
+them; where the PDF copy was cropped or downsampled, the original media inside `Portfolio 1.docx` was
+used instead (18 EMF vector drawings re-rendered at 2880 px, 12 native rasters). The thirty-first - the
+Pontryagin equation sheet - is set as text now instead of shipped as a picture (see *Equations* below).
+The site ships 38 files totalling about 1.1 MB, and the largest is 78 KB.
 
 - `assets/images/<page>/figNN-<name>.webp` - the figures of that page, numbered as in the portfolio
   PDF (1-31). 1400 px on the long edge for a full-width figure, 1000 px for a figure inside a
@@ -96,6 +97,20 @@ Two modifiers cover the layouts that do not want the plain full-width treatment:
   inside one 16:10 plate, so all the figures share a height and the rows line up; any figure left
   alone on the last row of a two-column grid centres itself automatically. The plate leaves white
   bars beside the narrower image, so reach for it only where level rows are worth that.
+- `.figure--match-height` - for one nearly square source (496x486) next to a 6:5 one (978x815) in a
+  `.figure-grid`. It drops to 85% of its column - the ratio of the two aspect ratios - so both images
+  reach the same height and the row keeps a single caption line, without the white bars a plate would
+  leave. Its own card gives up 68 px to the page margin on the one row that uses it.
+
+### Equations
+
+The Pontryagin system on `psyche-spacecraft.html` is the one thing not shipped as an image:
+`.math-block` holds a `<math display="block">` element, so it is real text - it follows the reader's
+font size, can be selected, copied and searched, and needs no script, no downloaded font and no
+WebP. Being display maths it centres itself, and `.math-block` scrolls sideways rather than let the
+widest line (about 430 px at 1.05 rem) push the page wide on a phone. The accent bars are
+`<mover accent="true">`, the partial-derivative fractions are plain `<mfrac>`, and the left brace is
+a `<mo stretchy="true">{` in front of an `<mtable>` of one `<mtr>` per equation.
 
 To add or replace a figure, drop the WebP next to the others and keep the markup shape:
 

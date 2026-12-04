@@ -42,9 +42,9 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
         amplitude comparison, plus the program block scheme as its own figure after the Approach
         paragraph
       - `psyche-spacecraft.html`: general view (the drawing sheet from the thesis) as the hero, the
-        differential equation system inside the Pontryagin bullet of *My contribution*, then internal
-        configuration with the Mercury simplified solution, and the folded solar panels alone below
-        them
+        differential equation system set as text inside the Pontryagin bullet of *My contribution*, then
+        internal configuration with the Mercury simplified solution, and the folded solar panels alone
+        below them
       - `shaft-nonlinear.html`: shaft-blisk model as the hero, contact and damper models as a pair, then
         the linear solution and the three FRF comparisons
       - `asteroid-belt-bsc.html`: transfer solutions over the departure window, 3D spacecraft model
@@ -59,14 +59,17 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       width, and the five Results figures are contained in one 16:10 plate each - the CAD models
       differ in aspect ratio, and matching their height makes the rows line up. The fifth figure is
       alone on the last row, so it takes one column's width and centres itself.
-- [x] Figure presentation on `psyche-spacecraft.html`: the equation sheet belongs with the work that
-      produced it, so it sits inside the Pontryagin bullet of *My contribution*, at 28 rem wide and
-      flush with the bullet text - a quarter of the area it had at full width. In the Results grid the
-      figures keep their own aspect ratios and fill their column edge to edge (internal configuration
-      and the Mercury solution side by side, then the folded-panel view alone and centred): the 16:10
-      plate that had matched their heights was dropped because the white bars it left beside each
-      image read as empty space. The trade-off is that the two first-row figures are now different
-      heights, 380 px against 447 px, and their captions sit at different levels.
+- [x] Figure presentation on `psyche-spacecraft.html`: the Pontryagin system is the one figure that no
+      longer ships as a picture - it is set in MathML inside the bullet that produced it, so it is
+      selectable text that follows the reader's font size instead of a 1000 px WebP, and
+      `fig05-equations-motion.webp` was deleted (the checker fails on an unreferenced file). In the
+      Results grid the figures keep their own aspect ratios and fill their column edge to edge:
+      internal configuration and the Mercury solution side by side, then the folded-panel view alone
+      and centred. The 16:10 plate that had matched their heights was dropped because the white bars
+      it left beside each image read as empty space, which made the first row 380 px against 447 px;
+      the nearly square Mercury plot now takes 85% of its column instead, 388x380 against 456x380, so
+      the row and both captions sit level again with no plate and no crop. The cost is 68 px of page
+      margin to the right of that one card.
 - [x] Two captions were re-pointed because the original wording promised something the thesis figures
       did not show: on `psyche-spacecraft.html`, "alternative transfer solutions" and "descent
       trajectory" describe figures that belong to the bachelor's and electric-propulsion pages, so those
