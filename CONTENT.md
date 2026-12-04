@@ -33,25 +33,43 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       at `https://glebkoykov.github.io/projects/<page>.html` in the eight files in `projects/`
       (done when the site moved to the user-site root).
 - [ ] Decide on the CV download (see "Enabling the CV download" in `README.md`).
-- [ ] Add images: each `figure-ph` placeholder marks a figure. Captions already describe what the
-      figure should show, taken from the portfolio PDF:
-      - `pipeline-shm.html`: SHM configuration, pipe models with/without defect, mesh, amplitude
-        comparison, program block scheme
-      - `psyche-spacecraft.html`: transfer solutions, Mercury simplified solution, internal
-        configuration, general view, descent trajectory
-      - `shaft-nonlinear.html`: shaft-blisk model, contact and damper models, linear solution, FRF
-        comparisons
+- [x] Images: all 25 `figure-ph` placeholders and the eight homepage card placeholders are now real
+      images. They come from `Gleb KOYKOV project portfolio.pdf` (31 numbered figures with their own
+      captions) and, wherever the PDF copy was cropped or downsampled, from the original media inside
+      `Portfolio 1.docx` (18 EMF vector drawings re-rendered at 2880 px, 12 native rasters). Every
+      figure of the PDF is used exactly once, so no image repeats across two pages:
+      - `pipeline-shm.html`: SHM configuration, reference and defective pipe, mesh, torsion load case,
+        amplitude comparison, plus the program block scheme as its own figure after the Approach
+        paragraph
+      - `psyche-spacecraft.html`: differential equation system, Mercury simplified solution, internal
+        configuration, folded solar panels, general view (the drawing sheet from the thesis)
+      - `shaft-nonlinear.html`: shaft-blisk model as the hero, contact and damper models as a pair, then
+        the linear solution and the three FRF comparisons
       - `asteroid-belt-bsc.html`: transfer solutions over the departure window, 3D spacecraft model
       - `electric-propulsion.html`: stationary plasma engine, descent trajectory
       - `piezo-wing.html`: Granta EduPack selection, simplified model and its deformation, full model
         and its deformation
       - `sma-solar-array.html`: folded-panel CubeSat model, von Mises stress at the end of the
         packaging phase
-      - `solar-system.html`: plotted result of the simulation (the repository README can supply more)
+      - `solar-system.html`: plotted result of the simulation
+- [x] Two captions were re-pointed because the original wording promised something the thesis figures
+      did not show: on `psyche-spacecraft.html`, "alternative transfer solutions" and "descent
+      trajectory" describe figures that belong to the bachelor's and electric-propulsion pages, so those
+      slots now carry the equation system and the folded-panel view, and the captions say so.
+- [ ] **Check the thesis drawing sheet** on `psyche-spacecraft.html` (figure 9): it is the general-view
+      drawing of the spacecraft, complete with its Russian title block. That block names the supervisor
+      (`Пров. Соболев И.А.`) and the department and group (`МГТУ им. Н.Э. Баумана, кафедра СМ1,
+      группа СМ1-41М`). The university is already public elsewhere on the site, but the supervisor's
+      name is not: crop the bottom strip of the drawing if you would rather not show it.
+- [ ] **Lowest-resolution figure**: the folded 3U CubeSat (`sma-solar-array.html`, 366x443) is the only
+      source below 1000 px wide, because neither the PDF nor the DOCX holds a larger copy. It is crisp
+      on a phone and slightly soft on a desktop at full width; a fresh export from the original CAD
+      model would fix it.
 - [x] Every project now has its own card and its own page (eight in total), so none of them is demoted
       to a bullet list any more. All eight cards live in a single continuous grid, three columns wide
       (two below 960 px, one below 720 px), so they fill the rows in order - three, three, then two -
-      with the strongest projects first and the coursework and personal projects at the end.
+      with the strongest projects first and the coursework and personal projects at the end. Each card
+      opens with a 640x400 thumbnail cropped from that project's most visual figure.
 - [ ] Decide on English-only for now, or a French version under `/fr/` (recommended: separate
       folder, not a JavaScript toggle, so both versions stay indexable).
 

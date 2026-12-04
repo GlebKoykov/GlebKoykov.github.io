@@ -71,8 +71,8 @@
       <div class="project-body">
 
         <figure class="figure">
-          <div class="figure-ph" aria-hidden="true">Project image</div>
-          <figcaption>Shaft with blisk model and the non-linear contact and damper models applied to it.</figcaption>
+          <img src="../assets/images/shaft-nonlinear/fig24-shaft-blisk.webp" alt="Schematic of the shaft carrying a blisk, with its bearings and damper parameters" width="1400" height="785" loading="eager" fetchpriority="high" decoding="async">
+          <figcaption>Shaft with blisk model, with the stiffness and damping parameters of the bearings and squeeze-film dampers.</figcaption>
         </figure>
 
         <h2>Objective</h2>
@@ -116,22 +116,33 @@
           two independent methods.
         </p>
 
+        <div class="figure-grid">
+          <figure class="figure">
+            <img src="../assets/images/shaft-nonlinear/fig25-contact-model.webp" alt="Free-body diagram of the stator-rotor contact forces acting on the rotor" width="1000" height="928" loading="lazy" decoding="async">
+            <figcaption>Stator&ndash;rotor interaction non-linearity: radial and tangential contact forces on the rotor.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="../assets/images/shaft-nonlinear/fig26-damper-model.webp" alt="Diagram of the squeeze-film damper with its ball bearing and centring spring" width="1000" height="392" loading="lazy" decoding="async">
+            <figcaption>Squeeze-film damper non-linearity model.</figcaption>
+          </figure>
+        </div>
+
         <h2>Results</h2>
         <div class="figure-grid">
           <figure class="figure">
-            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <img src="../assets/images/shaft-nonlinear/fig27-linear-solution.webp" alt="Amplitude against rotational speed for the linear reference model" width="1000" height="549" loading="lazy" decoding="async">
             <figcaption>Frequency response of the linear reference model.</figcaption>
           </figure>
           <figure class="figure">
-            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <img src="../assets/images/shaft-nonlinear/fig28-radial-frf.webp" alt="Frequency response functions of the stator-rotor interaction model for several rotation speeds" width="1000" height="665" loading="lazy" decoding="async">
             <figcaption>Response for the stator&ndash;rotor interaction model with radial force only.</figcaption>
           </figure>
           <figure class="figure">
-            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <img src="../assets/images/shaft-nonlinear/fig29-hbm-vs-time.webp" alt="Amplitude against excitation frequency comparing HBM, time integration and the linear solution" width="1000" height="651" loading="lazy" decoding="async">
             <figcaption>Linear, HBM and time-integration results compared for the full contact model.</figcaption>
           </figure>
           <figure class="figure">
-            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <img src="../assets/images/shaft-nonlinear/fig30-damper-time-integration.webp" alt="Amplitude against frequency for the squeeze-film damper model at several damper coefficients" width="1000" height="671" loading="lazy" decoding="async">
             <figcaption>Time-integration results for the squeeze-film damper model.</figcaption>
           </figure>
         </div>

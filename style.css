@@ -304,31 +304,40 @@ p {
   padding: 0.15rem 0.6rem;
 }
 
-/* ---------- image placeholders (swap for <img> later) ---------- */
+/* ---------- figures ---------- */
 
 .figure {
   margin: 0 0 1.5rem;
 }
 
-.figure-ph {
-  aspect-ratio: 16 / 10;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 1rem;
-  border: 1px dashed #c9d3de;
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  background: var(--surface);
 }
 
-.card .figure-ph {
-  border: 0;
-  border-bottom: 1px dashed #c9d3de;
-  border-radius: 0;
+.figure-grid > .figure {
+  margin-bottom: 0;
+}
+
+/* portrait diagrams (a flowchart, for instance) do not want the full column */
+.figure--narrow {
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+/* card thumbnails: 640x400 crops, already at the 16:10 the card asks for */
+.card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+  background: var(--accent-soft);
 }
 
 figcaption {

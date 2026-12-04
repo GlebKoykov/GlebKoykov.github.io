@@ -66,28 +66,42 @@ stops working. Remember to update the `canonical` and `og:url` tags afterwards.
 | `script.js` | Only sets the footer year |
 | `favicon.svg` | Monogram icon |
 | `404.html` | Fallback page for GitHub Pages |
-| `assets/images/` | Put exported figures here (see `assets/images/.gitkeep`) |
+| `assets/images/` | 31 project figures in eight per-page folders, plus eight 640x400 card thumbnails in `cards/` |
 | `.nojekyll` | Stops GitHub Pages from running Jekyll over the files |
 
-## Adding images
+## Images
 
-Every figure is currently placeholder markup:
+All 31 figures come from `Gleb KOYKOV project portfolio.pdf`, which numbers them and captions them;
+where the PDF copy was cropped or downsampled, the original media inside `Portfolio 1.docx` was used
+instead (18 EMF vector drawings re-rendered at 2880 px, 12 native rasters). The site ships 39 files
+totalling about 1.1 MB, and the largest is 78 KB.
+
+- `assets/images/<page>/figNN-<name>.webp` - the figures of that page, numbered as in the portfolio
+  PDF (1-31). 1400 px on the long edge for a full-width figure, 1000 px for a figure inside a
+  `.figure-grid`.
+- `assets/images/cards/<page>.webp` - 640x400 centre crops for the homepage cards, at the same 16:10
+  the cards use.
+
+Every `<img>` carries `width`/`height` so the page does not shift while loading, a real `alt`
+description, and `loading="lazy"` - except the one hero image per page, which is `loading="eager"`
+with `fetchpriority="high"`. `style.css` sets `.figure img { width: 100%; height: auto }`, so an
+image never needs sizing of its own; a portrait diagram can take the `.figure--narrow` modifier to
+stay readable inside a narrower column.
+
+To add or replace a figure, drop the WebP next to the others and keep the markup shape:
 
 ```html
 <figure class="figure">
-  <div class="figure-ph" aria-hidden="true">Project image</div>
-  <figcaption>Caption text.</figcaption>
+  <img src="../assets/images/pipeline-shm/fig19-pipe-defect.webp" alt="Pipe model with a defect"
+       width="1000" height="834" loading="lazy" decoding="async">
+  <figcaption>Pipe model containing a defect.</figcaption>
 </figure>
 ```
 
-Replace the `<div class="figure-ph">` line with a real image and keep the caption:
-
-```html
-<img src="../assets/images/pipeline-shm-1.webp" alt="Pipe model with a defect and its mesh" width="1600" height="1000" loading="lazy">
-```
-
 Always write a real `alt` description - it is what a recruiter with a screen reader, and Google,
-will read. Compress images before committing (1200-1600 px wide, `.webp` or `.jpg`).
+will read. `check_site.py` (kept outside the repository) verifies that every `src` resolves, sits
+under `assets/images/`, has a non-placeholder `alt`, declares the same `width`/`height` as the file
+on disk, stays under 250 KB, and that no file in `assets/images/` is left unreferenced.
 
 ## Enabling the CV download
 

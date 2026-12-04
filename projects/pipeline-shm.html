@@ -70,8 +70,8 @@
       <div class="project-body">
 
         <figure class="figure">
-          <div class="figure-ph" aria-hidden="true">Project image</div>
-          <figcaption>Pipeline structural health monitoring configuration and the automated model loop.</figcaption>
+          <img src="../assets/images/pipeline-shm/fig17-shm-config.webp" alt="Cross-section of the pipe with piezoelectric transducers mounted on its surface" width="1340" height="1400" loading="eager" fetchpriority="high" decoding="async">
+          <figcaption>Pipeline structural health monitoring configuration: piezoelectric transducers bonded around the pipe section.</figcaption>
         </figure>
 
         <h2>Objective</h2>
@@ -116,14 +116,31 @@
           database continued to build.
         </p>
 
+        <figure class="figure figure--narrow">
+          <img src="../assets/images/pipeline-shm/fig23-program-workflow.webp" alt="Flowchart of the Python program: model generation, import, simulation, export and post-processing inside a parameter loop" width="902" height="1400" loading="lazy" decoding="async">
+          <figcaption>Block scheme of the program workflow: each case is generated, solved and exported before the parameters are incremented.</figcaption>
+        </figure>
+
         <h2>Results</h2>
         <div class="figure-grid">
           <figure class="figure">
-            <div class="figure-ph" aria-hidden="true">Project image</div>
-            <figcaption>Reference pipe model and pipe model containing a defect.</figcaption>
+            <img src="../assets/images/pipeline-shm/fig18-pipe-no-crack.webp" alt="CAD model of the reference pipe with its length, radius and wall thickness dimensions" width="1000" height="881" loading="lazy" decoding="async">
+            <figcaption>Reference pipe model without a defect.</figcaption>
           </figure>
           <figure class="figure">
-            <div class="figure-ph" aria-hidden="true">Project image</div>
+            <img src="../assets/images/pipeline-shm/fig19-pipe-defect.webp" alt="CAD model of the pipe containing a defect and its crack length parameters" width="1000" height="834" loading="lazy" decoding="async">
+            <figcaption>Pipe model containing a defect.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="../assets/images/pipeline-shm/fig20-defect-mesh.webp" alt="Finite element mesh of the pipe containing the defect" width="1000" height="706" loading="lazy" decoding="async">
+            <figcaption>Mesh of the defective pipe used for the parametric study.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="../assets/images/pipeline-shm/fig21-simulation-setup.webp" alt="Torsion load case applied to the defective pipe in Ansys Mechanical" width="1000" height="607" loading="lazy" decoding="async">
+            <figcaption>Torsion load case applied in Ansys Mechanical.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="../assets/images/pipeline-shm/fig22-amplitude-compare.webp" alt="Amplitude against time comparing the responses of the cracked and the uncracked pipe" width="1000" height="817" loading="lazy" decoding="async">
             <figcaption>Amplitude comparison between the pipe with and without a defect.</figcaption>
           </figure>
         </div>
