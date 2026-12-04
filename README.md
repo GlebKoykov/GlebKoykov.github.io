@@ -89,11 +89,13 @@ image never needs sizing of its own.
 
 Two modifiers cover the layouts that do not want the plain full-width treatment:
 
-- `.figure--narrow` - for a portrait diagram (a flowchart, a cross-section). 28 rem wide and
-  centred, so it does not take over the page.
+- `.figure--narrow` - for a portrait diagram (a flowchart, a cross-section). 28 rem wide, so it
+  does not take over the page, and centred - except inside a `.plain-list`, where it keeps the
+  bullet's left edge so it reads as part of that point.
 - `.figure-grid--even` - for a grid whose figures differ in aspect ratio. Every image is contained
   inside one 16:10 plate, so all the figures share a height and the rows line up; any figure left
-  alone on the last row of a two-column grid centres itself automatically.
+  alone on the last row of a two-column grid centres itself automatically. The plate leaves white
+  bars beside the narrower image, so reach for it only where level rows are worth that.
 
 To add or replace a figure, drop the WebP next to the others and keep the markup shape:
 

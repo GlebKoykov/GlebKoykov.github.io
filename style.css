@@ -329,6 +329,12 @@ p {
   margin-inline: auto;
 }
 
+/* a narrow figure that belongs to a bullet keeps the list's left edge - centring
+   it would detach it from the sentence it illustrates */
+.plain-list .figure--narrow {
+  margin-inline: 0;
+}
+
 /* a grid whose figures differ in aspect ratio: contain every image inside one
    16:10 tile, so the images share a height and the rows line up instead of
    stepping down; the plate keeps the figure's own white background */

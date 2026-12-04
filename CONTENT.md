@@ -60,9 +60,13 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       differ in aspect ratio, and matching their height makes the rows line up. The fifth figure is
       alone on the last row, so it takes one column's width and centres itself.
 - [x] Figure presentation on `psyche-spacecraft.html`: the equation sheet belongs with the work that
-      produced it, so it sits inside the Pontryagin bullet of *My contribution* rather than in the
-      Results grid; the internal configuration and the Mercury solution then form the first Results
-      row at a matched height, and the folded-panel view is alone on the second row, centred.
+      produced it, so it sits inside the Pontryagin bullet of *My contribution*, at 28 rem wide and
+      flush with the bullet text - a quarter of the area it had at full width. In the Results grid the
+      figures keep their own aspect ratios and fill their column edge to edge (internal configuration
+      and the Mercury solution side by side, then the folded-panel view alone and centred): the 16:10
+      plate that had matched their heights was dropped because the white bars it left beside each
+      image read as empty space. The trade-off is that the two first-row figures are now different
+      heights, 380 px against 447 px, and their captions sit at different levels.
 - [x] Two captions were re-pointed because the original wording promised something the thesis figures
       did not show: on `psyche-spacecraft.html`, "alternative transfer solutions" and "descent
       trajectory" describe figures that belong to the bachelor's and electric-propulsion pages, so those
