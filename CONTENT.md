@@ -61,11 +61,11 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       did not show: on `psyche-spacecraft.html`, "alternative transfer solutions" and "descent
       trajectory" describe figures that belong to the bachelor's and electric-propulsion pages, so those
       slots now carry the equation system and the folded-panel view, and the captions say so.
-- [ ] **Check the thesis drawing sheet** on `psyche-spacecraft.html` (figure 9): it is the general-view
-      drawing of the spacecraft, complete with its Russian title block. That block names the supervisor
-      (`Пров. Соболев И.А.`) and the department and group (`МГТУ им. Н.Э. Баумана, кафедра СМ1,
-      группа СМ1-41М`). The university is already public elsewhere on the site, but the supervisor's
-      name is not: crop the bottom strip of the drawing if you would rather not show it.
+- [x] **Thesis drawing sheet** on `psyche-spacecraft.html` (figure 9): the general-view drawing of the
+      spacecraft keeps its Russian title block, which names the supervisor (`Пров. Соболев И.А.`) and
+      the department and group (`МГТУ им. Н.Э. Баумана, кафедра СМ1, группа СМ1-41М`). Reviewed and
+      kept as it is: the drawing is the point of the figure and the block is part of the sheet, so
+      cropping it would look like something was hidden.
 - [ ] **Lowest-resolution figure**: the folded 3U CubeSat (`sma-solar-array.html`, 366x443) is the only
       source below 1000 px wide, because neither the PDF nor the DOCX holds a larger copy. It is crisp
       on a phone and slightly soft on a desktop at full width; a fresh export from the original CAD
