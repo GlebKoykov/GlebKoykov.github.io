@@ -85,8 +85,15 @@ totalling about 1.1 MB, and the largest is 78 KB.
 Every `<img>` carries `width`/`height` so the page does not shift while loading, a real `alt`
 description, and `loading="lazy"` - except the one hero image per page, which is `loading="eager"`
 with `fetchpriority="high"`. `style.css` sets `.figure img { width: 100%; height: auto }`, so an
-image never needs sizing of its own; a portrait diagram can take the `.figure--narrow` modifier to
-stay readable inside a narrower column.
+image never needs sizing of its own.
+
+Two modifiers cover the layouts that do not want the plain full-width treatment:
+
+- `.figure--narrow` - for a portrait diagram (a flowchart, a cross-section). 28 rem wide and
+  centred, so it does not take over the page.
+- `.figure-grid--even` - for a grid whose figures differ in aspect ratio. Every image is contained
+  inside one 16:10 plate, so all the figures share a height and the rows line up; any figure left
+  alone on the last row of a two-column grid centres itself automatically.
 
 To add or replace a figure, drop the WebP next to the others and keep the markup shape:
 

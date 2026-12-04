@@ -325,8 +325,16 @@ p {
 
 /* portrait diagrams (a flowchart, for instance) do not want the full column */
 .figure--narrow {
-  max-width: 36rem;
+  max-width: 28rem;
   margin-inline: auto;
+}
+
+/* a grid whose figures differ in aspect ratio: contain every image inside one
+   16:10 tile, so the images share a height and the rows line up instead of
+   stepping down; the plate keeps the figure's own white background */
+.figure-grid--even img {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
 }
 
 /* card thumbnails: 640x400 crops, already at the 16:10 the card asks for */
@@ -488,6 +496,14 @@ figcaption {
 
   .figure-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* an odd figure left alone on the last row of a two-column grid -
+     it takes one column's width and centres itself in the row */
+  .figure-grid > .figure:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - var(--gap) / 2);
+    margin-inline: auto;
   }
 
   .meta {

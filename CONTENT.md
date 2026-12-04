@@ -52,6 +52,11 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       - `sma-solar-array.html`: folded-panel CubeSat model, von Mises stress at the end of the
         packaging phase
       - `solar-system.html`: plotted result of the simulation
+- [x] Figure presentation on `pipeline-shm.html`: the configuration drawing and the workflow
+      flowchart are portrait sheets, so both sit in a 28 rem centred column instead of the full
+      width, and the five Results figures are contained in one 16:10 plate each - the CAD models
+      differ in aspect ratio, and matching their height makes the rows line up. The fifth figure is
+      alone on the last row, so it takes one column's width and centres itself.
 - [x] Two captions were re-pointed because the original wording promised something the thesis figures
       did not show: on `psyche-spacecraft.html`, "alternative transfer solutions" and "descent
       trajectory" describe figures that belong to the bachelor's and electric-propulsion pages, so those
