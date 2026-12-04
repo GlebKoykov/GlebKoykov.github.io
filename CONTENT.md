@@ -61,9 +61,10 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       alone on the last row, so it takes one column's width and centres itself.
 - [x] Figure presentation on `psyche-spacecraft.html`: the Pontryagin system is the one figure that no
       longer ships as a picture - it is set in MathML inside the bullet that produced it, so it is
-      selectable text that follows the reader's font size instead of a 1000 px WebP, at 1.2 rem so the
-      sub- and superscripts stay readable. The description the sheet carried as a caption is kept
-      word for word under the set, in a `<figcaption>` like every other figure, and
+      selectable text that follows the reader's font size instead of a 1000 px WebP, at 1.5 rem - half
+      again body text - so the sub- and superscripts stay open without zooming. The description the
+      sheet carried as a caption is kept word for word under the set, in a `<figcaption>` like every
+      other figure, and
       `fig05-equations-motion.webp` was deleted (the checker fails on an unreferenced file). In the
       Results grid the figures keep their own aspect ratios and fill their column edge to edge:
       internal configuration and the Mercury solution side by side, then the folded-panel view alone
