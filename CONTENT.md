@@ -41,8 +41,10 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       - `pipeline-shm.html`: SHM configuration, reference and defective pipe, mesh, torsion load case,
         amplitude comparison, plus the program block scheme as its own figure after the Approach
         paragraph
-      - `psyche-spacecraft.html`: differential equation system, Mercury simplified solution, internal
-        configuration, folded solar panels, general view (the drawing sheet from the thesis)
+      - `psyche-spacecraft.html`: general view (the drawing sheet from the thesis) as the hero, the
+        differential equation system inside the Pontryagin bullet of *My contribution*, then internal
+        configuration with the Mercury simplified solution, and the folded solar panels alone below
+        them
       - `shaft-nonlinear.html`: shaft-blisk model as the hero, contact and damper models as a pair, then
         the linear solution and the three FRF comparisons
       - `asteroid-belt-bsc.html`: transfer solutions over the departure window, 3D spacecraft model
@@ -57,6 +59,10 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       width, and the five Results figures are contained in one 16:10 plate each - the CAD models
       differ in aspect ratio, and matching their height makes the rows line up. The fifth figure is
       alone on the last row, so it takes one column's width and centres itself.
+- [x] Figure presentation on `psyche-spacecraft.html`: the equation sheet belongs with the work that
+      produced it, so it sits inside the Pontryagin bullet of *My contribution* rather than in the
+      Results grid; the internal configuration and the Mercury solution then form the first Results
+      row at a matched height, and the folded-panel view is alone on the second row, centred.
 - [x] Two captions were re-pointed because the original wording promised something the thesis figures
       did not show: on `psyche-spacecraft.html`, "alternative transfer solutions" and "descent
       trajectory" describe figures that belong to the bachelor's and electric-propulsion pages, so those
