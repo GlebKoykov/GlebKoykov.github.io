@@ -60,7 +60,7 @@ stops working. Remember to update the `canonical` and `og:url` tags afterwards.
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Homepage: hero, eight project cards, skills, about + experience, contact |
+| `index.html` | Homepage: hero, one three-column grid of eight project cards, skills, about + experience, contact |
 | `projects/*.html` | Eight project pages using the same Objective / Contribution / Approach / Results / Takeaways structure |
 | `style.css` | All styling. Design tokens in `:root` - change `--accent` to restyle the site |
 | `script.js` | Only sets the footer year |

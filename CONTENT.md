@@ -49,8 +49,9 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
         packaging phase
       - `solar-system.html`: plotted result of the simulation (the repository README can supply more)
 - [x] Every project now has its own card and its own page (eight in total), so none of them is demoted
-      to a bullet list any more. The cards are ordered strongest first, followed by the coursework and
-      personal projects.
+      to a bullet list any more. All eight cards live in a single continuous grid, three columns wide
+      (two below 960 px, one below 720 px), so they fill the rows in order - three, three, then two -
+      with the strongest projects first and the coursework and personal projects at the end.
 - [ ] Decide on English-only for now, or a French version under `/fr/` (recommended: separate
       folder, not a JavaScript toggle, so both versions stay indexable).
 
