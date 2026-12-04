@@ -16,6 +16,9 @@
   --wrap: 1000px;
   --gap: clamp(1rem, 3vw, 1.5rem);
   --section-space: clamp(2.5rem, 7vw, 4.5rem);
+  /* the typeset Pontryagin system on the Psyche page: one knob, in rem, so it
+     follows the reader's own text size instead of being baked into a picture */
+  --equation-size: 3rem;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -357,9 +360,9 @@ p {
   display: block;
   width: max-content;
   margin-inline: auto;
-  /* half again body size: a display formula should read as the loudest thing in
-     the bullet, and the sub- and superscripts need the room */
-  font-size: 1.5rem;
+  /* the size itself lives in --equation-size, so there is one place to tune it;
+     the block never widens the page - it scrolls instead */
+  font-size: var(--equation-size);
   padding-block: 0.35rem;
 }
 
