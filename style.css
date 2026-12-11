@@ -18,7 +18,7 @@
   --section-space: clamp(2.5rem, 7vw, 4.5rem);
   /* the typeset Pontryagin system on the Psyche page: one knob, in rem, so it
      follows the reader's own text size instead of being baked into a picture */
-  --equation-size: 3rem;
+  --equation-size: 1.5rem;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
