@@ -22,11 +22,11 @@
     <path d="M132.5 78 V169" stroke-width="0.85" stroke-dasharray="12 4 2 4"/>
 
     <!-- ============ reference frame ============ -->
-    <path d="M51 133 V5" stroke-width="1.15"/>
+    <path d="M51 123 V5" stroke-width="1.15"/>
     <path d="M51 2.5 47.6 12 H54.4 Z" fill="#16181d" stroke="none"/>
     <path d="M51 123.5 L9 166" stroke-width="1.15"/>
     <path d="M2 173 10.8 168.6 6.2 164.2 Z" fill="#16181d" stroke="none"/>
-    <path d="M310 4 V133" stroke-width="1.15"/>
+    <path d="M310 4 V126" stroke-width="1.15"/>
     <path d="M310 123.5 H334" stroke-width="1.15"/>
     <path d="M338 123.5 328 120.2 V126.8 Z" fill="#16181d" stroke="none"/>
 
@@ -41,29 +41,24 @@
     <path d="M51 86 58 83.6 V88.4 Z M132.5 86 125.5 83.6 V88.4 Z" fill="#16181d" stroke="none"/>
 
     <!-- ============ damper kzz / czz (above the shaft) ============ -->
-    <path d="M239.5 42.5 V80 M239.5 107 V123.5" stroke-width="1.15"/>
+    <path d="M239.5 42.5 V80 M239.5 107 V114" stroke-width="1.15"/>
     <path d="M228 70 H254" stroke-width="1.05"/>
     <path d="M228.5 70 233 64 M234.5 70 239.5 64 M241 70 246 64 M247.5 70 251.5 64
              M253.5 70 258.5 64" stroke-width="0.85"/>
-    <!-- box outline, with the walls interrupted behind the spring and the dashpot,
-         as in the original artwork -->
-    <path d="M215 87 V80 H266.5 V91" stroke-width="1.25"/>
-    <path d="M215 101 V107 H266.5 V100" stroke-width="1.25"/>
+    <rect x="215" y="80" width="51.5" height="27" stroke-width="1.25"/>
     <path d="M215 87 221.5 89.5 207.5 94 222 98.5 215 101" stroke-width="1.1"/>
     <path d="M264 94 H269" stroke-width="1.1"/>
     <path d="M260 91 V100 H273 V91" stroke-width="1.1"/>
 
     <!-- ============ damper kxx / cxx (below the shaft) ============ -->
     <path d="M239.5 123.5 L226.5 139" stroke-width="1.15"/>
-    <!-- plate: the left edge is drawn by the spring itself; the upper-right edge is
-         interrupted only at the dashpot mouth, as in the original artwork -->
-    <path d="M200 139 H252 L240.05 153.12 M235.53 158.47 L230 165 H178" stroke-width="1.25"/>
-    <path d="M200 139 195 146 199.5 148.5 182 152.5 190 156.5 182 160.5 178 165"
+    <path d="M200 139 H252 L230 165 H178 Z" stroke-width="1.25"/>
+    <path d="M200 139 195.5 145.5 196.5 147 184.5 152 190 156.5 182 160.5 178 165"
           stroke-width="1.1"/>
     <g transform="translate(252 139) rotate(130.21)">
-      <path d="M16.5 -4 V5" stroke-width="1.1"/>
-      <path d="M16.5 5 H31 L24 -3" stroke-width="1.1"/>
-      <path d="M9 -4.6 H22.5" stroke-width="1.1"/>
+      <path d="M0 0 H19 M31 0 H34" stroke-width="1.15"/>
+      <path d="M19 -3 V3" stroke-width="1.1"/>
+      <path d="M9 -4.5 H21 L27.5 4.8 H17" stroke-width="1.1"/>
     </g>
     <path d="M200 166 L188 182" stroke-width="1.15"/>
     <path d="M175 182 H201" stroke-width="1.05"/>
