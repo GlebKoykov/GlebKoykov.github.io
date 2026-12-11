@@ -70,7 +70,7 @@
 
       <div class="project-body">
 
-        <figure class="figure">
+        <figure class="figure figure--half">
           <img src="../assets/images/shaft-nonlinear/fig24-shaft-blisk.svg" alt="Schematic of the shaft carrying a blisk, with its bearings and damper parameters" width="1400" height="785" loading="eager" fetchpriority="high" decoding="async">
           <figcaption>Shaft with blisk model, with the stiffness and damping parameters of the bearings and squeeze-film dampers.</figcaption>
         </figure>
@@ -108,27 +108,29 @@
         </ul>
 
         <h2>Approach</h2>
-        <p>
-          Each non-linearity was added to a common baseline model so the effect of one change could be
-          read directly on the frequency response function. Time integration was used as the reference
-          solver because it makes no assumption about the shape of the response; HBM was used as the
-          efficient alternative once periodicity could be assumed, which gave a cross-check between
-          two independent methods.
-        </p>
+        <div class="figure-aside">
+          <p>
+            Each non-linearity was added to a common baseline model so the effect of one change could be
+            read directly on the frequency response function. Time integration was used as the reference
+            solver because it makes no assumption about the shape of the response; HBM was used as the
+            efficient alternative once periodicity could be assumed, which gave a cross-check between
+            two independent methods.
+          </p>
 
-        <div class="figure-grid">
-          <figure class="figure">
-            <img src="../assets/images/shaft-nonlinear/fig25-contact-model.webp" alt="Free-body diagram of the stator-rotor contact forces acting on the rotor" width="1000" height="928" loading="lazy" decoding="async">
-            <figcaption>Stator&ndash;rotor interaction non-linearity: radial and tangential contact forces on the rotor.</figcaption>
-          </figure>
-          <figure class="figure">
-            <img src="../assets/images/shaft-nonlinear/fig26-damper-model.webp" alt="Diagram of the squeeze-film damper with its ball bearing and centring spring" width="1000" height="392" loading="lazy" decoding="async">
-            <figcaption>Squeeze-film damper non-linearity model.</figcaption>
-          </figure>
+          <div class="figure-stack">
+            <figure class="figure">
+              <img src="../assets/images/shaft-nonlinear/fig25-contact-model.webp" alt="Free-body diagram of the stator-rotor contact forces acting on the rotor" width="1000" height="928" loading="lazy" decoding="async">
+              <figcaption>Stator&ndash;rotor interaction non-linearity: radial and tangential contact forces on the rotor.</figcaption>
+            </figure>
+            <figure class="figure">
+              <img src="../assets/images/shaft-nonlinear/fig26-damper-model.webp" alt="Diagram of the squeeze-film damper with its ball bearing and centring spring" width="1000" height="392" loading="lazy" decoding="async">
+              <figcaption>Squeeze-film damper non-linearity model.</figcaption>
+            </figure>
+          </div>
         </div>
 
         <h2>Results</h2>
-        <div class="figure-grid">
+        <div class="figure-grid figure-grid--baseline">
           <figure class="figure">
             <img src="../assets/images/shaft-nonlinear/fig27-linear-solution.webp" alt="Amplitude against rotational speed for the linear reference model" width="1000" height="549" loading="lazy" decoding="async">
             <figcaption>Frequency response of the linear reference model.</figcaption>

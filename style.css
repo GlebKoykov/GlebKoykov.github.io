@@ -346,6 +346,22 @@ p {
   object-fit: contain;
 }
 
+/* a paragraph with its own column of figures: on a wide screen the figures
+   stand to the right of the text, one below the other, at one common width;
+   on a narrow one they drop under the paragraph in the same order */
+.figure-aside {
+  margin-bottom: 1.5rem;
+}
+
+.figure-stack {
+  display: grid;
+  gap: var(--gap);
+}
+
+.figure-stack > .figure {
+  margin-bottom: 0;
+}
+
 /* ---------- typeset equations ---------- */
 
 /* a formula set carried as text rather than as a picture: it follows the
@@ -548,6 +564,28 @@ figcaption {
     width: 85.05%;
   }
 
+  /* a schematic that is legible on its own and does not need the whole column:
+     half the text width, centred, so it reads as a plate rather than a page
+     divider - narrow screens keep the full width, where it is small already */
+  .figure--half {
+    max-width: 50%;
+    margin-inline: auto;
+  }
+
+  /* figures of different aspect ratio on one row: they keep their width, but
+     hang from a common bottom line so the plots line up along their x axis
+     instead of stepping down - and the caption gets a fixed two-line slot, so
+     a longer caption cannot pull its own plot off that line */
+  .figure-grid--baseline > .figure {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .figure-grid--baseline figcaption {
+    min-height: 2lh;
+  }
+
   .meta {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -564,6 +602,18 @@ figcaption {
 @media (min-width: 960px) {
   .card-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* only on a genuinely wide screen: the paragraph keeps the left of the row
+     and the two figures take a fixed column on the right - tight beside the
+     text, but wide enough for a free-body diagram to stay readable. Below
+     this the figures go back under the paragraph, at full width, rather than
+     squeezing the text into a ribbon */
+  .figure-aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+    gap: var(--gap) calc(var(--gap) * 1.5);
+    align-items: start;
   }
 }
 
