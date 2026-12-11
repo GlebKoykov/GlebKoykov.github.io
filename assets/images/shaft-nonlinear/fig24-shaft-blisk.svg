@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="785" viewBox="0 0 1400 785"
+     role="img" aria-labelledby="fig24-title fig24-desc">
+  <title id="fig24-title">Shaft carrying a blisk, with its bearings and its two squeeze-film dampers</title>
+  <desc id="fig24-desc">Side view along the Y axis of a simply supported shaft: the blisk sits at a
+    distance l1 from the left bearing, the damper at l2, and L is the bearing span. The upper element
+    carries the z-direction stiffness kzz and damping czz, the lower one the x-direction kxx and cxx.</desc>
+  <rect width="1400" height="785" fill="#ffffff"/>
+
+  <!-- Vector redraw of figure 5 of Lalanne &amp; Ferraris, "Dynamique des rotors en flexion"
+       (Techniques de l'Ingenieur B 5110), the model used by the LTDS internship report.
+       The source artwork is a 342 x 193 px scan; every coordinate below is in those source
+       pixels and the whole drawing is scaled x4.0936 / x4.0674 by the group transform, so the
+       intrinsic size stays exactly 1400 x 785 like the WebP it replaces, but it stays crisp
+       at any zoom and on HiDPI screens. -->
+  <g transform="scale(4.093567 4.067358)" fill="none" stroke="#16181d"
+     stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- ============ shaft, blisk, centre line ============ -->
+    <path d="M51 114 H123 M142 114 H310 M51 133 H123 M142 133 H310" stroke-width="1.3"/>
+    <path d="M51 123.5 H123 M142 123.5 H310" stroke-width="0.85" stroke-dasharray="17 5 2 5"/>
+    <rect x="123" y="78" width="19" height="91" stroke-width="1.3"/>
+    <path d="M132.5 78 V169" stroke-width="0.85" stroke-dasharray="12 4 2 4"/>
+
+    <!-- ============ reference frame ============ -->
+    <path d="M51 123 V5" stroke-width="1.15"/>
+    <path d="M51 2.5 47.6 12 H54.4 Z" fill="#16181d" stroke="none"/>
+    <path d="M51 123.5 L9 166" stroke-width="1.15"/>
+    <path d="M2 173 10.8 168.6 6.2 164.2 Z" fill="#16181d" stroke="none"/>
+    <path d="M310 4 V126" stroke-width="1.15"/>
+    <path d="M310 123.5 H334" stroke-width="1.15"/>
+    <path d="M338 123.5 328 120.2 V126.8 Z" fill="#16181d" stroke="none"/>
+
+    <!-- ============ bearings ============ -->
+    <path d="M51 123 L41 143 H61 Z" stroke-width="1.15"/>
+    <path d="M310 126 L300 143 H320 Z" stroke-width="1.15"/>
+
+    <!-- ============ dimensions L, l2, l1 ============ -->
+    <path d="M51 21 H310 M51 54 H239 M51 86 H132.5" stroke-width="0.85"/>
+    <path d="M51 21 58 18.6 V23.4 Z M310 21 303 18.6 V23.4 Z" fill="#16181d" stroke="none"/>
+    <path d="M51 54 58 51.6 V56.4 Z M239 54 232 51.6 V56.4 Z" fill="#16181d" stroke="none"/>
+    <path d="M51 86 58 83.6 V88.4 Z M132.5 86 125.5 83.6 V88.4 Z" fill="#16181d" stroke="none"/>
+
+    <!-- ============ damper kzz / czz (above the shaft) ============ -->
+    <path d="M239.5 42.5 V80 M239.5 107 V114" stroke-width="1.15"/>
+    <path d="M228 70 H254" stroke-width="1.05"/>
+    <path d="M228.5 70 233 64 M234.5 70 239.5 64 M241 70 246 64 M247.5 70 251.5 64
+             M253.5 70 258.5 64" stroke-width="0.85"/>
+    <rect x="215" y="80" width="51.5" height="27" stroke-width="1.25"/>
+    <path d="M215 87 221.5 89.5 207.5 94 222 98.5 215 101" stroke-width="1.1"/>
+    <path d="M264 94 H269" stroke-width="1.1"/>
+    <path d="M260 91 V100 H273 V91" stroke-width="1.1"/>
+
+    <!-- ============ damper kxx / cxx (below the shaft) ============ -->
+    <path d="M239.5 123.5 L226.5 139" stroke-width="1.15"/>
+    <path d="M200 139 H252 L230 165 H178 Z" stroke-width="1.25"/>
+    <path d="M200 139 195.5 145.5 196.5 147 184.5 152 190 156.5 182 160.5 178 165"
+          stroke-width="1.1"/>
+    <g transform="translate(252 139) rotate(130.21)">
+      <path d="M0 0 H19 M31 0 H34" stroke-width="1.15"/>
+      <path d="M19 -3 V3" stroke-width="1.1"/>
+      <path d="M9 -4.5 H21 L27.5 4.8 H17" stroke-width="1.1"/>
+    </g>
+    <path d="M200 166 L188 182" stroke-width="1.15"/>
+    <path d="M175 182 H201" stroke-width="1.05"/>
+    <path d="M174 182.5 168.5 186 M180 182.5 174.5 186 M186 182.5 181 186
+             M192.5 182.5 187 186 M198.5 182.5 193 186" stroke-width="0.85"/>
+
+    <!-- ============ labels ============ -->
+    <g fill="#16181d" stroke="none" font-family="'Times New Roman', Times, Georgia, serif"
+       font-style="italic" font-size="17">
+      <text x="45" y="12.5" text-anchor="end">Z</text>
+      <text x="172.5" y="15.5" text-anchor="middle">L</text>
+      <text x="138" y="46.5" text-anchor="middle">&#8467;<tspan font-size="12" dy="5.5">2</tspan></text>
+      <text x="89" y="77.5" text-anchor="middle">&#8467;<tspan font-size="12" dy="5.5">1</tspan></text>
+      <text x="204.5" y="96.5" text-anchor="end">k<tspan font-size="12" dy="5.5">zz</tspan></text>
+      <text x="278.5" y="96">c<tspan font-size="12" dy="5.5">zz</tspan></text>
+      <text x="179" y="151.5" text-anchor="end">k<tspan font-size="12" dy="5.5">xx</tspan></text>
+      <text x="254.5" y="152.5">c<tspan font-size="12" dy="5.5">xx</tspan></text>
+      <text x="15.5" y="180.5" text-anchor="middle">X</text>
+      <text x="334" y="143.5" text-anchor="middle">Y</text>
+    </g>
+  </g>
+</svg>
