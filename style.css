@@ -514,6 +514,23 @@ figcaption {
   margin-top: 2.25rem;
 }
 
+/* body copy on the project pages is set justified, so every paragraph closes on
+   a straight right edge; the measure is capped at 68ch and the aside column is
+   narrower still, so the word spacing stays even.
+   headings, captions, labels and the metadata rows keep their ragged right -
+   justifying a two-line caption only stretches its first line across the plate */
+.project-body p,
+.project-body .plain-list li,
+.page-head .lede {
+  text-align: justify;
+}
+
+/* text-align is inherited, so a caption on a figure that sits inside a
+   justified bullet would be stretched too - hold the captions flush left */
+.project-body figcaption {
+  text-align: left;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
