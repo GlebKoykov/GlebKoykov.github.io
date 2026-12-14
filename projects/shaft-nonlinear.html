@@ -109,13 +109,29 @@
 
         <h2>Approach</h2>
         <div class="figure-aside">
-          <p>
-            Each non-linearity was added to a common baseline model so the effect of one change could be
-            read directly on the frequency response function. Time integration was used as the reference
-            solver because it makes no assumption about the shape of the response; HBM was used as the
-            efficient alternative once periodicity could be assumed, which gave a cross-check between
-            two independent methods.
-          </p>
+          <div class="figure-aside-text">
+            <p>
+              All three models share one baseline: a shaft of length L carrying a blisk, treated as a solid
+              disc, with spring bearings and an unbalanced mass as the only excitation. A Rayleigh&ndash;Ritz
+              reduction with the first bending shape sin(&pi;y/L) leaves two orthogonal degrees of freedom, so
+              each model is a 2&times;2 system solved in MATLAB with ode45, carrying each end state into the
+              next speed step.
+            </p>
+            <p>
+              The stator&ndash;rotor non-linearity acts only while the whirl exceeds the clearance: with
+              g = &Vert;q&Vert; &minus; g<sub>0</sub> the radial force points along the displacement, the full
+              model adding a tangential component ten times smaller (&mu; = 0.1). Three initial states were
+              compared &mdash; constant, continuation from the previous speed, and a linear predictor &mdash;
+              because a poor start lets the run slip onto the linear branch.
+            </p>
+            <p>
+              The squeeze-film damper replaces contact with the pressure of an oil film: its force follows the
+              radial displacement &epsilon; and the angular position &phi;, splits into radial and tangential
+              parts, and joins the unbalance and the weight of the disc. There is no clearance to switch on, so
+              ode45 and ode15s agreed; far from resonance the curves reproduce the published results, near the
+              peak they did not.
+            </p>
+          </div>
 
           <div class="figure-stack">
             <figure class="figure">
