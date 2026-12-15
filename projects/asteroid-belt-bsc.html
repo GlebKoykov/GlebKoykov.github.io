@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Spacecraft design for a mission to the asteroid belt - Gleb Koykov</title>
-  <meta name="description" content="Bachelor's thesis at Bauman Moscow State Technical University: heliocentric transfer to asteroid (16) Psyche built from Lambert's problem with a launch-window search on transfer mass, and the spacecraft's systems laid out and modelled in Autodesk Inventor.">
+  <meta name="description" content="Bachelor's thesis at Bauman Moscow State Technical University: heliocentric transfer to asteroid (16) Psyche built from Lambert's problem with a launch-date and flight-time sweep ranked on the heliocentric departure speed, and the spacecraft's systems sized and modelled in Autodesk Inventor.">
 
   <link rel="canonical" href="https://glebkoykov.github.io/projects/asteroid-belt-bsc.html">
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Spacecraft design for a mission to the asteroid belt">
-  <meta property="og:description" content="Bachelor's thesis: Lambert's problem and launch-window optimisation for a transfer to asteroid (16) Psyche, plus spacecraft layout and systems in Autodesk Inventor.">
+  <meta property="og:description" content="Bachelor's thesis: Lambert's problem and a launch-date and flight-time sweep for a transfer to asteroid (16) Psyche, plus spacecraft layout and systems in Autodesk Inventor.">
   <meta property="og:url" content="https://glebkoykov.github.io/projects/asteroid-belt-bsc.html">
 
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -45,7 +45,8 @@
         <p class="lede">
           Bachelor's thesis: a spacecraft able to fly from Earth to asteroid (16) Psyche. The
           heliocentric transfer was built from Lambert's problem, the departure date came out of a
-          mass criterion, and the vehicle and its systems were designed and modelled in 3D.
+          search over launch dates and flight times, and the vehicle and its systems were sized and
+          modelled in 3D.
         </p>
 
         <dl class="meta">
@@ -71,21 +72,38 @@
       <!-- Sega: full-measure paragraphs - the 68ch cap is lifted here (style.css .project-body--full-measure) so the Approach text closes on the same right edge as My contribution and Takeaways -->
       <div class="project-body project-body--full-measure">
         <h2>Objective</h2>
-        <!-- Sega: moved to the right of the Objective text with figure-aside, the same treatment as the shaft-nonlinear Approach; figure-aside--wide makes this figure column 25% wider (style.css) -->
+        <!-- Sega: moved to the right of the Objective text with figure-aside, the same treatment as the shaft-nonlinear Objective; figure-aside--wide makes this figure column 25% wider (style.css) -->
         <div class="figure-aside figure-aside--wide">
           <div class="figure-aside-text">
             <p>
-              The thesis had to answer two questions at once: which trajectory takes a spacecraft from
-              Earth to asteroid (16) Psyche, and what does the vehicle that flies it look like? The first
-              is a boundary-value problem in orbital mechanics; the second is a system design problem,
-              and its mass and volume envelope is set by the answer to the first.
+              Psyche is a main-belt asteroid of the metallic M class: 240 &times; 185 &times; 145 km,
+              2.27 &times; 10<sup>19</sup> kg, a density of 3.3 &plusmn; 0.7 g/cm&sup3;, a semimajor axis
+              of 437 &times; 10<sup>6</sup> km at 3.1&deg; of inclination, and an axial period of
+              4.196 h. It carries close to 1 % of the mass of the whole belt, which is why it is worth the
+              trip: a body that large and that dense is a plausible ore body, and a mission that can
+              reach it can begin to say what it is made of.
+            </p>
+            <p>
+              The thesis had two questions to answer at once &ndash; which trajectory reaches it, and
+              what the vehicle that flies it looks like. They are one problem, because the mass and the
+              volume a spacecraft is allowed come from the transfer that carries it: a launch from a low
+              Earth orbit through a given upper stage fixes the mass that can be sent to Psyche, and
+              everything on board has to fit inside that.
+            </p>
+            <p>
+              The trajectory is a Lambert problem. Fix a departure date and a flight time and the
+              positions of the Earth at the start and of Psyche at the end are fixed; one conic then
+              joins the two points in the required time. Launch date and flight time are therefore the
+              only two free parameters, and sweeping them turns the choice of a trajectory into a search
+              &ndash; which is what fig. 1 shows: arcs leaving one point of the Earth's orbit for
+              different arrival points on Psyche's.
             </p>
           </div>
 
           <div class="figure-stack">
             <figure class="figure">
-              <img src="../assets/images/asteroid-belt-bsc/fig01-transfer-solutions.webp" alt="Plot of several heliocentric transfer arcs from Earth to asteroid Psyche" width="1042" height="874" loading="eager" fetchpriority="high" decoding="async">
-              <figcaption>Different solutions for the heliocentric transfer from Earth to asteroid Psyche, coming out of the departure-date sweep.</figcaption>
+              <img src="../assets/images/asteroid-belt-bsc/fig01-transfer-solutions.webp" alt="Heliocentric plot: the Sun at the centre, the Earth's orbit as a small circle, Psyche's orbit as a large one, and three coloured Lambert arcs from a marked point on the Earth orbit to marked points on Psyche's orbit" width="1042" height="874" loading="eager" fetchpriority="high" decoding="async">
+              <figcaption>Fig. 1 &mdash; Candidate transfers: the Sun at the centre, the Earth's orbit inside and Psyche's outside, with Lambert arcs from one departure point to different arrival points.</figcaption>
             </figure>
           </div>
         </div>
@@ -93,56 +111,101 @@
         <h2>My contribution</h2>
         <ul class="plain-list">
           <li>
-            Solved Lambert's problem for the Earth&ndash;Psyche transfer with a chemical propulsion
-            stage, turning each pair of departure and arrival dates into a required velocity increment.
+            Solved Lambert's problem for the Earth&ndash;Psyche transfer for every pair of departure and
+            arrival dates &ndash; conic type from the parabolic flight time, then the elements from the
+            two radii and the angular range &ndash; and reduced each solution to the two increments the
+            vehicle has to deliver: 4.863 km/s from a low Earth orbit and 5.529 km/s at arrival.
           </li>
           <li>
-            Swept the departure date over the window 01/01/2018 &ndash; 27/09/2020 (about 1000 days)
-            and ranked the solutions by the propellant mass each transfer would need, so the departure
-            date became a design output instead of an assumption.
+            Swept the departure date over 1 January 2018 &ndash; 1 January 2024 and the flight time over
+            50&ndash;1000 days in one-day steps, ranked the solutions on the heliocentric speed the
+            transfer asks for at its start, and took the minimum: departure 11 June 2018, 499 days of
+            flight, arrival 19 October 2019.
           </li>
           <li>
-            Compared the resulting trajectories and kept the one that minimised the required transfer
-            mass.
+            Computed the transfer orbit that comes out of it &ndash; eccentricity 0.446, focal parameter
+            2.195 &times; 10<sup>8</sup> km, inclination 7.75 &times; 10<sup>&minus;3</sup>&deg; &ndash;
+            and the departure geometry it implies: Baikonur, Proton-M with a Briz-M upper stage, a
+            51.5&deg; parking orbit.
           </li>
           <li>
-            Designed the structural layout scheme of the spacecraft: power supply, communications,
-            navigation, control and correction, and main propulsion systems.
+            Sized the spacecraft from the transfer: the Briz-M puts a ceiling of 2919 kg on the vehicle,
+            and the arrival burn at 302 s of specific impulse takes 2468 kg of NDMG/AT with it, leaving
+            452 kg at Psyche.
           </li>
           <li>
-            Studied each system and modelled the complete vehicle &ndash; main layout and general view
-            &ndash; in Autodesk Inventor.
+            Designed the vehicle around that envelope &ndash; central AMg6 tube, tanks on frames, a
+            hexagonal instrument bay, two 4 m&sup2; array wings for 400 W at 2.87 AU, dish and main
+            engine at the two ends &ndash; and modelled it in Autodesk Inventor, closing at 2914 kg.
           </li>
         </ul>
 
         <h2>Approach</h2>
         <p>
-          The work ran on two coupled tracks. The trajectory track treated the transfer as a Lambert
-          arc: fix the departure and arrival dates, solve the boundary-value problem, convert the
-          result into a velocity increment and a propellant mass. Sweeping the departure date turned
-          mission design into a one-dimensional search with a physical criterion, rather than a
-          hand-picked launch date. The design track then sized and placed each subsystem inside the
-          mass and volume envelope the trajectory allowed, so the layout stayed consistent with the
-          mission instead of being drawn first and justified afterwards.
+          The trajectory track assumes zero-radius spheres of influence: two bodies at a time, the Earth
+          near departure and Psyche near arrival, the Sun in between, and each burn an impulse. That
+          reduces the heliocentric leg to Lambert's equation &ndash; the conic is picked by comparing the
+          required flight time with the parabolic one, then the focal parameter, the eccentricity and
+          the true anomaly follow from the two radii and the angular range, and from those the
+          heliocentric velocities at departure and arrival. The criterion that ranks the sweep is the
+          heliocentric speed the transfer asks for at its start, because that is what the upper stage
+          has to supply on top of the Earth's own velocity.
+        </p>
+        <p>
+          At the Earth end the requirement becomes a hyperbolic excess speed, rotated into an equatorial
+          frame and matched to a launch site and a launch vehicle. Baikonur and Proton-M with the Briz-M
+          upper stage were the choice; the site fixes the inclination of the parking orbit at 51.5&deg;,
+          while the longitude of the ascending node is free, because it follows from the time of day the
+          launch is made.
+        </p>
+        <p>
+          The design track then runs from the top down. The transfer gives the departure increment,
+          Tsiolkovsky on the Briz-M gives the largest spacecraft the launch can carry, and the arrival
+          increment with the 11D458M engine turns that ceiling into propellant and a mass left at the
+          asteroid. Everything else is sized inside it: tanks by volume and wall stress, the instrument
+          bay as a hexagonal box on the central tube with honeycomb shelves to keep the mass down, the
+          arrays from the power the payload needs at 2.87 AU, and the whole layout drawn in Autodesk
+          Inventor.
         </p>
 
         <h2>Results</h2>
-        <!-- Sega: moved to the right of the Results text with figure-aside, the same treatment as the shaft-nonlinear Approach; figure-aside--wide makes this figure column 25% wider (style.css) -->
+        <!-- Sega: moved to the right of the Results text with figure-aside, the same treatment as the shaft-nonlinear Objective; figure-aside--wide makes this figure column 25% wider (style.css) -->
         <div class="figure-aside figure-aside--wide">
           <div class="figure-aside-text">
             <p>
-              The outcome was a set of feasible transfers across the departure window and a complete 3D
-              layout of the spacecraft for the selected one, including the arrangement of its power,
-              communications, navigation, control and propulsion systems. The mass and geometry produced
-              by the trajectory solution were carried straight into the vehicle layout, so the two halves
-              of the thesis ended up on the same drawing.
+              The sweep has a clear minimum (fig. 1): departure on 11 June 2018 with 499 days of flight
+              puts the spacecraft at Psyche on 19 October 2019, on an orbit of eccentricity 0.446 and
+              focal parameter 2.195 &times; 10<sup>8</sup> km &ndash; a semimajor axis of
+              274 &times; 10<sup>6</sup> km, 1.83 AU, whose aphelion of 2.6 AU reaches slightly past
+              where Psyche is when the spacecraft arrives. The inclination of
+              7.75 &times; 10<sup>&minus;3</sup>&deg; keeps the transfer in the ecliptic, which is what a
+              launch from a 51.5&deg; parking orbit can be put onto.
+            </p>
+            <p>
+              The vehicle that comes out of those numbers is in fig. 2: a central tube carrying the
+              stack, the two large propellant tanks with the pressurant spheres around the axis, the
+              hexagonal instrument bay and its payload above them, the dish on a frame over the bay, the
+              two array wings out to the sides and the main engine on its frame at the bottom. The mass
+              summary closes at 2914 kg against the 2919 kg the launch allows, and 2488 kg of it is
+              propellant &ndash; 1234 kg of NDMG, the same of AT and 20 kg of pressurant &ndash; with
+              40 kg for the tube, 78 and 36 kg for the two tanks, 120 kg for the instrument bay, 36 kg
+              for the arrays and 18 kg for the antenna.
+            </p>
+            <p>
+              The distance shows most clearly in the power system. At 2.87 AU the solar flux is
+              165.9 W/m&sup2;, so the 400 W the spacecraft needs take 7.5 m&sup2; of cells &ndash;
+              8 m&sup2; with margin, in two 4 &times; 1 m wings, 27.6 kg of gallium arsenide at about
+              40 % &ndash; against a 57 kg radioisotope generator that would give only 300 W. The payload
+              was chosen for the same mission: a television camera of 1 kg, a visible and infrared
+              spectrometer of 10 kg and a gamma-ray and neutron detector of 10 kg for the surface
+              composition, with a star tracker (4.4 kg, 10 W) and a sun sensor (0.65 kg) for attitude.
             </p>
           </div>
 
           <div class="figure-stack">
             <figure class="figure">
-              <img src="../assets/images/asteroid-belt-bsc/fig02-layout-scheme.webp" alt="Autodesk Inventor model of the spacecraft with solar panels, tanks and thrusters" width="1398" height="1400" loading="lazy" decoding="async">
-              <figcaption>3D model of the designed spacecraft with its systems and primary layout.</figcaption>
+              <img src="../assets/images/asteroid-belt-bsc/fig02-layout-scheme.webp" alt="Autodesk Inventor model of the spacecraft: two blue solar array wings on red booms, a brown instrument bay with a dish antenna on top, yellow pressurant spheres, green and orange propellant tanks below and thrusters at the bottom" width="1398" height="1400" loading="lazy" decoding="async">
+              <figcaption>Fig. 2 &mdash; The spacecraft in Autodesk Inventor: central tube with the propellant tanks and pressurant spheres, the instrument bay and payload, the dish above and the main engine below.</figcaption>
             </figure>
           </div>
         </div>
@@ -150,14 +213,15 @@
         <h2>Takeaways</h2>
         <ul class="plain-list">
           <li>
-            <strong>What worked:</strong> treating the departure date as a search variable instead of
-            a guess turned a picked trajectory into a justified one, and the mass criterion made the
-            comparison between candidate solutions objective.
+            <strong>What worked:</strong> treating the departure date and the flight time as search
+            variables instead of a guess turned a picked trajectory into a justified one, and ranking
+            the sweep on the departure speed made the comparison between candidates objective &ndash;
+            the criterion is the increment the upper stage actually has to pay for.
           </li>
           <li>
-            <strong>Limits:</strong> the transfer assumed chemical propulsion and an impulsive
-            two-body model, the structure was not sized in detail, and the system masses were
-            first-order estimates.
+            <strong>Limits:</strong> the transfer assumed chemical propulsion and an impulsive two-body
+            model, the structure was not sized in detail, and the system masses were first-order
+            estimates. The vehicle is 85 % propellant, which is the chemical baseline showing.
           </li>
           <li>
             <strong>Next:</strong> allow low-thrust and gravity-assist options, add a structural
