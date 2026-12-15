@@ -73,13 +73,16 @@ stops working. Remember to update the `canonical` and `og:url` tags afterwards.
 
 30 of the 31 figures come from `Gleb KOYKOV project portfolio.pdf`, which numbers them and captions
 them; where the PDF copy was cropped or downsampled, the original media inside `Portfolio 1.docx` was
-used instead (18 EMF vector drawings re-rendered at 2880 px, 12 native rasters). The thirty-first - the
-Pontryagin equation sheet - is set as text now instead of shipped as a picture (see *Equations* below).
+used instead (18 EMF vector drawings re-rendered at 2880 px, 12 native rasters). The shaft model,
+figure 24, is the one redraw: the PDF copy is a 342x193 px scan, so the drawing was rebuilt as vector
+at the same 1400x785 size and ships as SVG. The thirty-first - the Pontryagin equation sheet - is set
+as text now instead of shipped as a picture (see *Equations* below).
 The site ships 38 files totalling about 1.1 MB, and the largest is 78 KB.
 
 - `assets/images/<page>/figNN-<name>.webp` - the figures of that page, numbered as in the portfolio
   PDF (1-31). 1400 px on the long edge for a full-width figure, 1000 px for a figure inside a
-  `.figure-grid`.
+  `.figure-grid`. The extension is `.webp` everywhere except the redrawn shaft model
+  (`shaft-nonlinear/fig24-shaft-blisk.svg`).
 - `assets/images/cards/<page>.webp` - 640x400 centre crops for the homepage cards, at the same 16:10
   the cards use.
 
@@ -139,12 +142,14 @@ To add or replace a figure, drop the WebP next to the others and keep the markup
 </figure>
 ```
 
-On a page whose prose refers to its figures (`pipeline-shm` and `psyche-spacecraft` so far), every
-`figcaption` opens with `Fig. N &mdash; `, numbered from 1 in the order the figures appear in the
-document - not in the order of the file names, which follow the portfolio PDF. The text cites them the
-same way the prose reads: `(fig. 1)`, `(figs. 3 and 4)`, `Figures 3&ndash;6` for a run. Numbering is per
-page, so an aside figure counts as one of the numbers the way the reader meets it - on
-`psyche-spacecraft` that includes the typeset Pontryagin sheet, which is fig. 3 in a bullet.
+On a page whose prose refers to its figures (`pipeline-shm`, `psyche-spacecraft` and `shaft-nonlinear`
+so far), every `figcaption` opens with `Fig. N &mdash; `, numbered from 1 in the order the figures
+appear in the document - not in the order of the file names, which follow the portfolio PDF. The text
+cites them the same way the prose reads: `(fig. 1)`, `(figs. 3 and 4)`, `Figures 3&ndash;6` for a run.
+Numbering is per page, so an aside figure counts as one of the numbers the way the reader meets it - on
+`psyche-spacecraft` that includes the typeset Pontryagin sheet, which is fig. 3 in a bullet, and on
+`shaft-nonlinear` the redrawn shaft model, which is fig. 1 while its file keeps the portfolio number
+(`fig24-shaft-blisk.svg`).
 
 Always write a real `alt` description - it is what a recruiter with a screen reader, and Google,
 will read. `check_site.py` (kept outside the repository) verifies that every `src` resolves, sits

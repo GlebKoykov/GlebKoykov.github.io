@@ -75,17 +75,24 @@
         <div class="figure-aside figure-aside--wide">
           <div class="figure-aside-text">
             <p>
-              Linear rotor-dynamics models are fast but stop being valid once contact between stator and
-              rotor, or the behaviour of a squeeze-film damper, becomes significant. The objective was to
-              quantify how each of those non-linearities deforms the frequency response of a shaft with a
-              blisk, and to check which solution methods remain trustworthy.
+              Linear rotor dynamics is fast and exact while the shaft stays clear of its stator. Real
+              machines do not stay clear: the shaft rubs on the casing, and the bearings run on a film
+              of oil that only carries load while it is squeezed.
+            </p>
+            <p>
+              The internship asked how far those non-linearities deform the response of a blisk-carrying
+              shaft, and whether harmonic balance still matches a time integration.
+            </p>
+            <p>
+              The reference is the model of fig. 1: a blisk treated as a solid disc, spring supports,
+              unbalance as the only excitation. Three variants then change one thing at a time.
             </p>
           </div>
 
           <div class="figure-stack">
             <figure class="figure">
-              <img src="../assets/images/shaft-nonlinear/fig24-shaft-blisk.svg" alt="Schematic of the shaft carrying a blisk, with its bearings and damper parameters" width="1400" height="785" loading="eager" fetchpriority="high" decoding="async">
-              <figcaption>Shaft with blisk model, with the stiffness and damping parameters of the bearings and squeeze-film dampers.</figcaption>
+              <img src="../assets/images/shaft-nonlinear/fig24-shaft-blisk.svg" alt="Side view of the shaft-with-blisk model: the disc at l1, the squeeze-film damper at l2, the bearing span L, and the support stiffness and damping kzz, czz, kxx and cxx" width="1400" height="785" loading="eager" fetchpriority="high" decoding="async">
+              <figcaption>Fig. 1 &mdash; Shaft with blisk model: the disc at l<sub>1</sub>, the bearing span L, and the squeeze-film damper at l<sub>2</sub> on supports with stiffness and damping k<sub>zz</sub>, c<sub>zz</sub> and k<sub>xx</sub>, c<sub>xx</sub>.</figcaption>
             </figure>
           </div>
         </div>
@@ -93,88 +100,121 @@
         <h2>My contribution</h2>
         <ul class="plain-list">
           <li>
-            Built the shaft-with-blisk model and studied several alternative non-linear formulations
-            of the problem in MATLAB.
+            Built the shaft-with-blisk model in MATLAB and studied four variants on it: the linear
+            rotor, a radial stator&ndash;rotor contact, a full contact model, and a squeeze-film damper.
           </li>
           <li>
-            Analysed stator&ndash;rotor interaction using two levels of fidelity: a radial contact
-            force only, and a full contact force with both radial and tangential components.
+            Analysed stator&ndash;rotor interaction at two levels of fidelity (fig. 2): a radial contact
+            force only, and a full contact force with a tangential component ten times smaller
+            (&mu; = 0.1).
           </li>
           <li>
-            Modelled the squeeze-film damper non-linearity as a separate case and solved it with the
-            same tools.
+            Modelled the squeeze-film damper non-linearity as a separate case (fig. 3), with the film
+            force built from short-bearing pressure integrals in its radial and tangential parts.
           </li>
           <li>
-            Obtained the response using time integration, and compared it against Harmonic Balance
-            Method solutions and against the linear baseline.
+            Obtained the responses by time integration with ode45, and set them against the linear
+            baseline (fig. 4) and against Harmonic Balance Method solutions (fig. 6).
           </li>
           <li>
-            Studied the sensitivity of the non-linear results to the initial conditions for the
-            stator&ndash;rotor interaction model.
+            Tested three initial-condition strategies &mdash; constant, carried over from the previous
+            speed, and a linear predictor &mdash; and measured how much the response depends on the
+            choice (fig. 5).
           </li>
         </ul>
 
         <h2>Approach</h2>
-        <div class="figure-aside">
+        <!-- Sega: figure-aside--wide, so the two model schematics get the same wider figure column as the Objective above -->
+        <div class="figure-aside figure-aside--wide">
           <div class="figure-aside-text">
             <p>
-              All three models share one baseline: a shaft of length L carrying a blisk, treated as a solid
-              disc, with spring bearings and an unbalanced mass as the only excitation. A Rayleigh&ndash;Ritz
-              reduction with the first bending shape sin(&pi;y/L) leaves two orthogonal degrees of freedom, so
-              each model is a 2&times;2 system solved in MATLAB with ode45, carrying each end state into the
-              next speed step.
+              All four models share one baseline: a shaft of length L carrying a blisk, treated as a solid
+              disc, on spring supports, with an unbalanced mass as the only excitation (fig. 1). A
+              Rayleigh&ndash;Ritz reduction with the first bending shape sin(&pi;y/L) leaves two orthogonal
+              degrees of freedom, so each model is a 2&times;2 system solved in MATLAB with ode45, the speed
+              swept in steps from standstill, each end state carried into the next step, and the steps made
+              finer near the peaks.
             </p>
             <p>
               The stator&ndash;rotor non-linearity acts only while the whirl exceeds the clearance: with
-              g = &Vert;q&Vert; &minus; g<sub>0</sub> the radial force points along the displacement, the full
-              model adding a tangential component ten times smaller (&mu; = 0.1). Three initial states were
-              compared &mdash; constant, continuation from the previous speed, and a linear predictor &mdash;
-              because a poor start lets the run slip onto the linear branch.
+              g = &Vert;q&Vert; &minus; g<sub>0</sub> the radial force points along the displacement and
+              switches on when g &gt; 0, and the full model adds a tangential component ten times smaller
+              (&mu; = 0.1) &mdash; the normal and tangential forces f<sub>n</sub>, f<sub>t</sub> of
+              fig. 2. The clearance g<sub>0</sub> is 4 &times; 10<sup>&minus;6</sup> m for the radial model
+              of fig. 5 and 0.105 for the dimensionless model with friction. The contact makes the problem
+              stiff, so three initial states were compared: constant, continuation from the previous speed,
+              and a linear predictor.
             </p>
             <p>
-              The squeeze-film damper replaces contact with the pressure of an oil film: its force follows the
-              radial displacement &epsilon; and the angular position &phi;, splits into radial and tangential
-              parts, and joins the unbalance and the weight of the disc. There is no clearance to switch on, so
-              ode45 and ode15s agreed; far from resonance the curves reproduce the published results, near the
-              peak they did not.
+              The squeeze-film damper replaces contact with the pressure of an oil film (fig. 3): its force
+              follows the radial displacement &epsilon; and the angular position &phi;, splits into radial
+              and tangential parts, and joins the unbalance and the weight of the disc. There is no
+              clearance to switch on, so ode45 and ode15s agreed; far from resonance the curves reproduce
+              the published results, near the peak they did not.
             </p>
           </div>
 
           <div class="figure-stack">
             <figure class="figure">
-              <img src="../assets/images/shaft-nonlinear/fig25-contact-model.webp" alt="Free-body diagram of the stator-rotor contact forces acting on the rotor" width="1000" height="928" loading="lazy" decoding="async">
-              <figcaption>Stator&ndash;rotor interaction non-linearity: radial and tangential contact forces on the rotor.</figcaption>
+              <img src="../assets/images/shaft-nonlinear/fig25-contact-model.webp" alt="Stator-rotor contact schematic: the rotor displaced inside the stator, the contact point, and the normal and tangential forces" width="1000" height="928" loading="lazy" decoding="async">
+              <figcaption>Fig. 2 &mdash; Stator&ndash;rotor contact: the rotor (centre O<sub>R</sub>) offset inside the stator (centre O<sub>S</sub>) on elastic supports, with the normal force f<sub>n</sub> and the tangential force f<sub>t</sub> at the touch point.</figcaption>
             </figure>
             <figure class="figure">
-              <img src="../assets/images/shaft-nonlinear/fig26-damper-model.webp" alt="Diagram of the squeeze-film damper with its ball bearing and centring spring" width="1000" height="392" loading="lazy" decoding="async">
-              <figcaption>Squeeze-film damper non-linearity model.</figcaption>
+              <img src="../assets/images/shaft-nonlinear/fig26-damper-model.webp" alt="Squeeze-film damper model: ball bearings with squeeze films at both ends of the shaft, centring springs, and the disc in the middle" width="1000" height="392" loading="lazy" decoding="async">
+              <figcaption>Fig. 3 &mdash; Squeeze-film damper model: ball bearings with squeeze films at both ends of the shaft, centring springs, and the disc at O<sub>1</sub>.</figcaption>
             </figure>
           </div>
         </div>
 
         <h2>Results</h2>
-        <!-- Sega: the Results text now comes before the figures -->
+        <!-- Sega: the Results text now comes before the figures; the captions carry the page's figure numbers (figs. 4-7) so the references in the text point at them -->
         <p>
-          The comparisons showed where the non-linear models depart from the linear prediction and
-          where the two numerical approaches agree, which is what makes the result usable: it tells
-          you when a cheap HBM solution is enough and when time integration is required.
+          The linear model sets the yardstick (fig. 4): the response peaks between 3 and
+          4 &times; 10<sup>3</sup> RPM and leaves the top of the scale at 1.2 &times; 10<sup>&minus;5</sup>
+          m, and the time-integration samples taken every 1000 RPM sit on the direct curve.
+        </p>
+        <p>
+          Contact starts where the whirl reaches the 4 &micro;m clearance of fig. 5. The linear curve
+          crosses the dashed g<sub>0</sub> line near 3.2 &times; 10<sup>3</sup> RPM, and the response
+          then climbs a second branch: 7.4 &times; 10<sup>&minus;5</sup> m near 4.9 &times; 10<sup>3</sup>
+          RPM with K<sub>NL1</sub> = 1, and 4.1 &times; 10<sup>&minus;5</sup> m near
+          8.2 &times; 10<sup>3</sup> RPM once the stator is five times stiffer. Which branch the solver
+          lands on depends on the initial state as well: the constant-IC run falls back onto the linear
+          curve where a step slips past the contact, while the carried-over and predictor starts hold the
+          non-linear points.
+        </p>
+        <p>
+          The full contact model runs on dimensionless matrices (M = I, K = 100 I,
+          g<sub>0</sub> = 0.105, K<sub>NL2</sub> = 2500, &mu; = 0.1) and can be plotted whole (fig. 6):
+          the linear resonance of 0.21 m at 10 rad/s gives way to a branch peaking at 0.49 m near
+          47 rad/s, with harmonic balance and time integration falling on one curve. A second branch
+          starts at 60 rad/s, while the linear amplitude is still under the clearance, and climbs to
+          0.36 m at 121 rad/s before dropping back to the gap line. An FFT waterfall over the same sweep
+          shows two extra branches between 0.2 and 0.4 of the normalised frequency beside the
+          synchronous line, and the extra solutions disappear when those branches do.
+        </p>
+        <p>
+          The damper alone is the harder case (fig. 7): at B = 0.015 the branch peaks at 0.75 m near
+          &omega; = 1 rad/s and jumps near 0.9 rad/s, and dropping the shaft stiffness to K = 0.7 moves
+          the peak to 0.66 m near 0.62 rad/s. ode45 and ode15s gave the same curve, and the published
+          reference is reproduced away from the peak but not at it.
         </p>
         <div class="figure-grid figure-grid--baseline">
           <figure class="figure">
-            <img src="../assets/images/shaft-nonlinear/fig27-linear-solution.webp" alt="Amplitude against rotational speed for the linear reference model" width="1000" height="549" loading="lazy" decoding="async">
-            <figcaption>Frequency response of the linear reference model.</figcaption>
+            <img src="../assets/images/shaft-nonlinear/fig27-linear-solution.webp" alt="Amplitude against rotational speed for the linear model, the direct solution compared with the time-integration samples" width="1000" height="549" loading="lazy" decoding="async">
+            <figcaption>Fig. 4 &mdash; Linear model: the direct frequency response against the time-integration samples taken every 1000 RPM.</figcaption>
           </figure>
           <figure class="figure">
-            <img src="../assets/images/shaft-nonlinear/fig28-radial-frf.webp" alt="Frequency response functions of the stator-rotor interaction model for several rotation speeds" width="1000" height="665" loading="lazy" decoding="async">
-            <figcaption>Response for the stator&ndash;rotor interaction model with radial force only.</figcaption>
+            <img src="../assets/images/shaft-nonlinear/fig28-radial-frf.webp" alt="Response of the radial-contact model at two contact stiffnesses and three initial-condition strategies, against the clearance line" width="1000" height="665" loading="lazy" decoding="async">
+            <figcaption>Fig. 5 &mdash; Radial-contact model for K<sub>NL1</sub> = 1 and K<sub>NL1</sub> = 5 with the three initial-state strategies, against the 4 &micro;m clearance g<sub>0</sub>.</figcaption>
           </figure>
           <figure class="figure">
-            <img src="../assets/images/shaft-nonlinear/fig29-hbm-vs-time.webp" alt="Amplitude against excitation frequency comparing HBM, time integration and the linear solution" width="1000" height="651" loading="lazy" decoding="async">
-            <figcaption>Linear, HBM and time-integration results compared for the full contact model.</figcaption>
+            <img src="../assets/images/shaft-nonlinear/fig29-hbm-vs-time.webp" alt="Amplitude against rotational speed comparing the linear, harmonic-balance and time-integration solutions of the full contact model" width="1000" height="651" loading="lazy" decoding="async">
+            <figcaption>Fig. 6 &mdash; Full contact model: linear solution, harmonic-balance solution and time integration over one sweep, with the clearance g<sub>0</sub>.</figcaption>
           </figure>
           <figure class="figure">
-            <img src="../assets/images/shaft-nonlinear/fig30-damper-time-integration.webp" alt="Amplitude against frequency for the squeeze-film damper model at several damper coefficients" width="1000" height="671" loading="lazy" decoding="async">
-            <figcaption>Time-integration results for the squeeze-film damper model.</figcaption>
+            <img src="../assets/images/shaft-nonlinear/fig30-damper-time-integration.webp" alt="Amplitude against frequency for the squeeze-film damper model at two shaft stiffnesses" width="1000" height="671" loading="lazy" decoding="async">
+            <figcaption>Fig. 7 &mdash; Squeeze-film damper: time-integration response for shaft stiffness K = 1 and K = 0.7 at B = 0.015.</figcaption>
           </figure>
         </div>
 
