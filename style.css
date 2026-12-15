@@ -315,8 +315,8 @@ p {
 
 .figure img {
   display: block;
-  width: 100%;
-  height: auto;
+  width: 100%; /* Sega: base image width - every figure image fills its figure box */
+  height: auto; /* Sega: base image height - follows the width/height attributes on the <img>, so nothing is ever stretched */
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -563,7 +563,7 @@ figcaption {
   }
 
   .figure-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr); /* Sega: equal image widths - two identical 1fr columns, so both figures in a row are the same width */
   }
 
   /* an odd figure left alone on the last row of a two-column grid -
@@ -585,8 +585,8 @@ figcaption {
      half the text width, centred, so it reads as a plate rather than a page
      divider - narrow screens keep the full width, where it is small already */
   .figure--half {
-    max-width: 50%;
-    margin-inline: auto;
+    max-width: 50%; /* Sega: width change - the image is halved to half the text column */
+    margin-inline: auto; /* Sega: and centred; below 720px this rule is off, so phones keep the full width */
   }
 
   /* figures of different aspect ratio on one row: they keep their width, but
@@ -594,13 +594,13 @@ figcaption {
      instead of stepping down - and the caption gets a fixed two-line slot, so
      a longer caption cannot pull its own plot off that line */
   .figure-grid--baseline > .figure {
-    display: flex;
+    display: flex; /* Sega: bottom-line alignment - the figure stretches to the full row height ... */
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: flex-end; /* Sega: ... and the image + caption are pushed to the bottom, so the shorter image hangs down to the taller one's bottom edge instead of sitting higher */
   }
 
   .figure-grid--baseline figcaption {
-    min-height: 2lh;
+    min-height: 2lh; /* Sega: caption gets a fixed two-line slot so a longer caption cannot push its image off that bottom line */
   }
 
   .meta {
