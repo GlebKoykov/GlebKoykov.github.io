@@ -74,11 +74,21 @@
         <div class="figure-aside figure-aside--wide">
           <div class="figure-aside-text">
             <p>
-              Structural health monitoring needs data: examples of how a structure responds when damage
-              is present, and what it looks like when it is not. Building those cases by hand in a
-              pre-processor does not scale, so the objective was to create a repeatable workflow that
-              produced a consistent database of pipe simulations, comparing defective and defect-free
-              pipes under torsion loading.
+              Structural health monitoring needs data: how a structure responds with damage present,
+              and how the same structure behaves when intact. Pipeline data is awkward to gather: the
+              line must be taken out of service, and it may be buried or wrapped in a shell.
+            </p>
+            <p>
+              Torsional guided-wave inspection measures with transducer rings (fig. 1), but tuning a
+              detector for them needs labelled examples, and building those by hand does not scale.
+              The objective was therefore a repeatable workflow producing a consistent database of
+              defective and defect-free pipes under torsion loading.
+            </p>
+            <p>
+              Each case is a pair: the pipe as designed and the same pipe with a rectangular defect at
+              mid-length, otherwise identical, with probe points standing in for the piezoelectric
+              transducers. Tube, defect and loading parameters were swept across cases to build
+              training input for data-driven detection.
             </p>
           </div>
 
@@ -86,7 +96,7 @@
             <!-- Sega: figure--narrow kept so the portrait diagram stays capped at 28 rem once it drops under the text on a narrow screen; inside the wide 26.25 rem aside column it changes nothing -->
             <figure class="figure figure--narrow">
               <img src="../assets/images/pipeline-shm/fig17-shm-config.webp" alt="Cross-section of the pipe with piezoelectric transducers mounted on its surface" width="1340" height="1400" loading="eager" fetchpriority="high" decoding="async">
-              <figcaption>Pipeline structural health monitoring configuration: piezoelectric transducers bonded around the pipe section.</figcaption>
+              <figcaption>Fig. 1 &mdash; Pipeline structural health monitoring configuration: piezoelectric transducers bonded around the pipe section.</figcaption>
             </figure>
           </div>
         </div>
@@ -120,11 +130,30 @@
         <div class="figure-aside figure-aside--wide">
           <div class="figure-aside-text">
             <p>
-              The workflow was built as a chain of explicit stages: parametric model generation and
-              preparation in SpaceClaim, model import into Mechanical, simulation with the current
+              The workflow was built as a chain of explicit stages (fig. 2): parametric model generation
+              and preparation in SpaceClaim, model import into Mechanical, simulation with the current
               parameter set, results export, post-processing, then increment <em>i &rarr; i+1</em> and
-              repeat. Keeping the stages separate made a single case debuggable while the rest of the
-              database continued to build.
+              repeat. Both branches run in the same pass &mdash; the defect-free pipe and the pipe with
+              the defect &mdash; so the pair a case compares comes out of one iteration. Keeping the
+              stages separate kept a single case debuggable while the rest of the database built.
+            </p>
+            <p>
+              Five geometry parameters went to SpaceClaim: tube thickness, outer radius, length, crack
+              angle and the crack-length coefficient that sets defect length as a fraction of tube
+              length (figs. 3 and 4). Three went to Mechanical: moment amplitude, circular frequency and
+              a moment coefficient that raises the applied frequency.
+            </p>
+            <p>
+              In Mechanical the pipe was steel (<em>E</em> = 200 GPa, <em>&nu;</em> = 0.3,
+              <em>&rho;</em> = 7850 kg/m&sup3;) meshed with hex elements, one end face clamped and the
+              other loaded by a harmonic torque <em>M</em> = <em>A</em> cos(&omega;<em>k</em><sub>m</sub><em>t</em>)
+              (figs. 5 and 6). A transient analysis over one second exported total displacement against
+              time at every probe point.
+            </p>
+            <p>
+              Post-processing took a Hilbert transform of each probe signal to get its envelope, then
+              compared the cracked and defect-free envelopes point by point: a response that oscillates
+              at the drive frequency becomes two smooth curves that can be differenced.
             </p>
           </div>
 
@@ -132,39 +161,49 @@
             <!-- Sega: figure--narrow kept so the portrait diagram stays capped at 28 rem once it drops under the text on a narrow screen; inside the wide 26.25 rem aside column it changes nothing -->
             <figure class="figure figure--narrow">
               <img src="../assets/images/pipeline-shm/fig23-program-workflow.webp" alt="Flowchart of the Python program: model generation, import, simulation, export and post-processing inside a parameter loop" width="902" height="1400" loading="lazy" decoding="async">
-              <figcaption>Block scheme of the program workflow: each case is generated, solved and exported before the parameters are incremented.</figcaption>
+              <figcaption>Fig. 2 &mdash; Block scheme of the program workflow: each case is generated, solved and exported before the parameters are incremented.</figcaption>
             </figure>
           </div>
         </div>
 
         <h2>Results</h2>
-        <!-- Sega: the Results text now comes before the figures -->
+        <!-- Sega: the Results text now comes before the figures; captions carry the page's figure numbers (figs. 3-7) so the references in the text point at them -->
         <p>
           The program produced a structured dataset of probe-point results across parameter cases,
-          ready to be used as training input for data-driven damage detection, together with the
-          amplitude response that highlights how the defect changes the torsional behaviour of the
-          pipe.
+          ready to be used as training input for data-driven damage detection. Figures 3&ndash;6 show
+          the analysis set-up as the program built it, starting from the geometry in Ansys SpaceClaim
+          in figs. 3 and 4 &mdash; the reference pipe and the pipe with the defect at mid-length
+          &mdash; and ending with the analysis in Ansys Mechanical in figs. 5 and 6: the hex mesh of
+          the defective pipe and the clamped torsion load case.
+        </p>
+        <p>
+          Figure 7 puts the two responses of the first case side by side at probe point 1. The
+          Hilbert envelopes separate over the whole second: the defect-free pipe settles near
+          5.36 &times; 10<sup>&minus;4</sup> mm and the cracked pipe near 5.55 &times; 10<sup>&minus;4</sup>
+          mm, a steady offset of about 3&ndash;4 % in amplitude. The gap is small, but it is constant
+          in time, and repeating that comparison across every case and every probe point is the form a
+          detector would be trained on.
         </p>
         <div class="figure-grid figure-grid--even">
           <figure class="figure">
             <img src="../assets/images/pipeline-shm/fig18-pipe-no-crack.webp" alt="CAD model of the reference pipe with its length, radius and wall thickness dimensions" width="1000" height="881" loading="lazy" decoding="async">
-            <figcaption>Reference pipe model without a defect.</figcaption>
+            <figcaption>Fig. 3 &mdash; Reference pipe model with inner radius, outer radius and length.</figcaption>
           </figure>
           <figure class="figure">
             <img src="../assets/images/pipeline-shm/fig19-pipe-defect.webp" alt="CAD model of the pipe containing a defect and its crack length parameters" width="1000" height="834" loading="lazy" decoding="async">
-            <figcaption>Pipe model containing a defect.</figcaption>
+            <figcaption>Fig. 4 &mdash; Pipe model with a rectangular defect at mid-length: crack length and crack angle.</figcaption>
           </figure>
           <figure class="figure">
             <img src="../assets/images/pipeline-shm/fig20-defect-mesh.webp" alt="Finite element mesh of the pipe containing the defect" width="1000" height="706" loading="lazy" decoding="async">
-            <figcaption>Mesh of the defective pipe used for the parametric study.</figcaption>
+            <figcaption>Fig. 5 &mdash; Hex mesh of the defective pipe used for the parametric study.</figcaption>
           </figure>
           <figure class="figure">
             <img src="../assets/images/pipeline-shm/fig21-simulation-setup.webp" alt="Torsion load case applied to the defective pipe in Ansys Mechanical" width="1000" height="607" loading="lazy" decoding="async">
-            <figcaption>Torsion load case applied in Ansys Mechanical.</figcaption>
+            <figcaption>Fig. 6 &mdash; Clamped end and harmonic torsion moment applied in Ansys Mechanical.</figcaption>
           </figure>
           <figure class="figure">
             <img src="../assets/images/pipeline-shm/fig22-amplitude-compare.webp" alt="Amplitude against time comparing the responses of the cracked and the uncracked pipe" width="1000" height="817" loading="lazy" decoding="async">
-            <figcaption>Amplitude comparison between the pipe with and without a defect.</figcaption>
+            <figcaption>Fig. 7 &mdash; Hilbert envelopes of probe point 1, first case, with and without the defect.</figcaption>
           </figure>
         </div>
 
