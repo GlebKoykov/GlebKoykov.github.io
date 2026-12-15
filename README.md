@@ -96,7 +96,9 @@ Modifiers cover the layouts that do not want the plain full-width treatment:
   a `minmax(0, 21rem)` column on the right. Below 960 px the figures drop under the paragraph in the
   order they are written, which is why no size modifier is put on them - `figure--half` inside the
   21 rem column would halve it twice - with `.figure--narrow` the one exception, where the portrait
-  diagram still wants its 28 rem cap once it is back on the full column.
+  diagram still wants its 28 rem cap once it is back on the full column. `.figure-aside--wide` is the
+  same row with the figure column a quarter wider (21 rem x 1.25 = 26.25 rem) - a per-aside opt-in,
+  so the asides that want the bigger plate ask for it and the rest keep 21 rem.
 - `.figure--narrow` - for a portrait diagram (a flowchart, a cross-section). 28 rem wide, so it
   does not take over the page, and centred - except inside a `.plain-list`, where it keeps the
   bullet's left edge so it reads as part of that point.

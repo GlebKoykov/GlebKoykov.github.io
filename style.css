@@ -632,6 +632,12 @@ figcaption {
     gap: var(--gap) calc(var(--gap) * 1.5);
     align-items: start;
   }
+
+  /* Sega: size change - a figure column a quarter wider than the base one (21 rem x 1.25 = 26.25 rem), for the
+     asides whose figures carry fine detail; only the modifier opts in, so the other asides stay at 21 rem */
+  .figure-aside--wide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26.25rem);
+  }
 }
 
 /* ---------- reduced motion ---------- */
