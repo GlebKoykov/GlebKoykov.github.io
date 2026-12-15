@@ -67,7 +67,8 @@
         </dl>
       </div>
 
-      <div class="project-body">
+      <!-- Sega: full-measure paragraphs - the 68ch cap is lifted here (style.css .project-body--full-measure) so the section text closes on the same right edge as My contribution and Takeaways -->
+      <div class="project-body project-body--full-measure">
         <h2>Objective</h2>
         <!-- Sega: moved to the right of the Objective text with figure-aside, the same treatment as the shaft-nonlinear Approach; figure-aside--wide makes this figure column 25% wider (style.css) -->
         <div class="figure-aside figure-aside--wide">
@@ -137,6 +138,13 @@
         </div>
 
         <h2>Results</h2>
+        <!-- Sega: the Results text now comes before the figures -->
+        <p>
+          The program produced a structured dataset of probe-point results across parameter cases,
+          ready to be used as training input for data-driven damage detection, together with the
+          amplitude response that highlights how the defect changes the torsional behaviour of the
+          pipe.
+        </p>
         <div class="figure-grid figure-grid--even">
           <figure class="figure">
             <img src="../assets/images/pipeline-shm/fig18-pipe-no-crack.webp" alt="CAD model of the reference pipe with its length, radius and wall thickness dimensions" width="1000" height="881" loading="lazy" decoding="async">
@@ -159,12 +167,6 @@
             <figcaption>Amplitude comparison between the pipe with and without a defect.</figcaption>
           </figure>
         </div>
-        <p>
-          The program produced a structured dataset of probe-point results across parameter cases,
-          ready to be used as training input for data-driven damage detection, together with the
-          amplitude response that highlights how the defect changes the torsional behaviour of the
-          pipe.
-        </p>
 
         <h2>Takeaways</h2>
         <ul class="plain-list">

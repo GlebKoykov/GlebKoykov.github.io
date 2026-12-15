@@ -110,6 +110,10 @@ Modifiers cover the layouts that do not want the plain full-width treatment:
   `.figure-grid`. It drops to 85% of its column - the ratio of the two aspect ratios - so both images
   reach the same height and the row keeps a single caption line, without the white bars a plate would
   leave. Its own card gives up 68 px to the page margin on the one row that uses it.
+- `.project-body--full-measure` - on the `.project-body` of a project page whose paragraphs have to
+  close on the same right edge as the `.plain-list` items above and below them. The default `p` is
+  capped at 68 ch, which ends its lines short of the column the lists run to; this lifts the cap so
+  the paragraphs fill the column. Pages without it keep the 68 ch measure.
 
 ### Equations
 

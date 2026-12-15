@@ -531,6 +531,13 @@ figcaption {
   text-align: left;
 }
 
+/* the 68ch measure the default paragraph takes ends its lines short of the
+   column the .plain-list items above and below it run to; a page whose
+   paragraphs have to close on that same right edge lifts the cap here */
+.project-body--full-measure p {
+  max-width: none; /* Sega: measure change - paragraphs fill the column, so the line end matches the list line end */
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
