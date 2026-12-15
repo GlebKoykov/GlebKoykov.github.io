@@ -70,47 +70,29 @@
 
       <!-- Sega: full-measure paragraphs - the 68ch cap is lifted here (style.css .project-body--full-measure) so Objective, Approach and Results close on the same right edge as My contribution and Takeaways -->
       <div class="project-body project-body--full-measure">
-        <h2>Objective</h2>
-        <!-- Sega: moved to the right of the Objective text with figure-aside, the same treatment as the shaft-nonlinear Objective; figure-aside--wide makes this figure column 25% wider (style.css) -->
-        <div class="figure-aside figure-aside--wide">
-          <div class="figure-aside-text">
-            <p>
-              A wing that keeps ringing after a gust is a wing that fatigues, radiates noise and wears
-              out its joints. Active control answers that at the structure itself: a piezoelectric patch
-              strains when it is driven and charges when it is strained, so one element can be the
-              actuator and another the sensor, with no hydraulic circuit and no separate actuator
-              mechanism. The project asked two questions &ndash; which piezoelectric material suits
-              actuation and which suits sensing &ndash; and what difference an active pair actually makes
-              to the dynamic response of a wing.
-            </p>
-            <p>
-              The test article is the horizontal stabiliser of a Piper PA-30 Twin Comanche, chosen for a
-              record it carries: in a 1966 flight test at NASA Dryden the tail fluttered so violently
-              that the test pilot, not a man known for caution, admitted afterwards that it frightened
-              him. That history makes the panel a credible candidate for a vibration-control study, and
-              its drawings are public, so the geometry can be rebuilt. The model carries one actuator on
-              the top skin at the root and one sensor on the bottom skin at the same station, the
-              placement taken from the study the project followed.
-            </p>
-            <p>
-              The material choice came first and was run as a selection problem rather than a preference.
-              The electromechanical coupling k<sub>p</sub><sup>2</sup> = d<sub>33</sub> g<sub>33</sub> E is
-              the quantity to maximise, and because it is a product of two charted properties the ranking
-              becomes a straight line: fig. 1 plots the charge coefficient times Young's modulus against
-              the voltage coefficient with a guide line of slope &minus;1, and the materials worth
-              pursuing sit above it. Four do &mdash; lead lanthanum zirconate titanate (PLZT), soft and
-              hard PZT, and lithium niobate; bismuth titanate, lithium tantalate, quartz and PVDF stay
-              below the line.
-            </p>
-          </div>
+        <figure class="figure">
+          <img src="../assets/images/piezo-wing/fig10-granta-selection.webp" alt="Granta EduPack chart of piezoelectric charge coefficient times Young's modulus against piezoelectric voltage coefficient, with a slope minus one guide line and PLZT, soft PZT, hard PZT and lithium niobate highlighted in green" width="1400" height="764" loading="eager" fetchpriority="high" decoding="async">
+          <figcaption>Fig. 1 &mdash; Granta EduPack selection chart: charge coefficient &times; Young's modulus against voltage coefficient, with the slope &minus;1 guide line for k<sub>p</sub><sup>2</sup>.</figcaption>
+        </figure>
 
-          <div class="figure-stack">
-            <figure class="figure">
-              <img src="../assets/images/piezo-wing/fig10-granta-selection.webp" alt="Granta EduPack chart of piezoelectric charge coefficient times Young's modulus against piezoelectric voltage coefficient, with a slope minus one guide line and PLZT, soft PZT, hard PZT and lithium niobate highlighted in green" width="1400" height="764" loading="eager" fetchpriority="high" decoding="async">
-              <figcaption>Fig. 1 &mdash; Granta EduPack selection chart: charge coefficient &times; Young's modulus against voltage coefficient, with the slope &minus;1 guide line for k<sub>p</sub><sup>2</sup>.</figcaption>
-            </figure>
-          </div>
-        </div>
+        <h2>Objective</h2>
+        <p>
+          A wing that keeps ringing after a gust fatigues, radiates noise and wears out its joints.
+          Active control answers that at the structure itself: a piezoelectric patch strains when it is
+          driven and charges when it is strained, so one element can actuate and another sense. The
+          project asked which material suits each role, and what difference an active pair makes to the
+          response of a wing.
+        </p>
+        <p>
+          The test article is the horizontal stabiliser of a Piper PA-30 Twin Comanche &ndash; a panel
+          whose 1966 NASA Dryden flutter test makes it a credible candidate, and whose drawings are
+          public &ndash; with one actuator on the top skin at the root and one sensor on the bottom skin
+          at the same station. Materials came first and as a selection problem: the coupling
+          k<sub>p</sub><sup>2</sup> = d<sub>33</sub> g<sub>33</sub> E is the quantity to maximise, and
+          because it is a product of two charted properties the ranking becomes a straight line
+          (fig. 1). PLZT, soft and hard PZT and lithium niobate sit above the slope &minus;1 guide;
+          bismuth titanate, lithium tantalate, quartz and PVDF stay below it.
+        </p>
 
         <h2>My contribution</h2>
         <ul class="plain-list">
@@ -144,41 +126,27 @@
         </ul>
 
         <h2>Approach</h2>
-        <!-- Sega: the two model setups moved beside the Approach text with figure-aside, so each model meets the paragraph that describes it; figure-aside--wide keeps the same wider figure column as the Objective -->
+        <!-- Sega: the two model setups sit beside the Approach text with figure-aside, so each model meets the paragraph that describes it; fig. 1 stays full width above the Objective -->
         <div class="figure-aside figure-aside--wide">
           <div class="figure-aside-text">
             <p>
-              The work ran material first, mechanics second, so the patch properties came from a
-              documented screen rather than from whatever made the model behave. The screen is a funnel:
-              constraints remove the materials that cannot do the job at all, objectives rank the ones
-              that can. The constraints were the same for both roles &ndash; k<sub>p</sub> above 0.4,
-              and thermal limits above the 120 &deg;C the wing sees below Mach one. The ranking differed:
-              an actuator wants a low mechanical quality factor, because a sharp resonance helps nobody
-              who is trying to drive a structure, while a sensor wants a high one, because selectivity
-              is what it is for. Cost came last and separated materials that were otherwise level, which
-              is how the two nominations came out.
+              The screen is a funnel: constraints remove what cannot do the job, objectives rank what
+              can. Both roles need k<sub>p</sub> above 0.4 and thermal limits above the 120 &deg;C a
+              subsonic wing reaches; an actuator wants a low mechanical quality factor, a sensor a high
+              one, and cost breaks the ties. The half-wing came from published drawings &ndash; 1.83 m
+              span, 1.06 m root chord, 0.56 m tip chord, NACA 0010 sections, seven ribs and three spars,
+              the actuator over 30 % of the span at the root, the sensor a small patch below it. The skin
+              could not be meshed inside the student node limit, so both models run on the internal
+              structure (fig. 3), and the beam of fig. 2 &ndash; 1488 nodes, 181 elements &ndash; exists
+              to learn the electro-mechanical handshake on something small.
             </p>
             <p>
-              The geometry came from published drawings of the aircraft: the top view was traced for the
-              planform, the airfoil set to NACA 0010 because the drawing's own section could not be
-              traced at the resolution available, seven ribs (0.03 m thick, 0.28 m apart) and three spars
-              added, and the half-wing taken as the model &ndash; 1.83 m span, 1.06 m root chord, 0.56 m
-              tip chord, 3.01 m&sup2; of area. The actuator takes about 30 % of the span at the root, over
-              the width between two spars; the sensor is a small rectangle on the bottom skin at the same
-              station. The skin could not be meshed inside the node limit of the student licence, so both
-              simulations run on the internal structure (fig. 3), and the beam of fig. 2 exists to learn
-              the electro-mechanical handshake on something small &ndash; 1488 nodes and 181 elements.
-            </p>
-            <p>
-              Loading is the trim: in steady level flight the tail carries 348 lbf, 1550 N, of downforce,
-              and a turbulent encounter was idealised as that load disappearing at once. The static step
-              lasts 0.1 s, the force is then removed for 6 s and the displacement sampled every 0.05 s
-              &ndash; 129 points in all. Each geometry is solved twice in Ansys coupled-field transient:
-              first with the patch passive and grounded on the face bonded to the wing, so the voltage
-              it generates under the impulse can be read, then with that voltage driven back onto the
-              actuator &ndash; sign reversed, shifted a quarter of a period, the peaks zeroed and the
-              whole scaled, by 20 on the beam and by 25 on the wing, until the effect was visible. The
-              mesh is 0.06 m on the body and 0.01 m on the patch faces.
+              The load is the trim: 1550 N of tail downforce in level flight, idealised as that load
+              disappearing at 0.1 s, then 6 s of free ring-down sampled every 0.05 s. Each geometry is
+              solved twice in Ansys coupled-field transient, the patch first passive and grounded so the
+              voltage it generates can be read, then driven with that voltage sign reversed, shifted a
+              quarter of a period and scaled up &ndash; by 20 on the beam and 25 on the wing &ndash;
+              until the effect was visible. The mesh is 0.06 m on the body and 0.01 m on the patch faces.
             </p>
           </div>
 
@@ -200,25 +168,19 @@
           The beam shows the mechanism cleanly (fig. 4). Held at 1000 N the tip sits at
           &minus;3.0 &times; 10<sup>&minus;4</sup> m; released at 0.1 s it rings at
           2.7 &times; 10<sup>&minus;4</sup> m and, left alone, is still swinging at
-          1.8 &times; 10<sup>&minus;4</sup> m at the end of the second and a half the plot covers. With
-          the actuator driven the first peak is 2.6 &times; 10<sup>&minus;4</sup> m and the ring-down is
-          visibly steeper: 1.2 &times; 10<sup>&minus;4</sup> m at the same point, a third below the
-          passive beam.
+          1.8 &times; 10<sup>&minus;4</sup> m a second and a half later. Driven, the first peak is
+          2.6 &times; 10<sup>&minus;4</sup> m and the ring-down falls to 1.2 &times; 10<sup>&minus;4</sup> m
+          at the same point, a third below the passive beam.
         </p>
         <p>
-          On the wing the effect is real but small (fig. 5). The same impulse bends the tip to
-          &minus;0.0206 m before release and swings it to 0.024 m after; driven, the peaks come out at
-          0.023 m, 0.021 m and 0.021 m against 0.024 m, 0.023 m and 0.023 m passive &ndash; a millimetre
-          or two, a few per cent, over the 0.3 s the plot covers. The passive wing settles at about
-          2.6 s.
-        </p>
-        <p>
-          The reason for the gap is in the wing itself. The voltage function applied to the wing actuator
-          is the beam's, not the wing's own: the wing twists under a tip load and the patches are not
-          planar, so the linear electric-field assumption that carried the beam does not hold and the
-          sensor signal was never read back into the wing's actuator. What the model shows is the
-          direction and the mechanism rather than the damping a tuned controller would reach &ndash; and
-          it shows why the skin, the twist and the patch shape are what has to be got right next.
+          On the wing the effect is real but small (fig. 5): the same impulse bends the tip to
+          &minus;0.0206 m and then swings it to 0.024 m, and driven the peaks come out at 0.023, 0.021
+          and 0.021 m against 0.024, 0.023 and 0.023 m passive &ndash; a millimetre or two over the
+          0.3 s plotted, with the passive wing settling at about 2.6 s. The gap is a property of the
+          model rather than of the material: the wing actuator is driven with the beam's voltage
+          function, the wing twists and the patches are not planar, and the sensor signal was never fed
+          back into the actuator &ndash; so the result shows direction and mechanism, not the damping a
+          tuned controller would reach.
         </p>
         <!-- Sega: one row of two figures, so both share the same 1fr column width (style.css .figure-grid, min-width 720px) and figure-grid--baseline pushes them down to a common bottom line (style.css .figure-grid--baseline) -->
         <div class="figure-grid figure-grid--baseline">

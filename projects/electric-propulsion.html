@@ -75,28 +75,20 @@
         <div class="figure-aside figure-aside--wide">
           <div class="figure-aside-text">
             <p>
-              Landing on a small body is a low-thrust problem. An electric engine delivers tens to
-              hundreds of millinewtons, so the manoeuvre is a burn of hours rather than minutes, the mass
-              falls continuously while it burns, and the orbit is lowered a turn at a time instead of in
-              one impulse. Psyche &ndash; 240 &times; 185 &times; 145 km, 2.27 &times; 10<sup>19</sup> kg,
-              a mean radius of 113 km and a gravitational parameter of 1.53 km&sup3;/s&sup2; &ndash; has
-              no atmosphere to brake against, so nothing but thrust will stop a vehicle on the way down.
+              Landing on a small body is a low-thrust problem: an electric engine delivers tens to
+              hundreds of millinewtons, so the manoeuvre is a burn of hours, the mass falls as it burns
+              and the orbit is lowered a turn at a time. Psyche &ndash; 240 &times; 185 &times; 145 km,
+              2.27 &times; 10<sup>19</sup> kg, a mean radius of 113 km and a gravitational parameter of
+              1.53 km&sup3;/s&sup2; &ndash; has no atmosphere, so nothing but thrust will stop a vehicle.
             </p>
             <p>
-              The brief was to size the engine system that does it for a 446 kg spacecraft &ndash; the
-              mass taken from the bachelor's thesis for the vehicle in its circular orbit &ndash; and to
-              check the sizing against the descent the same engine actually flies: from 100 km above the
-              surface down to 1 km, the last kilometre left to a separate system. The model is
-              deliberately thin: a point mass, thrust always tangential, the asteroid a uniform sphere of
-              113 km radius, and the Sun dropped &ndash; at 2.87 AU its pull is more than an order of
-              magnitude below Psyche's and has no say in a descent of a few hours.
-            </p>
-            <p>
-              Three production stationary plasma thrusters of increasing size were carried through that
-              descent: SPD-100VM at 90 mN, SPD-140D at 290 mN and SPD-230 at up to 1070 mN (fig. 1). The
-              comparison is the substance of the project: a larger thruster burns less xenon but asks for
-              tens of kilowatts, and on a 446 kg spacecraft it is the power plant, not the propellant,
-              that decides whether the stage can fly.
+              The brief was to size the engine system that does it for a 446 kg spacecraft, from 100 km
+              above the surface down to 1 km &ndash; the last kilometre left to a separate system &ndash;
+              and to check the sizing against the descent the same engine flies. The model is thin: a
+              point mass, thrust always tangential, the asteroid a uniform sphere, and the Sun dropped.
+              Three production thrusters were carried through it (fig. 1) &ndash; SPD-100VM at 90 mN,
+              SPD-140D at 290 mN and SPD-230 at up to 1070 mN &ndash; because on a 446 kg spacecraft it is
+              the power plant, not the propellant, that decides whether the stage can fly.
             </p>
           </div>
 
@@ -141,36 +133,23 @@
 
         <h2>Approach</h2>
         <p>
-          The problem is circular and was closed by iteration. The propellant mass sets the vehicle
-          mass, the mass sets the deceleration for a given thrust, the deceleration sets the burn time,
-          and the burn time sets the propellant. Starting from an estimate, the descent is integrated
-          with the engine running continuously and the thrust along the velocity; the time it takes
-          gives the propellant through the mass flow, and the new mass goes back into the integration
-          until it stops moving. Tank volumes and power-plant capacity then follow from the converged
-          propellant and thrust, so all three subsystems are sized against the same descent.
+          The problem is circular and was closed by iteration: propellant sets the vehicle mass, the mass
+          sets the deceleration for a given thrust, the deceleration sets the burn time, and the burn
+          time sets the propellant. Each descent is integrated with the engine running continuously and
+          the thrust along the velocity, and the tank volumes and the power demand follow from the
+          converged propellant and thrust.
         </p>
         <p>
-          With tangent thrust the engine only has to take energy out of the orbit, so the three engines
-          differ in how long they take and how finely they spiral: 2.39 &times; 10<sup>5</sup> s
-          (2.77 days) at 90 mN, 7.21 &times; 10<sup>4</sup> s (0.83 days) at 290 mN and
-          1.67 &times; 10<sup>4</sup> s (4.6 hours) at 1070 mN. Propellant follows from the mass flow
-          &ndash; 5.74 &times; 10<sup>&minus;6</sup>, 1.69 &times; 10<sup>&minus;5</sup> and
-          3.41 &times; 10<sup>&minus;5</sup> kg/s &ndash; and with the 10 % reserve comes to 1.51 kg,
-          1.34 kg and 0.63 kg. The largest engine wins on both counts and was carried forward, with up
-          to 3200 s of specific impulse and up to 25 kW of discharge power for 25 kg of hardware.
-        </p>
-        <p>
-          The rest of the stage is sized from that engine. Xenon is stored as a gas at 1 MPa and taken
-          as ideal &ndash; 57.8 kg/m&sup3; at 273 K &ndash; so 0.63 kg needs 0.011 m&sup3;, a sphere of
-          0.137 m, rounded to 0.14 m on the Ra40 series and given a 2 mm wall in AMg6; the 1.38 kg tank
-          sees 35 MPa of membrane stress against the 402 MPa the alloy allows at a safety factor of 1.2.
-          The pressure is held by an air receiver, 2.38 &times; 10<sup>&minus;3</sup> m&sup3; at 5 MPa:
-          a 0.083 m sphere, 0.49 kg, stressed to 10.4 MPa against 372 MPa. The feed goes through a
-          capillary throttle rather than an orifice, because the flow is
-          3.4 &times; 10<sup>&minus;5</sup> kg/s and a hole that small sits at the edge of what can be
-          made and kept clear; the capillary also warms the gas on its way. Power: 25 kW for the
-          discharge and 100 W for the valves, divided by 0.935 and 0.965, is 27.8 kW to generate, and at
-          the 30 kg/kW assumed for the supply that is 834.5 kg.
+          With tangent thrust the engine only takes energy out of the orbit, so the three differ in how
+          long they take: 2.39 &times; 10<sup>5</sup> s (2.77 days) at 90 mN, 7.21 &times; 10<sup>4</sup> s
+          at 290 mN and 1.67 &times; 10<sup>4</sup> s (4.6 hours) at 1070 mN, which with a 10 % reserve
+          is 1.51, 1.34 and 0.63 kg of xenon. The largest wins on both counts and was carried forward, at
+          up to 3200 s of specific impulse and up to 25 kW for 25 kg of hardware. Xenon taken as an ideal
+          gas at 1 MPa is 57.8 kg/m&sup3;, so 0.63 kg needs 0.011 m&sup3; &ndash; a 0.14 m sphere with a
+          2 mm AMg6 wall at 1.38 kg, held by a 0.49 kg air receiver at 5 MPa and fed through a capillary
+          throttle, because an orifice for 3.4 &times; 10<sup>&minus;5</sup> kg/s sits at the edge of what
+          can be made. Power: 25 kW of discharge and 100 W of valves over 0.935 and 0.965 is 27.8 kW, and
+          at the assumed 30 kg/kW that is 834.5 kg.
         </p>
 
         <h2>Results</h2>
@@ -178,29 +157,21 @@
         <div class="figure-aside figure-aside--wide">
           <div class="figure-aside-text">
             <p>
-              Figure 2 is the descent the stage flies: the dark start point sits on the 100 km orbit,
-              213 km from the asteroid's centre, and the dotted spiral winds in to the green end point on
-              the surface circle, 1 km up. The radius falls as the orbit loses energy, so the turns crowd
-              together near the end, and the spiral of fig. 2 makes about seven of them &ndash; the
-              visible mark of a low-thrust descent, where the engine pays for a small propellant mass in
-              time and revolutions.
+              Figure 2 is the descent the stage flies: the start point sits on the 100 km orbit, 213 km
+              from the asteroid's centre, and the spiral makes about seven turns before the green end
+              point 1 km above the surface &ndash; the visible mark of a low-thrust descent, where the
+              engine pays for a small propellant mass in time and revolutions.
             </p>
             <p>
-              The budget that comes out is the result, and it is uncomfortable. The fluid side is
-              0.63 kg of xenon in a 1.38 kg tank and a 0.49 kg air receiver with 3 g of pressurant
-              &ndash; two and a half kilograms of hardware for the whole feed system. The power side is
-              834.5 kg. The propulsion stage is 837 kg, 99 % of it power supply, against the 446 kg
-              spacecraft it has to push. The report does not dress that up: a stage of this class does
-              not fit on a modern small spacecraft, and it will not until the specific mass of the power
-              supply comes down.
-            </p>
-            <p>
-              Run the same arithmetic for the smallest engine and the other half of the trade appears:
-              1.35 kW of discharge rather than 25 kW puts the supply at 48 kg, and with the larger tank
-              it needs the stage comes to about 53 kg &ndash; sixteen times lighter, for a descent of
-              2.8 days instead of 4.6 hours. The report picked the engine on propellant alone, and the
-              stage total is what shows the criterion needed to be the stage mass. Either way the
-              conclusion is the same one: in an electric descent stage the power plant is the stage.
+              The budget that comes out is uncomfortable: 0.63 kg of xenon in a 1.38 kg tank, a 0.49 kg
+              air receiver and 3 g of pressurant on the fluid side, 834.5 kg of power plant on the other,
+              and a propulsion stage of 837 kg &ndash; 99 % of it power supply &ndash; against the 446 kg
+              spacecraft it has to push. Run the same arithmetic for the smallest engine and the other
+              half of the trade appears: 1.35 kW of discharge instead of 25 kW puts the supply at 48 kg
+              and the stage at about 53 kg, sixteen times lighter, for a descent of 2.8 days instead of
+              4.6 hours. The report chose its engine on propellant alone; the stage total is what shows
+              the criterion should have been stage mass. Either way, in an electric descent stage the
+              power plant is the stage.
             </p>
           </div>
 
