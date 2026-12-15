@@ -139,11 +139,12 @@ To add or replace a figure, drop the WebP next to the others and keep the markup
 </figure>
 ```
 
-On a page whose prose refers to its figures (`pipeline-shm` is the first), every `figcaption` opens with
-`Fig. N &mdash; `, numbered from 1 in the order the figures appear in the document - not in the order of
-the file names, which follow the portfolio PDF. The text cites them the same way the prose reads:
-`(fig. 1)`, `(figs. 3 and 4)`, `Figures 3&ndash;6` for a run. Numbering is per page, so an aside figure
-counts as one of the numbers the way the reader meets it.
+On a page whose prose refers to its figures (`pipeline-shm` and `psyche-spacecraft` so far), every
+`figcaption` opens with `Fig. N &mdash; `, numbered from 1 in the order the figures appear in the
+document - not in the order of the file names, which follow the portfolio PDF. The text cites them the
+same way the prose reads: `(fig. 1)`, `(figs. 3 and 4)`, `Figures 3&ndash;6` for a run. Numbering is per
+page, so an aside figure counts as one of the numbers the way the reader meets it - on
+`psyche-spacecraft` that includes the typeset Pontryagin sheet, which is fig. 3 in a bullet.
 
 Always write a real `alt` description - it is what a recruiter with a screen reader, and Google,
 will read. `check_site.py` (kept outside the repository) verifies that every `src` resolves, sits

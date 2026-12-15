@@ -58,7 +58,7 @@
           </div>
           <div>
             <dt>Tools</dt>
-            <dd>Autodesk Inventor, numerical methods for optimal control</dd>
+            <dd>Autodesk Inventor, Mathcad 15, numerical methods for optimal control</dd>
           </div>
           <div>
             <dt>Focus</dt>
@@ -70,35 +70,59 @@
       <!-- Sega: full-measure paragraphs - the 68ch cap is lifted here (style.css .project-body--full-measure) so Objective, Approach and Results close on the same right edge as My contribution and Takeaways -->
       <div class="project-body project-body--full-measure">
 
+        <!-- Sega: the general arrangement drawing stays a full-width plate at the top of the body; it is the page's figure 1 -->
         <figure class="figure">
           <img src="../assets/images/psyche-spacecraft/fig09-general-view.webp" alt="Engineering drawing of the spacecraft in four views with its overall dimensions" width="1400" height="986" loading="eager" fetchpriority="high" decoding="async">
-          <figcaption>General view of the designed spacecraft.</figcaption>
+          <figcaption>Fig. 1 &mdash; General view of the designed spacecraft: four views with the overall dimensions.</figcaption>
         </figure>
 
         <h2>Objective</h2>
-        <p>
-          Design a spacecraft and its mission architecture for a flight from Earth to the main-belt
-          asteroid (16) Psyche, selecting a transfer that minimises the required propellant mass, and
-          develop the vehicle layout and systems around that choice.
-        </p>
+        <!-- Sega: moved to the right of the Objective text with figure-aside, the same treatment as the pipeline-shm Objective; figure-aside--wide makes this figure column 25% wider (style.css) -->
+        <div class="figure-aside figure-aside--wide">
+          <div class="figure-aside-text">
+            <p>
+              Asteroid (16) Psyche orbits at 2.87 AU, is roughly 250 km across and weighs
+              2.27 &times; 10<sup>19</sup> kg. At a density near 3.3 g/cm&sup3; it reads as the exposed
+              core of a differentiated body, which is what makes its surface and mineralogy worth
+              measuring.
+            </p>
+            <p>
+              The thesis asked what spacecraft makes that measurement possible: one that flies from
+              Earth to Psyche, enters orbit around it and descends to the surface. The vehicle it
+              arrives at is the general arrangement in fig. 1, and fig. 2 opens it up.
+            </p>
+            <p>
+              Electric propulsion was preferred to a chemical stage: its exhaust velocity is an order
+              of magnitude higher, and the thrust can be throttled for manoeuvres at the asteroid, at
+              the price of a transfer measured in years. For an uncrewed mission that trade is
+              acceptable.
+            </p>
+          </div>
+
+          <div class="figure-stack">
+            <figure class="figure">
+              <img src="../assets/images/psyche-spacecraft/fig07-internal-config.webp" alt="Cut-away CAD view of the spacecraft showing tank, thruster and equipment layout" width="978" height="815" loading="lazy" decoding="async">
+              <figcaption>Fig. 2 &mdash; Internal configuration: tankage, thruster module and electronics inside the honeycomb frame.</figcaption>
+            </figure>
+          </div>
+        </div>
 
         <h2>My contribution</h2>
         <ul class="plain-list">
           <li>
-            Solved the heliocentric transfer with a chemical propulsion system by solving Lambert's
-            problem over a 1000-day launch window (01/01/2018 to 27/09/2020), with minimum transfer
-            mass as the selection criterion, and mapped the resulting trajectory solutions.
+            Formulated the heliocentric transfer as a low-thrust optimal-control problem: an ideal
+            throttleable engine whose thrust direction and magnitude are both free, limited only by
+            the jet power <em>N</em> = <em>P</em>&omega;/2 = &eta;(<em>r</em>,&thinsp;<em>t</em>)<em>N</em><sub>0</sub>
+            that a solar array can deliver, with <em>N</em><sub>0</sub> = 1350 W at departure.
           </li>
           <li>
-            Analysed the same mission with an electric propulsion system, treating the engine as ideal
-            but constrained to a maximum thrust of 10 N, with ideal control in both direction and
-            magnitude.
-          </li>
-          <li>
-            Formulated and attempted to solve the flight differential-equation system with Pontryagin's
-            maximum principle and the parameter continuation method; when the full system did not
-            converge, produced simplified solutions for the same problem on a heliocentric flight to
-            Mercury using the Lagrange multiplier method.
+            Reduced the flight differential-equation system (fig. 3) to a two-point boundary-value
+            problem with Pontryagin's maximum principle and solved it by the parameter-continuation
+            method,
+            extending the system with its variational (sensitivity) equations and integrating
+            backwards over 10&thinsp;000 points in Mathcad 15; when the full system did not converge,
+            produced simplified solutions for the same problem on a heliocentric flight to Mercury
+            using the Lagrange multiplier method (fig. 4).
             <figure class="figure figure--equation">
               <div class="math-block">
                 <math display="block">
@@ -282,13 +306,20 @@
                   </mrow>
                 </math>
               </div>
-              <figcaption>Differential equation system for the low-thrust flight problem, derived with Pontryagin's maximum principle.</figcaption>
+              <figcaption>Fig. 3 &mdash; Differential equation system for the low-thrust flight problem, derived with Pontryagin's maximum principle.</figcaption>
             </figure>
           </li>
           <li>
-            Developed the spacecraft architecture and systems: structural layout, power supply,
-            communications, navigation, control and correction, and main propulsion, all modelled in
-            3D with Autodesk Inventor.
+            Chose and sized the spacecraft systems against that trajectory: two solar wings of
+            15.5 m&sup2; each, a 1750 W&middot;h battery, an X-band link with a 1.5 m high-gain
+            antenna, an SPD-100VM stationary plasma thruster with eight xenon gas thrusters for
+            unloading the reaction wheels, and a heat-pipe thermal control system with radiators and
+            heaters.
+          </li>
+          <li>
+            Laid the vehicle out panel by panel on a honeycomb frame with a platform bay and a
+            separate payload bay, and modelled the complete spacecraft, its internal arrangement and
+            its folded launch configuration in Autodesk Inventor.
           </li>
           <li>
             Designed the descent stage for the final approach from a circular orbit around Psyche to
@@ -299,47 +330,85 @@
         </ul>
 
         <h2>Approach</h2>
-        <p>
-          The work ran in two coupled loops. On the trajectory side, a Lambert solver scanned the
-          launch-date space for the chemical case, and an optimal-control formulation was used for the
-          low-thrust case. On the vehicle side, the resulting mass and power requirements drove the
-          subsystem design, which was then checked against the flight environment and the thermal and
-          power conditions near Psyche.
-        </p>
+        <!-- Sega: moved to the right of the Approach text with figure-aside, the same treatment as the pipeline-shm Approach; figure-aside--wide makes this figure column 25% wider (style.css) -->
+        <div class="figure-aside figure-aside--wide">
+          <div class="figure-aside-text">
+            <p>
+              The transfer was posed in the Sun&ndash;spacecraft two-body field with zero-radius
+              gravity spheres, from the state of the Earth to that of Psyche. With jet power
+              <em>N</em> = &eta;(<em>r</em>,&thinsp;<em>t</em>)<em>N</em><sub>0</sub> the ideal engine
+              integrates analytically, so minimising <em>J</em> = &frac12;&int;<em>a</em><sup>2</sup>/&eta;
+              d<em>t</em> maximises the mass that arrives.
+            </p>
+            <p>
+              Pontryagin's maximum principle gave the structure: the Hamiltonian is stationary in the
+              control, which yields the optimal acceleration from the costate <em>p</em><sub>v</sub>
+              and closes the system of fig. 3. The boundary states are Earth and Psyche at true
+              anomalies &minus;45&deg; and 60&deg;, over 1600 days from 1800 kg.
+            </p>
+            <p>
+              The remaining boundary-value problem in the two initial costates was solved by parameter
+              continuation: a residual driven to zero along a homotopy parameter, a sensitivity matrix
+              built by differentiating the system, and backward integration from Psyche to Earth in
+              Mathcad 15.
+            </p>
+          </div>
+
+          <div class="figure-stack">
+            <figure class="figure">
+              <img src="../assets/images/psyche-spacecraft/fig06-mercury-solution.webp" alt="Plot of the simplified Mercury transfer solution as a series of heliocentric revolutions" width="496" height="486" loading="lazy" decoding="async">
+              <figcaption>Fig. 4 &mdash; Simplified low-thrust solution for a heliocentric flight to Mercury, kept as the check case when the full Psyche system did not converge.</figcaption>
+            </figure>
+          </div>
+        </div>
 
         <h2>Results</h2>
-        <!-- Sega: the Results text now comes before the figures -->
-        <p>
-          The deliverables were a ranked set of transfer solutions against the minimum-mass criterion,
-          a complete 3D layout of the spacecraft with its subsystems, and a sized electric-propulsion
-          descent stage with its trajectory.
-        </p>
-        <div class="figure-grid">
-          <figure class="figure">
-            <img src="../assets/images/psyche-spacecraft/fig07-internal-config.webp" alt="Cut-away CAD view of the spacecraft showing tank, thruster and equipment layout" width="978" height="815" loading="lazy" decoding="async">
-            <figcaption>Internal configuration of the spacecraft.</figcaption>
-          </figure>
-          <figure class="figure figure--match-height">
-            <img src="../assets/images/psyche-spacecraft/fig06-mercury-solution.webp" alt="Plot of the simplified Mercury transfer solution as a series of heliocentric revolutions" width="496" height="486" loading="lazy" decoding="async">
-            <figcaption>Simplified low-thrust solution for a heliocentric flight to Mercury.</figcaption>
-          </figure>
-          <figure class="figure">
-            <img src="../assets/images/psyche-spacecraft/fig08-folded-panels.webp" alt="CAD view of the spacecraft with its solar panel wings folded against the body" width="930" height="1000" loading="lazy" decoding="async">
-            <figcaption>Spacecraft with its solar panel wings folded for launch.</figcaption>
-          </figure>
+        <!-- Sega: the Results text sits beside its figure with figure-aside, the same treatment as the asteroid-belt-bsc Results; this is the last of the page's five figures -->
+        <div class="figure-aside figure-aside--wide">
+          <div class="figure-aside-text">
+            <p>
+              For the baseline case &mdash; 1600 days, 1800 kg at departure &mdash; the transfer costs
+              600 kg of xenon, a third of the launch mass, so the dry spacecraft is 1200 kg: 375 kg
+              of payload, 775 kg of platform (power 280 kg, control 150 kg, structure 130 kg,
+              thermal control 105 kg, propulsion 50 kg, communications 20 kg, telemetry 40 kg) and
+              50 kg of reserve and balance weights.
+            </p>
+            <p>
+              The systems closed on that budget. At 2.87 AU the solar flux is 170 W/m&sup2;, so a
+              500 W bus plus the 1350 W thruster needs 1850 W from 31 m&sup2; of cells &mdash; two
+              wings of 15.5 m&sup2;, each 4 &times; 3.875 m. The X-band link closes at 512 bit/s over
+              5.79 &times; 10<sup>11</sup> m with a 1.5 m dish and the 70 m RT-70 ground antenna,
+              a 6.95 dB link budget; 3.4 m&sup2; of radiator carries the 910 W hot case, and 250 W of
+              heaters hold the cold case at Psyche.
+            </p>
+            <p>
+              The vehicle that came out is 1800 kg wet, 3.79 &times; 2.91 &times; 11.9 m with the
+              wings open and 1.64 m deep folded (fig. 5) &mdash; the stowed envelope the adapter has
+              to take.
+            </p>
+          </div>
+
+          <div class="figure-stack">
+            <figure class="figure">
+              <img src="../assets/images/psyche-spacecraft/fig08-folded-panels.webp" alt="CAD view of the spacecraft with its solar panel wings folded against the body" width="930" height="1000" loading="lazy" decoding="async">
+              <figcaption>Fig. 5 &mdash; Spacecraft with the solar panel wings folded for launch: the stowed envelope is 1.64 m deep.</figcaption>
+            </figure>
+          </div>
         </div>
 
         <h2>Takeaways</h2>
         <ul class="plain-list">
           <li>
-            <strong>What worked:</strong> scanning the launch window with Lambert's problem gave a
-            clear, defensible baseline, and the systems layout stayed consistent with the mass and
-            power budgets coming out of the trajectory work.
+            <strong>What worked:</strong> turning the transfer into one functional to minimise produced
+            a single number &mdash; 600 kg of xenon for a 1600-day flight &mdash; that every system
+            could then be sized against, and the panel-by-panel layout stayed consistent with the mass,
+            power and thermal budgets that came out of it.
           </li>
           <li>
             <strong>Limits:</strong> the optimal-control system for the low-thrust case was not fully
             solved to convergence &ndash; this is documented honestly, with a simplified problem solved
-            instead. The engine model was ideal, and the structure was not sized in detail.
+            instead. The engine model was ideal, the gravity spheres had no radius, and the structure
+            was not sized in detail.
           </li>
           <li>
             <strong>Next:</strong> a better continuation and initial-guess strategy for the
