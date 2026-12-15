@@ -88,8 +88,15 @@ description, and `loading="lazy"` - except the one hero image per page, which is
 with `fetchpriority="high"`. `style.css` sets `.figure img { width: 100%; height: auto }`, so an
 image never needs sizing of its own.
 
-Two modifiers cover the layouts that do not want the plain full-width treatment:
+Modifiers cover the layouts that do not want the plain full-width treatment:
 
+- `.figure-aside` - for a section whose figure belongs beside its text rather than under it. The
+  paragraph goes in `.figure-aside-text`, the figure - or figures, one per row - in `.figure-stack`,
+  and from 960 px up they share a row: the text keeps `minmax(0, 1fr)` on the left, the figures take
+  a `minmax(0, 21rem)` column on the right. Below 960 px the figures drop under the paragraph in the
+  order they are written, which is why no size modifier is put on them - `figure--half` inside the
+  21 rem column would halve it twice - with `.figure--narrow` the one exception, where the portrait
+  diagram still wants its 28 rem cap once it is back on the full column.
 - `.figure--narrow` - for a portrait diagram (a flowchart, a cross-section). 28 rem wide, so it
   does not take over the page, and centred - except inside a `.plain-list`, where it keeps the
   bullet's left edge so it reads as part of that point.

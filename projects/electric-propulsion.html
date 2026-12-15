@@ -69,20 +69,26 @@
       </div>
 
       <div class="project-body">
-        <!-- Sega: width change - figure--half caps this figure at half the text column and centres it (style.css .figure--half) -->
-        <figure class="figure figure--half">
-          <img src="../assets/images/electric-propulsion/fig03-spt-engine.webp" alt="Stationary plasma thruster with its magnetic coils and supply harness" width="892" height="698" loading="eager" fetchpriority="high" decoding="async">
-          <figcaption>Stationary plasma engine used for the descent stage.</figcaption>
-        </figure>
-
         <h2>Objective</h2>
-        <p>
-          Landing on a small body is a low-thrust problem: the engine runs for a long time, the
-          vehicle mass changes continuously while it burns, and the trajectory has to be found for the
-          engine mode the vehicle actually flies. The objective was to size an electric propulsion
-          system able to take a spacecraft from a circular orbit around Psyche down to the surface,
-          and to check that design by computing the descent trajectory it produces.
-        </p>
+        <!-- Sega: moved to the right of the Objective text with figure-aside, the same treatment as the shaft-nonlinear Approach -->
+        <div class="figure-aside">
+          <div class="figure-aside-text">
+            <p>
+              Landing on a small body is a low-thrust problem: the engine runs for a long time, the
+              vehicle mass changes continuously while it burns, and the trajectory has to be found for the
+              engine mode the vehicle actually flies. The objective was to size an electric propulsion
+              system able to take a spacecraft from a circular orbit around Psyche down to the surface,
+              and to check that design by computing the descent trajectory it produces.
+            </p>
+          </div>
+
+          <div class="figure-stack">
+            <figure class="figure">
+              <img src="../assets/images/electric-propulsion/fig03-spt-engine.webp" alt="Stationary plasma thruster with its magnetic coils and supply harness" width="892" height="698" loading="eager" fetchpriority="high" decoding="async">
+              <figcaption>Stationary plasma engine used for the descent stage.</figcaption>
+            </figure>
+          </div>
+        </div>
 
         <h2>My contribution</h2>
         <ul class="plain-list">
@@ -121,18 +127,25 @@
         </p>
 
         <h2>Results</h2>
-        <!-- Sega: width change - figure--half caps this figure at half the text column and centres it (style.css .figure--half) -->
-        <figure class="figure figure--half">
-          <img src="../assets/images/electric-propulsion/fig04-descent-trajectory.webp" alt="Plot of the descent spiral from a circular orbit around Psyche down to its surface" width="1004" height="920" loading="lazy" decoding="async">
-          <figcaption>Calculated descent trajectory from the circular orbit around Psyche to its surface.</figcaption>
-        </figure>
-        <p>
-          The result was a closed mass and power budget for the descent stage &ndash; total xenon,
-          boost gas, tank volumes and the power the thruster needs &ndash; together with the descent
-          trajectory the stage flies while the engine runs continuously. The exercise also made the
-          trade-off explicit: the longer the engine runs at low thrust, the smaller the propellant
-          mass, but the larger the power plant and the tighter the operational timeline.
-        </p>
+        <!-- Sega: moved to the right of the Results text with figure-aside, the same treatment as the shaft-nonlinear Approach -->
+        <div class="figure-aside">
+          <div class="figure-aside-text">
+            <p>
+              The result was a closed mass and power budget for the descent stage &ndash; total xenon,
+              boost gas, tank volumes and the power the thruster needs &ndash; together with the descent
+              trajectory the stage flies while the engine runs continuously. The exercise also made the
+              trade-off explicit: the longer the engine runs at low thrust, the smaller the propellant
+              mass, but the larger the power plant and the tighter the operational timeline.
+            </p>
+          </div>
+
+          <div class="figure-stack">
+            <figure class="figure">
+              <img src="../assets/images/electric-propulsion/fig04-descent-trajectory.webp" alt="Plot of the descent spiral from a circular orbit around Psyche down to its surface" width="1004" height="920" loading="lazy" decoding="async">
+              <figcaption>Calculated descent trajectory from the circular orbit around Psyche to its surface.</figcaption>
+            </figure>
+          </div>
+        </div>
 
         <h2>Takeaways</h2>
         <ul class="plain-list">
