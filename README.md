@@ -20,10 +20,10 @@ the CSS: `python -m http.server` sends `Last-Modified` but no `Cache-Control`, s
 to keep serving the copy of the stylesheet it already has (a heuristic cache, roughly 10% of the
 file's age) while it re-fetches the HTML - the page then looks half new, with the new markup and the
 old styling. GitHub Pages behaves the same way for about ten minutes. Every page therefore asks for
-the stylesheet with a version stamp, `style.css?v=20261216d`, which no cache has a copy of: **bump
+the stylesheet with a version stamp, `style.css?v=20261216e`, which no cache has a copy of: **bump
 the stamp in the `<link rel="stylesheet">` of `index.html`, `404.html` and the eight pages in
 `projects/` whenever `style.css` changes** - the date, then a letter for each further edit that day
-(`20261216`, `20261216b`, `20261216c`, `20261216d`, and so on).
+(`20261216`, `20261216b`, `20261216c`, `20261216d`, `20261216e`, and so on).
 
 ## Deployment
 
@@ -97,7 +97,10 @@ The site ships 39 image files totalling about 1.1 MB, and the largest is 78 KB.
   `.figure-grid`. The extension is `.webp` everywhere except the redrawn shaft model
   (`shaft-nonlinear/fig24-shaft-blisk.svg`).
 - `assets/images/cards/<page>.webp` - 640x400 centre crops for the homepage cards, at the same 16:10
-  the cards use.
+  the cards use. Three of them show their figure a little further out than that crop keeps: Psyche
+  by 10 %, the asteroid-belt spacecraft by 15 % and the SMA solar array by 25 %. The window is then
+  wider than the figure itself, and the farther sides are filled by repeating the edge column -
+  background only, in these CAD screenshots (`ZOOM` in the scratch `thumbs.py`).
 - `assets/images/profile/gleb-koykov.webp` - the homepage portrait, 640x823 from the 796x1024
   original, at 28 KB. It is the only image on the site that is not a project figure or a card.
 
@@ -163,7 +166,11 @@ Modifiers cover the layouts that do not want the plain full-width treatment:
   0.9 rem under them for the link), so the tags and the "View project" link of all three cards in a
   row sit at the foot of the card and line up along the row however long the descriptions above
   them run. The last paragraph drops its own 1 rem bottom margin, which leaves the card's 1.3 rem
-  padding as the indent under the link.
+  padding as the indent under the link. The picture at the top is wrapped in an anchor to the same
+  project, so a card offers three ways into the page - picture, heading, "View project". The anchor
+  is blockified as a flex item (`.card > a`) and needs no other styling; the card hides its
+  overflow, so the focus ring of that link is drawn 4 px inside the picture
+  (`.card > a:focus-visible`) instead of being clipped at the card edge.
 
 ### Justified text
 

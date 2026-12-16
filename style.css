@@ -339,6 +339,18 @@ p {
   overflow: hidden;
 }
 
+/* the picture at the top of a card opens the project too - the anchor wraps the
+   img and, being a flex item, is blockified, so the picture still runs the full
+   width of the card. The card hides its overflow, so the focus ring of this one
+   link is drawn just inside the picture instead of two pixels outside the card */
+.card > a {
+  display: block;
+}
+
+.card > a:focus-visible {
+  outline-offset: -4px;
+}
+
 .card-body {
   display: flex;
   flex: 1;

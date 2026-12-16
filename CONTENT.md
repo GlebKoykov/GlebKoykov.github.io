@@ -5,8 +5,7 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
 
 ## Confirm or correct
 
-- [ ] **Email** - `gkojkov@gmail.com` is used in the hero facts, the hero link row and the contact
-      section.
+- [ ] **Email** - `gkojkov@gmail.com` is used in the hero facts and the contact section.
 - [ ] **Phone numbers** - two numbers are public in the contact section: `+995 511 47 61 99`
       (primary) and `+33 7 86 15 61 99` (France); the primary one is also in the hero facts.
       Phone numbers on public pages attract spam; delete the matching `<li><a href="tel:...">`
