@@ -556,6 +556,17 @@ figcaption {
   text-align: justify;
 }
 
+/* the homepage sets its prose the same way: the paragraph that opens each
+   section and the note under each entry of the timeline. The eyebrow, the
+   project cards and the skill rows keep their ragged right for the reason above -
+   a card is only some forty characters wide and its copy reads as a caption to
+   the photograph, not as body text. The hero's own copy joins in from 720 px up,
+   in the larger-screens block below, where its column is wide enough to justify */
+.section > .wrap > p,
+.timeline p {
+  text-align: justify;
+}
+
 /* text-align is inherited, so a caption on a figure that sits inside a
    justified bullet would be stretched too - hold the captions flush left */
 .project-body figcaption {
@@ -596,6 +607,15 @@ figcaption {
 /* ---------- larger screens ---------- */
 
 @media (min-width: 720px) {
+  /* the hero text shares its row with the portrait, so on a phone it is left with
+     a column of only some 225-350 px - too narrow to justify without rivers of
+     white between the words; from this width up the column clears 420 px and the
+     lede and paragraph close on the same straight right edge as the rest of the
+     page */
+  .hero-text p:not(.eyebrow) {
+    text-align: justify;
+  }
+
   .card-grid {
     grid-template-columns: repeat(2, 1fr);
   }

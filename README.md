@@ -20,10 +20,10 @@ the CSS: `python -m http.server` sends `Last-Modified` but no `Cache-Control`, s
 to keep serving the copy of the stylesheet it already has (a heuristic cache, roughly 10% of the
 file's age) while it re-fetches the HTML - the page then looks half new, with the new markup and the
 old styling. GitHub Pages behaves the same way for about ten minutes. Every page therefore asks for
-the stylesheet with a version stamp, `style.css?v=20261216b`, which no cache has a copy of: **bump
+the stylesheet with a version stamp, `style.css?v=20261216c`, which no cache has a copy of: **bump
 the stamp in the `<link rel="stylesheet">` of `index.html`, `404.html` and the eight pages in
-`projects/` whenever `style.css` changes** (today's date, and a letter on the end when the file
-changes twice in one day, as `20261216b` does).
+`projects/` whenever `style.css` changes** - the date, then a letter for each further edit that day
+(`20261216`, `20261216b`, `20261216c`, and so on).
 
 ## Deployment
 
@@ -148,6 +148,18 @@ Modifiers cover the layouts that do not want the plain full-width treatment:
   There is no breakpoint to fall back to - the portrait never moves above the text. The `<figure>`
   takes the same hairline border and radius as a `.figure img`, which is what keeps a
   white-background headshot from floating on the off-white page.
+
+### Justified text
+
+The prose is set justified, so every paragraph closes on a straight right edge: on a project page
+the `.project-body` paragraphs, the `.plain-list` bullets and the `.page-head .lede`; on the
+homepage the paragraph that opens each section, the note under each entry of the timeline, and -
+from 720 px up - the hero lede and paragraph. Everything that is a label rather than prose keeps
+its ragged right: headings, captions, the `.meta` rows, the eyebrow, the project cards and the
+`.skill-list` rows, because justifying a line or two of caption only stretches its first line
+across the plate. The 68 ch paragraph cap is what keeps the word spacing even; the hero's copy is
+left ragged on a phone, where its column shares the row with the portrait and is only some 225-350
+px wide, too narrow to justify.
 
 ### Equations
 
