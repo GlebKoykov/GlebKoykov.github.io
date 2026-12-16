@@ -20,10 +20,10 @@ the CSS: `python -m http.server` sends `Last-Modified` but no `Cache-Control`, s
 to keep serving the copy of the stylesheet it already has (a heuristic cache, roughly 10% of the
 file's age) while it re-fetches the HTML - the page then looks half new, with the new markup and the
 old styling. GitHub Pages behaves the same way for about ten minutes. Every page therefore asks for
-the stylesheet with a version stamp, `style.css?v=20261216g`, which no cache has a copy of: **bump
+the stylesheet with a version stamp, `style.css?v=20261216h`, which no cache has a copy of: **bump
 the stamp in the `<link rel="stylesheet">` of `index.html`, `404.html` and the eight pages in
 `projects/` whenever `style.css` changes** - the date, then a letter for each further edit that day
-(`20261216`, `20261216b`, `20261216c`, `20261216d`, `20261216e`, `20261216f`, `20261216g`, and so on).
+(`20261216`, `20261216b`, `20261216c`, `20261216d`, `20261216e`, `20261216f`, `20261216g`, `20261216h`, and so on).
 
 ## Deployment
 
@@ -108,10 +108,12 @@ The site ships 40 image files totalling about 1.2 MB, and the largest is 102 KB.
 - `assets/images/profile/gleb-koykov.webp` - the homepage portrait, 640x823 from the 796x1024
   original, at 28 KB, made from `_ghub_ignore_my_pdfs/My_Photoes/Gleb Koykov 2.jpg`.
 - `assets/images/about/eclift-xtrachallenge-2025.webp` - the ECLift team holding the wing of its
-  fixed-wing UAV at XtraChallenge 2025 in Valencia, beside the About text. 1200x800 WebP at 102 KB
-  from the 6000x4000 `_ghub_ignore_my_pdfs/My_Photoes/ECLift.png` (a Lightroom export dated 7 July
-  2025), so the 3:2 of the source is kept exactly and nothing is cropped; quality 80, like the card
-  thumbnails. `_ghub_ignore_my_pdfs/My_Photoes/make_about_photo.py` rebuilds it.
+  fixed-wing UAV at XtraChallenge 2025 in Valencia, with the About text wrapping round it. 1200x800
+  WebP at 102 KB from the 6000x4000 `_ghub_ignore_my_pdfs/My_Photoes/ECLift.png` (a Lightroom export
+  dated 7 July 2025), so the 3:2 of the source is kept exactly and nothing is cropped; quality 80,
+  like the card thumbnails. It is drawn 31.5 rem wide (504 px, half again the 21 rem aside column),
+  which the 1200 px original still covers at a little over twice the pixel density.
+  `_ghub_ignore_my_pdfs/My_Photoes/make_about_photo.py` rebuilds it.
   These two photographs are the only images on the site that are neither a project figure nor a
   card, and both originals stay in the gitignored `_ghub_ignore_my_pdfs/My_Photoes/`.
 
@@ -133,10 +135,15 @@ Modifiers cover the layouts that do not want the plain full-width treatment:
   21 rem column would halve it twice - with `.figure--narrow` the one exception, where the portrait
   diagram still wants its 28 rem cap once it is back on the full column. `.figure-aside--wide` is the
   same row with the figure column a quarter wider (21 rem x 1.25 = 26.25 rem) - a per-aside opt-in,
-  so the asides that want the bigger plate ask for it and the rest keep 21 rem. The homepage About
-  uses the plain 21 rem form for the ECLift team photo: beside the text the column is 564 px wide at
-  960 px, which is the 68 ch measure the paragraphs had when they ran the full width, so the copy
-  sets exactly as before and the photo takes the space that used to sit empty to its right.
+  so the asides that want the bigger plate ask for it and the rest keep 21 rem. `.figure-aside--flow`
+  is the homepage About's variant, for one photo the copy should run round: the photo is half again
+  the plain column (21 rem x 1.5 = 31.5 rem = 504 px) and floats to the right from 960 px up, so the
+  opening paragraphs set to its left - 396 px of text at the 936 px `.wrap`, about 48 characters a
+  line - and once the copy clears the foot of the photo it carries on at the full column width, the
+  68 ch paragraph cap lifted for it. Because a float only reaches what follows it in the markup, the
+  About writes its `.figure-stack` first and the text second; below 960 px a flex `order` puts the
+  paragraphs back in front, so a phone still reads the text and then the photo at full width, as it
+  did in the plain row.
 - `.figure--narrow` - for a portrait diagram (a flowchart, a cross-section). 28 rem wide, so it
   does not take over the page, and centred - except inside a `.plain-list`, where it keeps the
   bullet's left edge so it reads as part of that point.
@@ -192,15 +199,16 @@ Modifiers cover the layouts that do not want the plain full-width treatment:
 The prose is set justified, so every paragraph closes on a straight right edge: on a project page
 the `.project-body` paragraphs, the `.plain-list` bullets and the `.page-head .lede`; on the
 homepage the paragraph that opens each section, the About paragraphs (`.figure-aside-text p` - they
-sit in the aside column beside the team photo, out of reach of the `.section > .wrap > p` rule),
-the note under each entry of the timeline, the project-card descriptions, and - from 720 px up -
-the hero lede and paragraph. Everything that is a
+wrap round the team photo inside `.figure-aside--flow`, out of reach of the `.section > .wrap > p`
+rule), the note under each entry of the timeline, the project-card descriptions, and - from 720 px
+up - the hero lede and paragraph. Everything that is a
 label rather than prose keeps its ragged right: headings, captions, the `.meta` rows, the eyebrow
 (the "All projects" link on a project page), the `.skill-list` rows with their tool pills and the
 facts under the portrait, because justifying a line or two of label only stretches its first line
 across the plate. (The "View project" line closes each card, but it is a single line, which justification
-leaves alone.) The 68 ch paragraph cap is what keeps the word spacing even; the hero's copy is
-left ragged on a phone, where its column shares the row with the portrait and is only some 225-350
+leaves alone.) The 68 ch paragraph cap is what keeps the word spacing even - lifted only for the
+About paragraphs, whose lines run the full column once they are past the team photo; the hero's copy
+is left ragged on a phone, where its column shares the row with the portrait and is only some 225-350
 px wide, too narrow to justify.
 
 ### Equations

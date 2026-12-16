@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261216g">
+  <link rel="stylesheet" href="style.css?v=20261216h">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -92,7 +92,7 @@
           </li>
           <li>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Mobility: Europe, Asia</span>
+            <span>Mobility: Europe</span>
           </li>
         </ul>
       </div>
@@ -102,12 +102,21 @@
     <section class="section" id="about">
       <div class="wrap">
         <h2>About</h2>
-        <!-- Sega: the team photo stands to the right of the whole About text in a .figure-aside row, the
-             same treatment the project pages give their asides: from 960 px up the paragraphs keep the
-             left column - still the 68 ch measure they had when they ran the whole width - and the photo
-             takes the 21 rem column on the right; below 960 px the photo drops under the last paragraph,
-             at full width, in the order it is written -->
-        <div class="figure-aside">
+        <!-- Sega: the team photo is half again the plain aside column (21 rem x 1.5 = 31.5 rem) and the
+             About text wraps round it: from 960 px up the photo floats to the right, the opening
+             paragraphs set to its left, and once the copy clears the foot of the photo it runs the
+             full width of the .wrap again (.figure-aside--flow in style.css). A float only reaches what
+             follows it in the markup, so the .figure-stack comes first here; the flex order in
+             style.css puts the paragraphs back in front below 960 px, where the photo drops under
+             them at full width as before -->
+        <div class="figure-aside figure-aside--flow">
+          <div class="figure-stack">
+            <figure class="figure">
+              <img src="assets/images/about/eclift-xtrachallenge-2025.webp" alt="Five members of the ECLift team in club T-shirts holding the wing of their fixed-wing UAV across the frame, with a purple XtraChallenge banner behind them" width="1200" height="800" loading="lazy" decoding="async">
+              <figcaption>The ECLift team with the wing of its fixed-wing UAV at XtraChallenge 2025, Valencia.</figcaption>
+            </figure>
+          </div>
+
           <div class="figure-aside-text">
             <p>
               I am a graduate aerospace engineer: a BSc and a first MSc from Bauman Moscow State
@@ -143,13 +152,6 @@
               Georgia, available across Europe and Asia, and open to permanent positions and
               freelance work alike.
             </p>
-          </div>
-
-          <div class="figure-stack">
-            <figure class="figure">
-              <img src="assets/images/about/eclift-xtrachallenge-2025.webp" alt="Five members of the ECLift team in club T-shirts holding the wing of their fixed-wing UAV across the frame, with a purple XtraChallenge banner behind them" width="1200" height="800" loading="lazy" decoding="async">
-              <figcaption>The ECLift team with the wing of its fixed-wing UAV at XtraChallenge 2025, Valencia.</figcaption>
-            </figure>
           </div>
         </div>
       </div>

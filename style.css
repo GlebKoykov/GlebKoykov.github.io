@@ -459,11 +459,26 @@ p {
 /* a paragraph with its own column of figures: on a wide screen the figures
    stand to the right of the text, one below the other, at one common width;
    on a narrow one they drop under the paragraph in the same order. The
-   homepage About uses the same row for the ECLift team photo: at 960 px the
-   21 rem column leaves the copy its old 68 ch measure, and the photo takes the
-   space that used to sit empty to the right of the paragraphs */
+   homepage About uses the --flow variant below instead: there the photo is
+   larger and the text wraps round it rather than holding a column */
 .figure-aside {
   margin-bottom: 1.5rem;
+}
+
+/* the flow variant, for a single photo the prose should run round: the figure
+   floats to the right from 960 px up (see the larger-screens block) and the
+   paragraphs set beside it, then carry on under it at the full column width.
+   A float only pushes round the content that follows it, so the About markup
+   writes the .figure-stack first - and this flex order puts the text back in
+   front below 960 px, where there is no float and the photo simply drops under
+   the last paragraph as it did before */
+.figure-aside--flow {
+  display: flex;
+  flex-direction: column;
+}
+
+.figure-aside--flow .figure-aside-text {
+  order: -1;
 }
 
 .figure-stack {
@@ -677,8 +692,8 @@ figcaption {
 }
 
 /* the homepage sets its prose the same way: the paragraph that opens each
-   section, the About paragraphs (they sit in the .figure-aside-text column
-   beside the team photo, so the rule below no longer reaches them directly),
+   section, the About paragraphs (they sit in .figure-aside-text, wrapping round
+   the team photo, so the rule below no longer reaches them directly),
    the note under each entry of the timeline and the project-card
    descriptions. Headings, captions, the facts under the portrait and the skill
    rows keep their ragged right, being labels rather than prose - and the "View
@@ -837,6 +852,28 @@ figcaption {
      asides whose figures carry fine detail; only the modifier opts in, so the other asides stay at 21 rem */
   .figure-aside--wide {
     grid-template-columns: minmax(0, 1fr) minmax(0, 26.25rem);
+  }
+
+  /* Sega: size change - the homepage About photo is half again the plain aside column (21 rem x 1.5
+     = 31.5 rem = 504 px) and floats right instead of taking a column of its own: the paragraphs run
+     round it, so the opening copy sets to its left (31.5 rem plus the 1.5 x --gap gutter leaves
+     396 px of text beside it at the 936 px .wrap) and the rest of the About text, once past the foot
+     of the photo, closes on the right edge of the whole column - the p cap is lifted here so those
+     lines really do run the full width. display: flow-root contains the float; code order matters,
+     this block sits after the grid rules above so it wins over them */
+  .figure-aside--flow {
+    display: flow-root;
+  }
+
+  .figure-aside--flow .figure-stack {
+    float: right;
+    width: 31.5rem;
+    margin-left: calc(var(--gap) * 1.5);
+    margin-bottom: 1rem;
+  }
+
+  .figure-aside--flow .figure-aside-text p {
+    max-width: none; /* Sega: measure change - the lines under the photo run to the full column, not the 68 ch cap */
   }
 }
 

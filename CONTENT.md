@@ -66,7 +66,9 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
 - [x] **ECLift and XtraChallenge** - added to the About section: a third paragraph on ECLift, the
       aeronautical and drone engineering club of École Centrale de Lyon, which won the XtraChallenge
       2024 in Valencia and came back for the 2025 edition in July, and the team photo
-      `assets/images/about/eclift-xtrachallenge-2025.webp` standing to the right of the About text
+      `assets/images/about/eclift-xtrachallenge-2025.webp` with the About text wrapping round it -
+      the photo floats to the right at half again the plain aside column (31.5 rem = 504 px), the
+      opening paragraphs set beside it and the rest of the copy runs the full column width under it
       (1200x800 WebP at 102 KB from the 6000x4000 `_ghub_ignore_my_pdfs/My_Photoes/ECLift.png`, the
       camera file dated 7 July 2025; the PNG stays gitignored), captioned "The ECLift team with the
       wing of its fixed-wing UAV at XtraChallenge 2025, Valencia." The competition is spelled
