@@ -15,6 +15,15 @@ python -m http.server 8000
 Then open <http://localhost:8000>. Opening `index.html` straight from the file system also works,
 but a local server is closer to the real thing (relative paths, 404 page).
 
+If a change to `style.css` does not show up, reload with **Ctrl+F5** before looking for a fault in
+the CSS: `python -m http.server` sends `Last-Modified` but no `Cache-Control`, so a browser is free
+to keep serving the copy of the stylesheet it already has (a heuristic cache, roughly 10% of the
+file's age) while it re-fetches the HTML - the page then looks half new, with the new markup and the
+old styling. GitHub Pages behaves the same way for about ten minutes. Every page therefore asks for
+the stylesheet with a version stamp, `style.css?v=20261216`, which no cache has a copy of: **bump
+the stamp in the `<link rel="stylesheet">` of `index.html`, `404.html` and the eight pages in
+`projects/` whenever `style.css` changes.**
+
 ## Deployment
 
 The site is **already published** as a GitHub Pages *user site*:
