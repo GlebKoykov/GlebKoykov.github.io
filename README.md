@@ -20,10 +20,10 @@ the CSS: `python -m http.server` sends `Last-Modified` but no `Cache-Control`, s
 to keep serving the copy of the stylesheet it already has (a heuristic cache, roughly 10% of the
 file's age) while it re-fetches the HTML - the page then looks half new, with the new markup and the
 old styling. GitHub Pages behaves the same way for about ten minutes. Every page therefore asks for
-the stylesheet with a version stamp, `style.css?v=20261216e`, which no cache has a copy of: **bump
+the stylesheet with a version stamp, `style.css?v=20261216f`, which no cache has a copy of: **bump
 the stamp in the `<link rel="stylesheet">` of `index.html`, `404.html` and the eight pages in
 `projects/` whenever `style.css` changes** - the date, then a letter for each further edit that day
-(`20261216`, `20261216b`, `20261216c`, `20261216d`, `20261216e`, and so on).
+(`20261216`, `20261216b`, `20261216c`, `20261216d`, `20261216e`, `20261216f`, and so on).
 
 ## Deployment
 
@@ -80,6 +80,7 @@ stops working. Remember to update the `canonical` and `og:url` tags afterwards.
 | `favicon.svg` | Monogram icon |
 | `404.html` | Fallback page for GitHub Pages |
 | `assets/images/` | 31 project figures in eight per-page folders, eight 640x400 card thumbnails in `cards/`, and the homepage portrait in `profile/` |
+| `assets/icons/` | The 14 tool marks the Technical skills list puts in front of each name (24x24 SVG), plus `LICENSE.txt` |
 | `.nojekyll` | Stops GitHub Pages from running Jekyll over the files |
 
 ## Images
@@ -112,7 +113,8 @@ description, and `loading="lazy"` - except the hero image, which is `loading="ea
 `fetchpriority="high"`: the portrait on the homepage, the opening figure on a project page. The
 first project card is also `loading="eager"` (it sits in the first screen) but leaves the priority
 to the portrait. `style.css` sets `.figure img { width: 100%; height: auto }`, so an image never
-needs sizing of its own.
+needs sizing of its own. The one deliberate exception to the `alt` and lazy rules is the 18 px tool
+icon of the skills list, which is a label's picture rather than a picture (see *Icons* below).
 
 Modifiers cover the layouts that do not want the plain full-width treatment:
 
@@ -182,9 +184,9 @@ the `.project-body` paragraphs, the `.plain-list` bullets and the `.page-head .l
 homepage the paragraph that opens each section, the note under each entry of the timeline, the
 project-card descriptions, and - from 720 px up - the hero lede and paragraph. Everything that is a
 label rather than prose keeps its ragged right: headings, captions, the `.meta` rows, the eyebrow
-(the "All projects" link on a project page), the `.skill-list` rows and the facts under the
-portrait, because justifying a line or two of label only stretches its first line across the
-plate. (The "View project" line closes each card, but it is a single line, which justification
+(the "All projects" link on a project page), the `.skill-list` rows with their tool pills and the
+facts under the portrait, because justifying a line or two of label only stretches its first line
+across the plate. (The "View project" line closes each card, but it is a single line, which justification
 leaves alone.) The 68 ch paragraph cap is what keeps the word spacing even; the hero's copy is
 left ragged on a phone, where its column shares the row with the portrait and is only some 225-350
 px wide, too narrow to justify.
@@ -227,6 +229,45 @@ Always write a real `alt` description - it is what a recruiter with a screen rea
 will read. `check_site.py` (kept outside the repository) verifies that every `src` resolves, sits
 under `assets/images/`, has a non-placeholder `alt`, declares the same `width`/`height` as the file
 on disk, stays under 250 KB, and that no file in `assets/images/` is left unreferenced.
+
+## Icons
+
+The Technical skills list on the homepage puts a tool mark in front of every tool name: the CAD, FEA
+and Programming rows are a `<ul class="tool-list">` of pills, one per tool, each pill opening with
+its icon at 18 px. Methods and Languages stay prose - they are not tools.
+
+Five of the fourteen are real vendor marks: Python, NumPy, MATLAB and Ansys come from Devicon (MIT)
+and the Autodesk Inventor badge is cropped out of theSVG's lockup (MIT). Nine tools have no
+licence-clean square icon anywhere - theSVG's Ansys and COMSOL files are wordmarks that are
+unreadable at 18 px and its CATIA file is white on transparent; SolidWorks, NX, Ansys SpaceClaim,
+Abaqus, Femap, Nastran/Patran and PyAnsys exist in none of the free sets - so those are letter
+badges drawn for this site: a rounded square in a brand-family colour with the two initials in white.
+`assets/icons/LICENSE.txt` records the source and licence of every file, keeps the two MIT notices
+and says what the sets themselves say: the licence covers the artwork, the names and logos stay
+their owners' trademarks, used here only to name the tool in a list of tools.
+
+`_ghub_ignore_my_pdfs/icons/build_icons.py` (scratch, gitignored, beside `figures/tools/thumbs.py`)
+rebuilds the whole folder: it downloads the Devicon and theSVG files into `icons/raw/`, rescales the
+128 viewBoxes into 24x24, crops the Inventor badge out of the lockup and draws the nine badges, and
+it asserts that each badge colour leaves white text at 4.5:1 or better. The scratch `sheet.py` lays
+all fourteen out at 96 px and at 18 px for eyeballing, and `shots.py` serves the site, checks that
+every icon returns 200 and parses as XML, and screenshots the skills section at 1280 px and 390 px.
+
+Every icon is one self-contained file: a 24x24 square viewBox, `width`/`height="24"`, colour baked
+into the fills, no `<title>`, nothing external. The page asks for 18 px and writes the name next to
+it:
+
+```html
+<li><img src="assets/icons/inventor.svg" width="18" height="18" alt="">Autodesk Inventor</li>
+```
+
+`alt=""` because the name beside it is the label a screen reader reads, and no `loading="lazy"` or
+`decoding="async"` because the files are a few hundred bytes and a lazy icon would pop in after its
+own name - the deliberate exception to the `<img>` rule under *Images*. A skill that is not a tool
+("numerical methods") is a pill with no icon rather than a picture invented for it. The pill itself
+is `.tool-list` in `style.css`: the `.tags` look a step larger, wrapping inside the two-column
+`.skill-list` grid. Note for the outside `check_site.py`: these `src`s sit under `assets/icons/`,
+not `assets/images/`, and carry an empty `alt` on purpose - the checker needs to allow both.
 
 ## Enabling the CV download
 

@@ -1,0 +1,64 @@
+Tool icons - sources and licences
+=================================
+
+The Technical skills section of the homepage (index.html) shows one 24x24 SVG
+in front of each tool name. Five of them reproduce a vendor mark from a free,
+open-source icon set; the other nine are letter badges drawn for this site.
+
+Reproduced marks (MIT)
+----------------------
+
+  inventor.svg   Autodesk Inventor - the badge cropped out of the "autodesk-inventor"
+                 lockup in theSVG, public/icons/autodesk-inventor/default.svg
+                 https://github.com/glincker/thesvg
+  python.svg     Python - Devicon, icons/python/python-original.svg
+                 https://github.com/devicons/devicon
+  numpy.svg      NumPy - Devicon, icons/numpy/numpy-original.svg
+  matlab.svg     MATLAB - Devicon, icons/matlab/matlab-original.svg
+  ansys.svg      Ansys - Devicon, icons/ansys/ansys-original.svg
+
+Both sets are MIT licensed. The copyright notice and permission notice of each
+are kept here, as the licence asks:
+
+  theSVG - Copyright (c) 2025 thesvg.org
+  Devicon - Copyright (c) 2015 konpa
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+Own letter badges
+-----------------
+
+Nine tools have no licence-clean square icon anywhere (theSVG's Ansys, COMSOL
+and CATIA files are wordmarks that are unreadable at 18 px, and nothing else
+free exists for them). For those the icon is a rounded square in a
+brand-family colour with the two initials in white, drawn for this site by
+_ghub_ignore_my_pdfs/icons/build_icons.py:
+
+  solidworks.svg (SW)  catia.svg (CT)  nx.svg (NX)  spaceclaim.svg (SC)
+  comsol.svg (CM)      abaqus.svg (AB)  femap.svg (FM)  nastran.svg (NA)
+  pyansys.svg (PA)
+
+Trademarks
+----------
+
+Every brand name and logo here remains the property of its owner. They are used
+only to name the software this portfolio's owner has worked with - nominative
+use, in a list of tools, with the tool's name written next to the mark. theSVG
+and Devicon both say the same in their own disclaimers: the licence covers the
+artwork, not the trademark.

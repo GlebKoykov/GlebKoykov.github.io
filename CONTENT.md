@@ -47,6 +47,17 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       birth `1999-12-23` in the row's `data-age`, whole years, so the number steps on the birthday
       itself and nothing has to be edited by hand next December. The `26` written in `index.html`
       is the fallback for a reader with JS off - bump it there only if you care about that case.
+- [x] **Skill icons** - the Technical skills list now shows a 24 px SVG in front of each tool name,
+      drawn at 18 px inside a pill: real marks for Autodesk Inventor, Ansys, MATLAB, Python and NumPy
+      from the MIT-licensed theSVG and Devicon sets (sources and notices in
+      `assets/icons/LICENSE.txt`), and home-made two-letter badges for SolidWorks, CATIA, NX, Ansys
+      SpaceClaim, COMSOL, Abaqus, Femap, Nastran/Patran and PyAnsys, which have no licence-clean
+      square icon anywhere. The CAD, FEA and Programming rows became one pill per tool, so
+      "Python (PyAnsys, NumPy)" reads as separate Python, PyAnsys and NumPy pills and "numerical
+      methods" is a pill without an icon - no skill was added or dropped, and Methods and Languages
+      are unchanged. Icons8 (a footer credit link on every page) and a Pinterest re-upload of
+      Dassault artwork were considered and rejected; the badge colours are recorded in
+      `build_icons.py`, should you want a different one.
 - [ ] **About wording** - the About section was rewritten from the *About* block on your LinkedIn
       profile, so it now speaks about the work in general - the walk from concept to CAD to FEA,
       optimisation, smart materials, looking forward to new horizons - instead of retelling the

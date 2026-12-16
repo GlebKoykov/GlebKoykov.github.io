@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261216e">
+  <link rel="stylesheet" href="style.css?v=20261216f">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -337,18 +337,43 @@
     <section class="section" id="skills">
       <div class="wrap">
         <h2>Technical skills</h2>
+        <!-- Sega: the 24 px SVGs in assets/icons are drawn at 18 px in the pill; their alt is empty because the tool name sits right next to them, and they are not lazy - the files are a few hundred bytes and would pop in late -->
         <dl class="skill-list">
           <div>
             <dt>CAD</dt>
-            <dd>Autodesk Inventor, SolidWorks, CATIA, NX, Ansys SpaceClaim</dd>
+            <dd>
+              <ul class="tool-list">
+                <li><img src="assets/icons/inventor.svg" width="18" height="18" alt="">Autodesk Inventor</li>
+                <li><img src="assets/icons/solidworks.svg" width="18" height="18" alt="">SolidWorks</li>
+                <li><img src="assets/icons/catia.svg" width="18" height="18" alt="">CATIA</li>
+                <li><img src="assets/icons/nx.svg" width="18" height="18" alt="">NX</li>
+                <li><img src="assets/icons/spaceclaim.svg" width="18" height="18" alt="">Ansys SpaceClaim</li>
+              </ul>
+            </dd>
           </div>
           <div>
             <dt>FEA and simulation</dt>
-            <dd>Ansys Mechanical, COMSOL Multiphysics, Abaqus, Femap, Nastran/Patran</dd>
+            <dd>
+              <ul class="tool-list">
+                <li><img src="assets/icons/ansys.svg" width="18" height="18" alt="">Ansys Mechanical</li>
+                <li><img src="assets/icons/comsol.svg" width="18" height="18" alt="">COMSOL Multiphysics</li>
+                <li><img src="assets/icons/abaqus.svg" width="18" height="18" alt="">Abaqus</li>
+                <li><img src="assets/icons/femap.svg" width="18" height="18" alt="">Femap</li>
+                <li><img src="assets/icons/nastran.svg" width="18" height="18" alt="">Nastran/Patran</li>
+              </ul>
+            </dd>
           </div>
           <div>
             <dt>Programming</dt>
-            <dd>Python (PyAnsys, NumPy), MATLAB, numerical methods</dd>
+            <dd>
+              <ul class="tool-list">
+                <li><img src="assets/icons/python.svg" width="18" height="18" alt="">Python</li>
+                <li><img src="assets/icons/pyansys.svg" width="18" height="18" alt="">PyAnsys</li>
+                <li><img src="assets/icons/numpy.svg" width="18" height="18" alt="">NumPy</li>
+                <li><img src="assets/icons/matlab.svg" width="18" height="18" alt="">MATLAB</li>
+                <li>numerical methods</li>
+              </ul>
+            </dd>
           </div>
           <div>
             <dt>Methods</dt>

@@ -544,6 +544,41 @@ figcaption {
   margin: 0.2rem 0 0;
 }
 
+/* the tool pills: the same speech as the card `.tags`, a step larger because
+   here the name is the content. One pill per tool, with its 18 px mark - or
+   letter badge - in front of the name; a skill that is not a tool ("numerical
+   methods") is a pill without one. The icon is pulled 0.25 rem into the left
+   padding so it sits as close to the pill's edge as its text does on the right.
+   Rows wrap, so a two-column `.skill-list` fills its cell top to bottom */
+.tool-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  line-height: 1.2;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+}
+
+.tool-list img {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-left: -0.25rem;
+}
+
 /* ---------- timeline (experience + education) ---------- */
 
 .timeline {
