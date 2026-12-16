@@ -29,6 +29,15 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
 - [ ] **SMA deployment is a two-author project** - the report cover lists Manaf Abualghanam and Gleb
       Koykov under Prof. Mohammad Ichcou. The Role line names the co-author; check that the five
       *My contribution* bullets read as your own share of the work rather than the pair's.
+- [x] **Portrait** - the homepage intro now opens with your photo on the left, in the same section
+      as the eyebrow, headline, lede and links. It is `assets/images/profile/gleb-koykov.webp`,
+      640x823 WebP at 28 KB, made from `_ghub_ignore_my_pdfs/My_Photoes/Gleb Koykov 2.jpg`
+      (796x1024); the JPEG itself stays gitignored and is not published.
+- [ ] **About wording** - the About section was rewritten from the *About* block on your LinkedIn
+      profile, so it now speaks about the work in general - the walk from concept to CAD to FEA,
+      optimisation, smart materials, looking forward to new horizons - instead of retelling the
+      internships, which moved to the **Experience and education** section of their own. Read it in
+      your own voice and adjust anything that sounds unlike you.
 
 ## TODO before publishing
 

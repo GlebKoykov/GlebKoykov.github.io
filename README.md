@@ -63,13 +63,13 @@ stops working. Remember to update the `canonical` and `og:url` tags afterwards.
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Homepage: hero, one three-column grid of eight project cards, skills, about + experience, contact |
+| `index.html` | Homepage, in this order: intro with the portrait beside it, about, experience and education, one three-column grid of eight project cards, skills, contact |
 | `projects/*.html` | Eight project pages using the same Objective / Contribution / Approach / Results / Takeaways structure |
 | `style.css` | All styling. Design tokens in `:root` - change `--accent` to restyle the site |
 | `script.js` | Only sets the footer year |
 | `favicon.svg` | Monogram icon |
 | `404.html` | Fallback page for GitHub Pages |
-| `assets/images/` | 31 project figures in eight per-page folders, plus eight 640x400 card thumbnails in `cards/` |
+| `assets/images/` | 31 project figures in eight per-page folders, eight 640x400 card thumbnails in `cards/`, and the homepage portrait in `profile/` |
 | `.nojekyll` | Stops GitHub Pages from running Jekyll over the files |
 
 ## Images
@@ -80,7 +80,7 @@ used instead (18 EMF vector drawings re-rendered at 2880 px, 12 native rasters).
 figure 24, is the one redraw: the PDF copy is a 342x193 px scan, so the drawing was rebuilt as vector
 at the same 1400x785 size and ships as SVG. The thirty-first - the Pontryagin equation sheet - is set
 as text now instead of shipped as a picture (see *Equations* below).
-The site ships 38 files totalling about 1.1 MB, and the largest is 78 KB.
+The site ships 39 image files totalling about 1.1 MB, and the largest is 78 KB.
 
 - `assets/images/<page>/figNN-<name>.webp` - the figures of that page, numbered as in the portfolio
   PDF (1-31). 1400 px on the long edge for a full-width figure, 1000 px for a figure inside a
@@ -88,11 +88,15 @@ The site ships 38 files totalling about 1.1 MB, and the largest is 78 KB.
   (`shaft-nonlinear/fig24-shaft-blisk.svg`).
 - `assets/images/cards/<page>.webp` - 640x400 centre crops for the homepage cards, at the same 16:10
   the cards use.
+- `assets/images/profile/gleb-koykov.webp` - the homepage portrait, 640x823 from the 796x1024
+  original, at 28 KB. It is the only image on the site that is not a project figure or a card.
 
 Every `<img>` carries `width`/`height` so the page does not shift while loading, a real `alt`
-description, and `loading="lazy"` - except the one hero image per page, which is `loading="eager"`
-with `fetchpriority="high"`. `style.css` sets `.figure img { width: 100%; height: auto }`, so an
-image never needs sizing of its own.
+description, and `loading="lazy"` - except the hero image, which is `loading="eager"` with
+`fetchpriority="high"`: the portrait on the homepage, the opening figure on a project page. The
+first project card is also `loading="eager"` (it sits in the first screen) but leaves the priority
+to the portrait. `style.css` sets `.figure img { width: 100%; height: auto }`, so an image never
+needs sizing of its own.
 
 Modifiers cover the layouts that do not want the plain full-width treatment:
 
@@ -120,6 +124,13 @@ Modifiers cover the layouts that do not want the plain full-width treatment:
   close on the same right edge as the `.plain-list` items above and below them. The default `p` is
   capped at 68 ch, which ends its lines short of the column the lists run to; this lifts the cap so
   the paragraphs fill the column. Pages without it keep the 68 ch measure.
+- `.hero-layout` / `.hero-photo` - the homepage intro. From 720 px up the portrait keeps the left of
+  the row in its own `minmax(0, 15rem)` track and everything else - eyebrow, headline, lede,
+  paragraph, link row - shares the `minmax(0, 1fr)` column beside it, so the whole section reads as
+  one block next to the face. Below 720 px the grid collapses to one column and the photo goes
+  above the text, capped at `min(60vw, 14rem)` so it cannot push the headline off the first screen.
+  The `<figure>` takes the same hairline border and radius as a `.figure img`, which is what keeps a
+  white-background headshot from floating on the off-white page.
 
 ### Equations
 

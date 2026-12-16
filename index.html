@@ -30,9 +30,10 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="index.html#projects" aria-current="page">Projects</a></li>
-          <li><a href="index.html#skills">Skills</a></li>
           <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
           <li><a href="index.html#contact">Contact</a></li>
         </ul>
       </nav>
@@ -43,29 +44,120 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero">
+      <!-- Sega: the headshot stands to the left of the whole intro - eyebrow, headline, lede, links - from 720 px up, and above the text below that; .hero-layout and .hero-photo in style.css -->
+      <div class="wrap hero-layout">
+        <figure class="hero-photo">
+          <img src="assets/images/profile/gleb-koykov.webp" alt="Portrait photograph of Gleb Koykov in a light blue jacket and white shirt against a white background" width="640" height="823" loading="eager" fetchpriority="high" decoding="async">
+        </figure>
+        <div class="hero-text">
+          <p class="eyebrow">Batumi, Georgia &middot; Mobility: Europe and Asia &middot; Open to freelance work</p>
+          <h1>Aerospace engineer working on mechanical design, FEA and simulation</h1>
+          <p class="lede">
+            Master's graduate in Aeronautics and Space (École Centrale de Lyon and Bauman Moscow State
+            Technical University), with 2&ndash;3 years of project and industry experience in spacecraft
+            system design, structural analysis, computer-aided engineering and composite materials.
+          </p>
+          <p>
+            I am looking for a position in mechanical design, simulation/FEA, CAD or methods and systems
+            engineering, where I can turn analysis into decisions a design team can act on.
+          </p>
+          <ul class="link-row">
+            <li><a class="primary" href="#projects">View projects</a></li>
+            <li><a href="mailto:gkojkov@gmail.com">Email me</a></li>
+            <li><a href="https://www.linkedin.com/in/gkoykov" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/GlebKoykov" target="_blank" rel="noopener">GitHub</a></li>
+            <!--
+              CV download: disabled until a public copy exists.
+              To enable, put the PDF you are happy to publish at assets/cv.pdf,
+              then uncomment the line below.
+              <li><a href="assets/cv.pdf" type="application/pdf">Download CV (PDF)</a></li>
+            -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
       <div class="wrap">
-        <p class="eyebrow">Batumi, Georgia &middot; Mobility: Europe and Asia &middot; Open to freelance work</p>
-        <h1>Aerospace engineer working on mechanical design, FEA and simulation</h1>
-        <p class="lede">
-          Master's graduate in Aeronautics and Space (École Centrale de Lyon and Bauman Moscow State
-          Technical University), with 2&ndash;3 years of project and industry experience in spacecraft
-          system design, structural analysis, computer-aided engineering and composite materials.
+        <h2>About</h2>
+        <p>
+          I am a graduate aerospace engineer: a BSc and a first MSc from Bauman Moscow State Technical
+          University (2017&ndash;2023), then a second MSc at École Centrale de Lyon (2023&ndash;2025)
+          focused on aerospace structures. Eight years of higher education and two to three years of
+          project and industry work so far.
         </p>
         <p>
-          I am looking for a position in mechanical design, simulation/FEA, CAD or methods and systems
-          engineering, where I can turn analysis into decisions a design team can act on.
+          What I enjoy is the walk from a concept to a structure that survives its loads: a layout on
+          paper, a CAD model in which everything has to fit, and then the analysis that says whether
+          it holds. Structural performance is the thread &ndash; the same bracket, panel or beam for
+          less mass or less deflection &ndash; and optimisation is how I get there. I like the tools
+          as much as the physics: Inventor, SolidWorks, CATIA and NX for the geometry, Ansys,
+          Nastran/Patran and COMSOL for the numbers, Python and MATLAB for whatever has to be
+          repeated a hundred times.
         </p>
-        <ul class="link-row">
-          <li><a class="primary" href="#projects">View projects</a></li>
-          <li><a href="mailto:gkojkov@gmail.com">Email me</a></li>
-          <li><a href="https://www.linkedin.com/in/gkoykov" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/GlebKoykov" target="_blank" rel="noopener">GitHub</a></li>
-          <!--
-            CV download: disabled until a public copy exists.
-            To enable, put the PDF you are happy to publish at assets/cv.pdf,
-            then uncomment the line below.
-            <li><a href="assets/cv.pdf" type="application/pdf">Download CV (PDF)</a></li>
-          -->
+        <p>
+          The research side of that is smart materials &ndash; piezoelectric patches to quiet a wing,
+          shape memory alloys to unfold a satellite's solar array. I am at the start of all this and
+          looking forward to the horizons I have not reached yet: missions and structures I have not
+          worked on, tools I have not learned, and the people who will teach me both.
+        </p>
+        <p>
+          Outside engineering: skiing, table tennis, tennis and chess. I am based in Batumi, Georgia,
+          available across Europe and Asia, and open to permanent positions and freelance work alike.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE AND EDUCATION ============ -->
+    <section class="section" id="experience">
+      <div class="wrap">
+        <h2>Experience and education</h2>
+        <p class="muted">
+          Two industry internships and a junior engineer role, alongside a bachelor's and two master's
+          degrees. Most recent first.
+        </p>
+        <ul class="timeline">
+          <li>
+            <span class="when">May 2025 &ndash; Oct. 2025</span>
+            <span class="role">Enterprise internship &middot; Ziegler Aerospace</span>
+            <p>
+              London, UK. Project development on optimising MRO procedures for composite materials
+              using structural health monitoring; aviation market and aircraft lifecycle analysis
+              including maintenance periods.
+            </p>
+          </li>
+          <li>
+            <span class="when">Sept. 2023 &ndash; Sept. 2025</span>
+            <span class="role">MSc, Aeronautics and Space &middot; École Centrale de Lyon</span>
+            <p>Écully, France. Spacecraft design, structural dynamics, simulation and smart materials.</p>
+          </li>
+          <li>
+            <span class="when">Jun. 2024 &ndash; Aug. 2024</span>
+            <span class="role">Laboratory internship &middot; LTDS</span>
+            <p>
+              Écully, France. Development of non-linear shaft models in MATLAB, numerical solution
+              methods, comparison with the harmonic balance method and linear solutions.
+            </p>
+          </li>
+          <li>
+            <span class="when">Sept. 2021 &ndash; Aug. 2023</span>
+            <span class="role">MSc, Aeronautics and Space &middot; Bauman Moscow State Technical University</span>
+            <p>Moscow, Russia. Spacecraft system design and trajectory optimisation (master's thesis).</p>
+          </li>
+          <li>
+            <span class="when">Sept. 2021 &ndash; Aug. 2023</span>
+            <span class="role">Junior engineer &middot; Salut design bureau</span>
+            <p>
+              Moscow, Russia. Participation in the development of an upper stage, design
+              documentation, drawings and 3D models.
+            </p>
+          </li>
+          <li>
+            <span class="when">Sept. 2017 &ndash; Jun. 2021</span>
+            <span class="role">BSc, Aeronautics and Space &middot; Bauman Moscow State Technical University</span>
+            <p>Moscow, Russia. Bachelor's thesis on a spacecraft mission to the asteroid belt.</p>
+          </li>
         </ul>
       </div>
     </section>
@@ -83,7 +175,7 @@
         <div class="card-grid">
 
           <article class="card">
-            <img src="assets/images/cards/pipeline-shm.webp" alt="Ansys Mechanical view of the torsion-loaded pipe with the defect highlighted" width="640" height="400" loading="eager" fetchpriority="high" decoding="async">
+            <img src="assets/images/cards/pipeline-shm.webp" alt="Ansys Mechanical view of the torsion-loaded pipe with the defect highlighted" width="640" height="400" loading="eager" decoding="async">
             <div class="card-body">
               <h3><a href="projects/pipeline-shm.html">Automated FEA pipeline for pipe damage detection</a></h3>
               <p>
@@ -254,75 +346,6 @@
             <dd>Russian (native), English (C1), French (B1&ndash;B2)</dd>
           </div>
         </dl>
-      </div>
-    </section>
-
-    <!-- ============ ABOUT + EXPERIENCE ============ -->
-    <section class="section" id="about">
-      <div class="wrap">
-        <h2>About</h2>
-        <p>
-          I studied aeronautics and space at Bauman Moscow State Technical University (BSc 2017&ndash;2021,
-          MSc 2021&ndash;2023) and then at École Centrale de Lyon (MSc 2023&ndash;2025). My work sits
-          between design and analysis: CAD models I can build, simulations I can set up and defend,
-          and scripts that make both repeatable.
-        </p>
-        <p>
-          During my internship at Ziegler Aerospace in London I worked on optimising maintenance,
-          repair and overhaul (MRO) procedures for composite structures using structural health
-          monitoring, including aircraft lifecycle and maintenance-interval analysis. At LTDS in Lyon
-          I built non-linear rotor-dynamics models in MATLAB. Earlier, at the Salut design bureau, I
-          contributed to an upper-stage development programme, producing design documentation,
-          drawings and 3D models.
-        </p>
-        <p>
-          Outside engineering: skiing, table tennis, tennis and chess. I am based in Batumi, Georgia,
-          available in Europe and Asia, and open to freelance work alongside a permanent position.
-        </p>
-
-        <h3 class="subhead">Experience and education</h3>
-        <ul class="timeline">
-          <li>
-            <span class="when">May 2025 &ndash; Oct. 2025</span>
-            <span class="role">Enterprise internship &middot; Ziegler Aerospace</span>
-            <p>
-              London, UK. Project development on optimising MRO procedures for composite materials
-              using structural health monitoring; aviation market and aircraft lifecycle analysis
-              including maintenance periods.
-            </p>
-          </li>
-          <li>
-            <span class="when">Sept. 2023 &ndash; Sept. 2025</span>
-            <span class="role">MSc, Aeronautics and Space &middot; École Centrale de Lyon</span>
-            <p>Écully, France. Spacecraft design, structural dynamics, simulation and smart materials.</p>
-          </li>
-          <li>
-            <span class="when">Jun. 2024 &ndash; Aug. 2024</span>
-            <span class="role">Laboratory internship &middot; LTDS</span>
-            <p>
-              Écully, France. Development of non-linear shaft models in MATLAB, numerical solution
-              methods, comparison with the harmonic balance method and linear solutions.
-            </p>
-          </li>
-          <li>
-            <span class="when">Sept. 2021 &ndash; Aug. 2023</span>
-            <span class="role">MSc, Aeronautics and Space &middot; Bauman Moscow State Technical University</span>
-            <p>Moscow, Russia. Spacecraft system design and trajectory optimisation (master's thesis).</p>
-          </li>
-          <li>
-            <span class="when">Sept. 2021 &ndash; Aug. 2023</span>
-            <span class="role">Junior engineer &middot; Salut design bureau</span>
-            <p>
-              Moscow, Russia. Participation in the development of an upper stage, design
-              documentation, drawings and 3D models.
-            </p>
-          </li>
-          <li>
-            <span class="when">Sept. 2017 &ndash; Jun. 2021</span>
-            <span class="role">BSc, Aeronautics and Space &middot; Bauman Moscow State Technical University</span>
-            <p>Moscow, Russia. Bachelor's thesis on a spacecraft mission to the asteroid belt.</p>
-          </li>
-        </ul>
       </div>
     </section>
 
