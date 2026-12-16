@@ -112,6 +112,9 @@ Modifiers cover the layouts that do not want the plain full-width treatment:
 - `.figure--narrow` - for a portrait diagram (a flowchart, a cross-section). 28 rem wide, so it
   does not take over the page, and centred - except inside a `.plain-list`, where it keeps the
   bullet's left edge so it reads as part of that point.
+- `.figure--four-fifths` - a plate that fills the column but wants a step off it: 80% of the text
+  measure, centred, caption still under the image. The Solar System simulation plot (fig. 1) is the
+  one figure that uses it.
 - `.figure-grid--even` - for a grid whose figures differ in aspect ratio. Every image is contained
   inside one 16:10 plate, so all the figures share a height and the rows line up; any figure left
   alone on the last row of a two-column grid centres itself automatically. The plate leaves white
@@ -124,12 +127,13 @@ Modifiers cover the layouts that do not want the plain full-width treatment:
   close on the same right edge as the `.plain-list` items above and below them. The default `p` is
   capped at 68 ch, which ends its lines short of the column the lists run to; this lifts the cap so
   the paragraphs fill the column. Pages without it keep the 68 ch measure.
-- `.hero-layout` / `.hero-photo` - the homepage intro. From 720 px up the portrait keeps the left of
-  the row in its own `minmax(0, 15rem)` track and everything else - eyebrow, headline, lede,
-  paragraph, link row - shares the `minmax(0, 1fr)` column beside it, so the whole section reads as
-  one block next to the face. Below 720 px the grid collapses to one column and the photo goes
-  above the text, capped at `min(60vw, 14rem)` so it cannot push the headline off the first screen.
-  The `<figure>` takes the same hairline border and radius as a `.figure img`, which is what keeps a
+- `.hero-layout` / `.hero-photo` - the homepage intro. At every width the portrait keeps the left of
+  the row in a track of its own and everything else - eyebrow, headline, lede, paragraph, link row -
+  shares the `minmax(0, 1fr)` column beside it, so the whole section reads as one block next to the
+  face. The photo track is `clamp(6rem, 30vw, 15rem)`, so it grows with the viewport, stops at 15 rem
+  on a desktop and holds at 6 rem on the narrowest phone; the gap is `clamp(1rem, 3vw, 2.5rem)`.
+  There is no breakpoint to fall back to - the portrait never moves above the text. The `<figure>`
+  takes the same hairline border and radius as a `.figure img`, which is what keeps a
   white-background headshot from floating on the off-white page.
 
 ### Equations

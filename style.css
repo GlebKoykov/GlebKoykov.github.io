@@ -205,18 +205,20 @@ p {
 }
 
 /* Sega: hero layout - the portrait stands to the left of the whole intro (eyebrow, headline,
-   lede, links), so the section reads as one piece beside the face rather than as a photo
-   dropped into the middle of the text. One column below 720 px, photo above the text, and
-   the photo stops at 14 rem there so it cannot push the headline off the first screen. */
+   lede, links) at every width, so the section reads as one piece beside the face rather than
+   a photo dropped above the text. The photo keeps a track of its own that grows with the
+   viewport and stops at 15 rem; on the narrowest phone it holds at 6 rem, and the gap at
+   1 rem, so the headline beside it still has room for a word per line. */
 .hero-layout {
   display: grid;
-  gap: var(--gap);
+  grid-template-columns: minmax(0, clamp(6rem, 30vw, 15rem)) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
   align-items: start;
 }
 
 .hero-photo {
   margin: 0;
-  width: min(60vw, 14rem);
+  width: 100%;
 }
 
 .hero-photo img {
@@ -354,6 +356,14 @@ p {
    it would detach it from the sentence it illustrates */
 .plain-list .figure--narrow {
   margin-inline: 0;
+}
+
+/* a plate that fills the column but reads better a step smaller: four fifths of
+   the text measure, centred, caption still hanging directly under the image - the
+   Solar System plot (fig. 1) is the one page that asks for it */
+.figure--four-fifths {
+  max-width: 80%; /* Sega: width change - the image loses a fifth of the column it would otherwise fill */
+  margin-inline: auto; /* Sega: and centres, so the narrower plate sits under the headline rather than off to one side */
 }
 
 /* a grid whose figures differ in aspect ratio: contain every image inside one
@@ -583,16 +593,6 @@ figcaption {
 /* ---------- larger screens ---------- */
 
 @media (min-width: 720px) {
-  /* the portrait keeps a 15 rem track on the left; the intro takes the rest of the row */
-  .hero-layout {
-    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
-    gap: clamp(1.25rem, 3vw, 2.5rem);
-  }
-
-  .hero-photo {
-    width: 100%;
-  }
-
   .card-grid {
     grid-template-columns: repeat(2, 1fr);
   }
