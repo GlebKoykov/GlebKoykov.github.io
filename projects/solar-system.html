@@ -44,8 +44,9 @@
         <h1>Solar System simulation in Python</h1>
         <p class="lede">
           Final project for the CS50P course: a small simulation written from scratch. From a terminal
-          interface you choose which planets take part, add asteroids or comets to throw into the
-          system, and the program integrates the gravitational interaction and plots the result.
+          interface you choose the planets and the date, add asteroids or comets to throw into the
+          system, and the program takes the bodies from the JPL Horizons ephemeris, integrates the
+          gravitational interaction and plots the result.
         </p>
 
         <dl class="meta">
@@ -59,7 +60,7 @@
           </div>
           <div>
             <dt>Tools</dt>
-            <dd>Python, NumPy, SciPy, matplotlib, colorama, pytest</dd>
+            <dd>Python, NumPy, SciPy (odeint), matplotlib, colorama, pytest, JPL Horizons API</dd>
           </div>
           <div>
             <dt>Focus</dt>
@@ -68,10 +69,11 @@
         </dl>
       </div>
 
-      <div class="project-body">
+      <!-- Sega: full-measure paragraphs - the 68ch cap is lifted here (style.css .project-body--full-measure) so Objective, Approach and Results close on the same right edge as My contribution and Takeaways -->
+      <div class="project-body project-body--full-measure">
         <figure class="figure">
-          <img src="../assets/images/solar-system/fig31-simulation-result.webp" alt="Python plot of the orbits of Earth, Mars, Ceres, Pallas and an asteroid around the Sun" width="1302" height="1119" loading="eager" fetchpriority="high" decoding="async">
-          <figcaption>Earth and Mars with an asteroid, as plotted by the simulation.</figcaption>
+          <img src="../assets/images/solar-system/fig31-simulation-result.webp" alt="3D matplotlib plot with the Sun at the centre, Earth and Mars on their orbits, inclined ellipses for Ceres, Pallas and a custom asteroid, and a legend giving the initial date 21 March 2026 and the frame date 25 May 2035" width="1302" height="1119" loading="eager" fetchpriority="high" decoding="async">
+          <figcaption>Fig. 1 &mdash; Earth and Mars with an asteroid, as plotted by the simulation: Ceres and Pallas from JPL Horizons, one asteroid entered by hand, and the run's initial date and current frame in the legend.</figcaption>
         </figure>
 
         <h2>Objective</h2>
@@ -81,46 +83,70 @@
           numerical core, and one that can be made interactive without a graphical toolkit &ndash; the
           user sets the system up in the terminal, the program computes and plots it.
         </p>
+        <p>
+          What the program had to get right was the start as much as the steps: the bodies enter from
+          the JPL Horizons ephemeris at the date the user names, and the only guesses in the picture are
+          the ones typed in at the prompt (fig. 1).
+        </p>
 
         <h2>My contribution</h2>
         <ul class="plain-list">
           <li>
-            Wrote the whole program: the front end that asks which planets to simulate and which
-            asteroids or comets to add, and the back end that integrates the motion.
+            Wrote the whole program &ndash; the terminal dialogue, the ephemeris fetch, the integrator
+            and the plot &ndash; with the back end in separate modules from the interface.
           </li>
           <li>
-            Implemented the gravitational interaction between the Sun, the planets and the added bodies
-            with NumPy arrays, SciPy for the numerical work and matplotlib for the output.
+            Pulled every initial state from the JPL Horizons API instead of hard-coding orbital
+            elements: the state vector of each chosen body at the chosen date (planets by NAIF code,
+            minor planets and comets by name) plus each planet's gravitational parameter, cached as
+            JSON so a rerun needs no network.
           </li>
           <li>
-            Plotted the resulting trajectories so the effect of the user's choices is visible
-            immediately instead of being buried in numbers.
+            Integrated the system with SciPy's odeint over 10<sup>9</sup> s on 100 000 output points
+            &ndash; 31.7 years at a step of 2.8 h &ndash; and wrote the solution to a CSV keyed on the
+            initial state, so the plot can be redrawn without integrating again.
           </li>
           <li>
-            Kept the simulation back end separate from the interface, and wrote unit tests for the core
-            functions with pytest.
+            Drew the trajectories in 3D with matplotlib (fig. 1): Sun and bodies in their own colours,
+            the axes through the Sun, the run's dates in the legend, and the frames stepped at a chosen
+            speed.
           </li>
           <li>
-            Recorded a demo of the program running and documented installation and usage in the
-            repository README.
+            Wrote the pytest file around the three input checks &ndash; date format, planet list
+            including Full, the yes/no prompt &ndash; 17 assertions and expected errors in all.
           </li>
         </ul>
 
         <h2>Approach</h2>
         <p>
-          The program is split in two halves. The back end holds the physics: bodies with mass and
-          state, the force terms, the integration and the plotting. The front end is the terminal
-          dialogue, with colorama doing the work of keeping the menus readable. Separating them meant
-          the physics could be tested without driving the interface &ndash; which is what the pytest
-          file does &ndash; and the interface could change without touching the numerics.
+          The force model is restricted, and the code says so: each planet is integrated in the Sun's
+          field alone, so it holds the heliocentric conic its Horizons state puts it on, while anything
+          thrown in feels the Sun and every planet in the run but not the other intruders. Each body is
+          six numbers and the right-hand side a sum of &minus;&mu;r/|r|&sup3; terms over those pairs,
+          handed to odeint. Every state vector is a Horizons VECTOR query at the chosen day (planets by
+          NAIF code 199&ndash;999, minor planets and comets by name), with GM read from the Horizons
+          object data and the replies cached as JSON.
+        </p>
+        <p>
+          Setting a run up is three menus &ndash; planets, date, then the intruders. A catalogued body
+          comes in by name; a custom asteroid is six numbers typed in, position in AU from the Sun and
+          velocity in km/s, with the dialogue quoting the largest orbit in the run and the 42 km/s it
+          takes to escape from 1 AU as a warning.
         </p>
 
         <h2>Results</h2>
         <p>
-          The simulation reproduces the orbital motion of the selected planets and shows how a body
-          thrown into the system is deflected by the gravity already there. Plotting the trajectories at
-          the end is what makes it a tool rather than an exercise: change the asteroid, and the plot
-          changes with it.
+          Figure 1 is a run drawn by the program: the Sun at the centre with the axes through it, Earth in
+          blue and Mars in red on their orbits, Ceres and Pallas from the ephemeris, and an asteroid
+          entered by hand on a long inclined ellipse that comes inside the Earth's orbit and crosses
+          it. The legend prints the two dates &ndash; initial date 21 March 2026, current date
+          25 May 2035 &ndash; nine years of the integration at the frame the plot was taken from.
+        </p>
+        <p>
+          Nothing in the picture is tuned: the planets start where the ephemeris puts them and the
+          integrator is the only thing that moves them. The same dialogue with Full gives the whole
+          list from Mercury to Pluto, and replacing the hand-entered state with a named comet is one
+          answer at the prompt.
         </p>
         <ul class="link-row">
           <li><a class="primary" href="https://github.com/GlebKoykov/Solar-System-project" target="_blank" rel="noopener">Code on GitHub</a></li>
@@ -130,18 +156,21 @@
         <h2>Takeaways</h2>
         <ul class="plain-list">
           <li>
-            <strong>What worked:</strong> keeping the physics separate from the interface made the
-            project testable, and choosing a terminal interface kept the scope honest &ndash; the effort
-            went into the simulation and the plots rather than into widgets.
+            <strong>What worked:</strong> taking the states from Horizons instead of typing orbital
+            elements meant the run starts where the Solar System really is on the chosen date, and
+            keeping the fetch, the solver and the plot in separate modules let the input checks be
+            tested without driving the numerics.
           </li>
           <li>
-            <strong>Limits:</strong> the bodies are point masses started from approximate initial
-            conditions rather than ephemeris data, the runs are short, and the energy drift of the
-            integrator was not characterised.
+            <strong>Limits:</strong> the model is restricted &ndash; the planets feel only the Sun, the
+            intruders ignore each other and never pull back on the planets &ndash; the bodies are point
+            masses from a single-day snapshot, the solver runs at default tolerances with the energy
+            drift unmeasured, and the tests cover the input checks rather than the integration.
           </li>
           <li>
-            <strong>Next:</strong> an adaptive-step integrator, an energy-conservation check over long
-            runs, and initial conditions taken from real ephemerides.
+            <strong>Next:</strong> add the planet&ndash;planet terms and the back-reaction, check energy
+            conservation over a long run, and enter the intruder as a range of states rather than one
+            number.
           </li>
         </ul>
 

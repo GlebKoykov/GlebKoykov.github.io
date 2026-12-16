@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Solar array deployment using shape memory alloys - Gleb Koykov</title>
-  <meta name="description" content="Deployment system for the solar panels of a 3U CubeSat based on a shape memory alloy opening rod, simulated in COMSOL Multiphysics with the Lagoudas model for a smooth, shock-free opening sequence.">
+  <meta name="description" content="Deployment system for the solar panels of a 3U CubeSat based on a shape memory alloy beam: material selected in Granta EduPack, section sized from a spring model, and the stowed state simulated in COMSOL Multiphysics with the Lagoudas model.">
 
   <link rel="canonical" href="https://glebkoykov.github.io/projects/sma-solar-array.html">
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Solar array deployment using shape memory alloys">
-  <meta property="og:description" content="Shape memory alloy opening rod for the solar panels of a 3U CubeSat, simulated in COMSOL Multiphysics with the Lagoudas model.">
+  <meta property="og:description" content="Shape memory alloy beam for the solar panels of a 3U CubeSat, sized by hand and simulated in COMSOL Multiphysics with the Lagoudas model.">
   <meta property="og:url" content="https://glebkoykov.github.io/projects/sma-solar-array.html">
 
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -43,23 +43,24 @@
         <p class="eyebrow"><a href="../index.html#projects">&larr; All projects</a></p>
         <h1>Solar array deployment using shape memory alloys</h1>
         <p class="lede">
-          MSc project on a shock-free deployment mechanism: a shape memory alloy rod opens the solar
-          panels of a 3U CubeSat, modelled in COMSOL Multiphysics with the Lagoudas model to see how
-          the material behaves when the array is stowed.
+          Advanced Research Project on a shock-free deployment mechanism: a shape memory alloy beam
+          opens the solar panels of a 3U CubeSat, sized by hand and modelled in COMSOL Multiphysics
+          with the Lagoudas model to see what the material is asked to survive while the array is
+          stowed.
         </p>
 
         <dl class="meta">
           <div>
             <dt>Role</dt>
-            <dd>Mechanism design and SMA simulation (MSc project)</dd>
+            <dd>Mechanism design, sizing and SMA finite-element analysis (Advanced Research Project, with Manaf Abualghanam)</dd>
           </div>
           <div>
             <dt>Context</dt>
-            <dd>École Centrale de Lyon, MSc Aeronautics and Space</dd>
+            <dd>École Centrale de Lyon, MSc Aeronautics and Space, 2023-2024</dd>
           </div>
           <div>
             <dt>Tools</dt>
-            <dd>COMSOL Multiphysics with the Lagoudas shape memory alloy model</dd>
+            <dd>COMSOL Multiphysics 6.2 (Lagoudas SMA model), Granta EduPack</dd>
           </div>
           <div>
             <dt>Focus</dt>
@@ -68,82 +69,125 @@
         </dl>
       </div>
 
-      <div class="project-body">
-        <figure class="figure">
-          <img src="../assets/images/sma-solar-array/fig15-folded-cubesat.webp" alt="CAD model of the 3U CubeSat with the shape memory alloy hinges and folded solar panels" width="366" height="443" loading="eager" fetchpriority="high" decoding="async">
-          <figcaption>3U CubeSat model with the solar panels in their folded configuration.</figcaption>
-        </figure>
-
+      <!-- Sega: full-measure paragraphs - the 68ch cap is lifted here (style.css .project-body--full-measure) so Objective, Approach and Results close on the same right edge as My contribution and Takeaways -->
+      <div class="project-body project-body--full-measure">
         <h2>Objective</h2>
-        <p>
-          Deployment is one of the few irreversible events on a small satellite: hinges, springs and
-          latches open once, and the shock at that instant can damage the panels or disturb the
-          attitude. A shape memory alloy offers a different route &ndash; a component that changes shape
-          on command and releases the array smoothly. The project examined whether an SMA opening rod is
-          a viable deployment device for the solar panels of a 3U CubeSat.
-        </p>
+        <!-- Sega: the folded CubeSat is a portrait sheet (366x443) that went soft stretched across the full column, so it sits beside the Objective text with figure-aside - the same treatment as the asteroid-belt Objective; figure-aside--wide gives the figure column 25% more width (style.css) -->
+        <div class="figure-aside figure-aside--wide">
+          <div class="figure-aside-text">
+            <p>
+              Deployment is one of the few irreversible events on a small satellite: hinges, springs
+              and release devices act once, and the shock at that instant can damage the panels or
+              disturb the attitude. A shape memory alloy offers another route &ndash; a beam that sits
+              bent while it is cold and straightens when heated &ndash; so the question was whether
+              one could act as structure and actuator at once for the solar panels of a 3U CubeSat.
+            </p>
+            <p>
+              The mechanism proposed for the CubeSat is a longitudinal, zig-zag stack: three 350 mm
+              panels folded against the body (fig. 1), each carried on an SMA beam that has to hold it
+              at the deployed angle. What sets the section is stiffness rather than force &ndash; the
+              beam is a rotational spring and the panel's weight at its centre of mass is the load
+              &ndash; and the target fixed the residual tilt at no more than 1&deg;.
+            </p>
+          </div>
+
+          <div class="figure-stack">
+            <!-- Sega: figure--narrow caps the 366 px portrait at 28 rem once the aside drops under the paragraph below 960 px (style.css); inside the 26 rem aside column it changes nothing -->
+            <figure class="figure figure--narrow">
+              <img src="../assets/images/sma-solar-array/fig15-folded-cubesat.webp" alt="Rendered CAD model of the 3U CubeSat with the blue solar panels stowed flat against the body and the bronze shape memory alloy beams bent into curved shapes between them" width="366" height="443" loading="eager" fetchpriority="high" decoding="async">
+              <figcaption>Fig. 1 &mdash; The 3U CubeSat model with the panels folded and the SMA beams in their stowed shape.</figcaption>
+            </figure>
+          </div>
+        </div>
 
         <h2>My contribution</h2>
         <ul class="plain-list">
           <li>
-            Analysed the 3U CubeSat configuration and the volume and mass available for the stowed
-            panels and for the deployment device.
+            Ran the material selection in Granta EduPack: constraints of 150 MPa tensile strength,
+            6 % elongation, 7 000 kg/m&sup3; density and resistance to UV, oxidation and corrosion cut
+            4 249 records to 87; five selection charts then took it to 8, and the only shape memory
+            alloy left was nickel-titanium.
           </li>
           <li>
-            Proposed a deployment system in which an SMA rod drives the opening of the solar panels,
-            chosen to give a smooth, shock-free release instead of a spring impulse.
+            Sized the beam from a linear spring model &ndash; stiffness K = 3E(T)I/L&sup3; against the
+            panel's moment mgl, so &Delta;&theta; = mgl/(nK) &ndash; and ranked the sections by mass:
+            15 &times; 15 mm in two beams at 3.07 kg, against 5.46 kg for four 20 &times; 10 mm and
+            6.83 kg for ten 10 &times; 10 mm, with a single beam ruled out on structural grounds.
           </li>
           <li>
-            Modelled the rod in COMSOL Multiphysics with the Lagoudas constitutive model, which
-            represents the phase transformation and the shape change that comes with it.
+            Set the 15 &times; 15 &times; 1100 mm pair up in COMSOL Multiphysics 6.2 with the Lagoudas
+            model and nickel-titanium properties: M<sub>s</sub> 245 K, M<sub>f</sub> 230 K,
+            A<sub>s</sub> 270 K, A<sub>f</sub> 280 K, Young's modulus 4.6 &times; 10<sup>10</sup> Pa in
+            martensite and 5.5 &times; 10<sup>10</sup> Pa in austenite, transformation strain 0.056.
           </li>
           <li>
-            Simulated the packaging phase, in which the rod is forced into its stowed shape, and
-            extracted the stress state at the end of it to check that the component survives the folded
-            configuration.
+            Loaded the two stages separately: packaging as three prescribed displacements at a third and
+            two thirds of the length and at the tip, with the transformation set austenite to
+            martensite; opening as the panel weight and a bending moment at the tip, with the
+            transformation reversed.
+          </li>
+          <li>
+            Read the output as a phase state and not a stress number alone &ndash; von Mises stress,
+            displacement magnitude and austenite volume fraction at the end of each stage.
           </li>
         </ul>
 
         <h2>Approach</h2>
         <p>
-          Two states matter for this mechanism: stowed and deployed. The stowed state is the demanding
-          one, because the rod is held deformed for the whole launch and must not accumulate damage
-          while it waits. The simulation therefore concentrated on the packaging phase: load the rod
-          into its folded shape through the phase transformation, then read the stress distribution once
-          the packaging is complete. Using a constitutive model that represents the transformation
-          explicitly is what makes that result meaningful &ndash; an elastic model would predict stresses
-          the material never actually sees.
+          Of the two states the mechanism has to survive, only one is hard. Deployed, the beam sits in
+          the shape it memorised; stowed, it is held deformed for the whole launch, and that is where a
+          device like this fails &ndash; by accumulating damage before it is ever asked to move. The
+          finite-element work therefore loads the stowed state first and reads the fields once the
+          packaging is complete (fig. 2).
+        </p>
+        <p>
+          Lagoudas is the constitutive model rather than Souza-Auricchio because it couples temperature
+          to the transformation and carries transformation-induced plasticity, which is what a
+          packaging-and-release cycle is. The beam is idealised in the usual way &ndash; fixed at one
+          end, ideal geometry, one uniform temperature over the whole member, external forces neglected,
+          no thermal transient &ndash; and meshed with quad4 elements.
         </p>
 
         <h2>Results</h2>
-        <figure class="figure">
-          <img src="../assets/images/sma-solar-array/fig16-von-mises.webp" alt="Von Mises stress contour plot on the shape memory alloy rod at the end of the packaging phase" width="762" height="588" loading="lazy" decoding="async">
-          <figcaption>Von Mises stress distribution in the SMA rod at the end of the packaging phase.</figcaption>
-        </figure>
         <p>
-          The analysis produced the stress state of the rod in its stowed configuration &ndash; the
-          quantity that decides whether the actuator can be packaged without being damaged before it is
-          ever used. It also showed how the concept fits the 3U envelope: a single actuated element
-          replaces the spring-and-hinge assembly, and the release becomes something the material does
-          rather than something a mechanism has to be tuned to do.
+          Figure 2 is the end of the packaging stage. The 1100 mm beam leaves the clamp straight, turns
+          through two folds and finishes folded back along itself, and the contour sits between 1 and
+          3.5 &times; 10<sup>10</sup> N/m&sup2; over most of its length: the peak on the exported legend
+          is 4.35 &times; 10<sup>10</sup> N/m&sup2;, the median surface value about
+          2.4 &times; 10<sup>10</sup> N/m&sup2;, and only 4 % of the coloured surface falls below
+          10<sup>10</sup> N/m&sup2;. The whole member is working, not just the folds.
         </p>
+        <p>
+          The opening stage runs the other way: heated, the martensite reverts to austenite and the beam
+          returns to its memorised straight shape, with the intermediate frame showing it held off that
+          shape by the panel weight and the residual bend of the packaging step. What the two models
+          leave is a design point &ndash; two 15 &times; 15 mm beams, 3.07 kg of nickel-titanium, holding
+          the panels inside the 1&deg; tilt target set in the sizing.
+        </p>
+        <!-- Sega: the Results text comes before the figure; the caption carries the page's figure number (fig. 2) so the references in the text point at it -->
+        <figure class="figure">
+          <img src="../assets/images/sma-solar-array/fig16-von-mises.webp" alt="COMSOL contour of von Mises stress in the packaged shape memory alloy beam, folded into a zig-zag, with a colour bar running from 0 to 4.35 x 10^10 N/m2" width="762" height="588" loading="lazy" decoding="async">
+          <figcaption>Fig. 2 &mdash; Von Mises stress at the end of the packaging stage, folded into the stowed shape; peak 4.35 &times; 10<sup>10</sup> N/m&sup2;.</figcaption>
+        </figure>
 
         <h2>Takeaways</h2>
         <ul class="plain-list">
           <li>
-            <strong>What worked:</strong> modelling the transformation explicitly turned the packaged
-            state into a simulation output instead of an assumption, and produced a stress level to
-            design against.
+            <strong>What worked:</strong> the order of the work &ndash; a materials database for the
+            alloy, a one-line beam model for the section, and the finite-element check only once a
+            geometry had survived &ndash; left one design to simulate, and reading the austenite
+            fraction next to the stress made the transformation visible rather than inferred.
           </li>
           <li>
-            <strong>Limits:</strong> the heating transient and the actuation timing were not simulated,
-            the rest of the mechanism (hinges, panel inertia, friction) was idealised, and the alloy was
-            not characterised experimentally.
+            <strong>Limits:</strong> structural physics only, one uniform temperature and no heating
+            transient, external forces neglected, ideal geometry, nothing tested; the copper heater wire
+            and the closed loop on the CubeSat's own temperature sensors were proposed, not modelled; and
+            3.07 kg of nickel-titanium is most of the 4 kg a 3U is allowed, which is the concept's real
+            problem.
           </li>
           <li>
-            <strong>Next:</strong> simulate the full thermal actuation and deployment transient, couple
-            the rod to the panel dynamics, and compare the resulting shock level with a conventional
-            spring-based deployment.
+            <strong>Next:</strong> model the heating and that closed loop, re-check the result in a
+            second solver, cut the actuator mass, and test a specimen in a controlled environment.
           </li>
         </ul>
 

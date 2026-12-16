@@ -46,6 +46,9 @@ git commit -m "Describe the change"
 git push
 ```
 
+The **site owner runs `git push`**: edits are committed locally and checked against the local
+server first, and nothing goes to `origin` until the owner pushes it.
+
 GitHub rebuilds within a minute or two. Hard-refresh (`Ctrl+F5`) to bypass the CDN cache.
 
 ### If you later buy a custom domain
@@ -142,15 +145,15 @@ To add or replace a figure, drop the WebP next to the others and keep the markup
 </figure>
 ```
 
-On a page whose prose refers to its figures (`pipeline-shm`, `psyche-spacecraft`, `shaft-nonlinear`,
-`piezo-wing`, `electric-propulsion` and `asteroid-belt-bsc` so far), every `figcaption` opens with
+On every project page the prose refers to its figures, and every `figcaption` opens with
 `Fig. N &mdash; `, numbered from 1 in the order the figures appear in the document - not in the order
 of the file names, which follow the portfolio PDF. The text cites them the same way the prose reads:
 `(fig. 1)`, `(figs. 3 and 4)`, `Figures 3&ndash;6` for a run.
 Numbering is per page, so an aside figure counts as one of the numbers the way the reader meets it - on
-`psyche-spacecraft` that includes the typeset Pontryagin sheet, which is fig. 3 in a bullet, and on
+`psyche-spacecraft` that includes the typeset Pontryagin sheet, which is fig. 3 in a bullet, on
 `shaft-nonlinear` the redrawn shaft model, which is fig. 1 while its file keeps the portfolio number
-(`fig24-shaft-blisk.svg`).
+(`fig24-shaft-blisk.svg`), and on `solar-system` the single plot, fig. 1 on the page and
+`fig31-simulation-result.webp` on disk.
 
 Always write a real `alt` description - it is what a recruiter with a screen reader, and Google,
 will read. `check_site.py` (kept outside the repository) verifies that every `src` resolves, sits

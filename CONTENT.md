@@ -23,9 +23,12 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
 - [ ] **Project wording** - I rewrote the PDF bullet points in the first person, added an
       Objective/Takeaways framing, and kept the honest statement that the optimal-control system for
       the Psyche low-thrust case was not fully solved. Read the eight pages and adjust anything that
-      overstates or understates your contribution. The five newer pages (bachelor's thesis, electric
-      propulsion, smart materials, SMA deployment, Solar System simulation) were written from the
-      portfolio PDF only, so they still need a pass against the full reports.
+      overstates or understates your contribution. All eight pages have since been checked against
+      their sources: the bachelor's thesis, the electric-propulsion project, the smart-materials
+      report, the SMA deployment report (57 pages) and, for Solar System, the repository itself.
+- [ ] **SMA deployment is a two-author project** - the report cover lists Manaf Abualghanam and Gleb
+      Koykov under Prof. Mohammad Ichcou. The Role line names the co-author; check that the five
+      *My contribution* bullets read as your own share of the work rather than the pair's.
 
 ## TODO before publishing
 
@@ -83,9 +86,10 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       kept as it is: the drawing is the point of the figure and the block is part of the sheet, so
       cropping it would look like something was hidden.
 - [ ] **Lowest-resolution figure**: the folded 3U CubeSat (`sma-solar-array.html`, 366x443) is the only
-      source below 1000 px wide, because neither the PDF nor the DOCX holds a larger copy. It is crisp
-      on a phone and slightly soft on a desktop at full width; a fresh export from the original CAD
-      model would fix it.
+      source below 1000 px wide, because neither the PDF nor the DOCX holds a larger copy. It now sits
+      in the Objective aside at about 1.15x instead of being stretched across the full column at 2.6x,
+      so it is sharp on a desktop as well; a fresh export from the original CAD model would still be
+      the better fix.
 - [x] Every project now has its own card and its own page (eight in total), so none of them is demoted
       to a bullet list any more. All eight cards live in a single continuous grid, three columns wide
       (two below 960 px, one below 720 px), so they fill the rows in order - three, three, then two -
@@ -97,5 +101,6 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
 ## Deliberately not included in this first version
 
 - Dark mode, analytics, custom domain, animations - all easy to add later.
-- Deep technical detail on the coursework pages - they summarise the portfolio PDF for now; the full
-  reports can be mined for numbers and extra figures later.
+- Extra figures from the full reports - the eight pages now carry the numbers from the reports, but
+  only the 31 portfolio figures; further figures (the austenite-fraction plots, the intermediate
+  opening state) can be added later if the pages want them.
