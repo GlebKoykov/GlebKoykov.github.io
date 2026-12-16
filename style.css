@@ -208,12 +208,15 @@ p {
    lede, links) at every width, so the section reads as one piece beside the face rather than
    a photo dropped above the text. The photo keeps a track of its own that grows with the
    viewport and stops at 15 rem; on the narrowest phone it holds at 6 rem, and the gap at
-   1 rem, so the headline beside it still has room for a word per line. */
+   1 rem, so the headline beside it still has room for a word per line. It is centred on the
+   height of the intro rather than hung from its first line: the space above the portrait,
+   beside the eyebrow, is the space below it, beside the link row, so the column left of the
+   text is balanced instead of carrying an empty gap under the photo. */
 .hero-layout {
   display: grid;
   grid-template-columns: minmax(0, clamp(6rem, 30vw, 15rem)) minmax(0, 1fr);
   gap: clamp(1rem, 3vw, 2.5rem);
-  align-items: start;
+  align-items: center;
 }
 
 .hero-photo {

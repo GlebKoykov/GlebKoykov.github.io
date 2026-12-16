@@ -20,9 +20,10 @@ the CSS: `python -m http.server` sends `Last-Modified` but no `Cache-Control`, s
 to keep serving the copy of the stylesheet it already has (a heuristic cache, roughly 10% of the
 file's age) while it re-fetches the HTML - the page then looks half new, with the new markup and the
 old styling. GitHub Pages behaves the same way for about ten minutes. Every page therefore asks for
-the stylesheet with a version stamp, `style.css?v=20261216`, which no cache has a copy of: **bump
+the stylesheet with a version stamp, `style.css?v=20261216b`, which no cache has a copy of: **bump
 the stamp in the `<link rel="stylesheet">` of `index.html`, `404.html` and the eight pages in
-`projects/` whenever `style.css` changes.**
+`projects/` whenever `style.css` changes** (today's date, and a letter on the end when the file
+changes twice in one day, as `20261216b` does).
 
 ## Deployment
 
@@ -141,6 +142,9 @@ Modifiers cover the layouts that do not want the plain full-width treatment:
   shares the `minmax(0, 1fr)` column beside it, so the whole section reads as one block next to the
   face. The photo track is `clamp(6rem, 30vw, 15rem)`, so it grows with the viewport, stops at 15 rem
   on a desktop and holds at 6 rem on the narrowest phone; the gap is `clamp(1rem, 3vw, 2.5rem)`.
+  The portrait is centred on the height of the intro (`align-items: center`): the space above it,
+  beside the eyebrow, equals the space below it, beside the link row, so the left column is balanced
+  rather than hung from the first line with an empty gap under it.
   There is no breakpoint to fall back to - the portrait never moves above the text. The `<figure>`
   takes the same hairline border and radius as a `.figure img`, which is what keeps a
   white-background headshot from floating on the off-white page.
