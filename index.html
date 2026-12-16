@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261216f">
+  <link rel="stylesheet" href="style.css?v=20261216g">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -102,31 +102,56 @@
     <section class="section" id="about">
       <div class="wrap">
         <h2>About</h2>
-        <p>
-          I am a graduate aerospace engineer: a BSc and a first MSc from Bauman Moscow State Technical
-          University (2017&ndash;2023), then a second MSc at École Centrale de Lyon (2023&ndash;2025)
-          focused on aerospace structures. Eight years of higher education and two to three years of
-          project and industry work so far.
-        </p>
-        <p>
-          What I enjoy is the walk from a concept to a structure that survives its loads: a layout on
-          paper, a CAD model in which everything has to fit, and then the analysis that says whether
-          it holds. Structural performance is the thread &ndash; the same bracket, panel or beam for
-          less mass or less deflection &ndash; and optimisation is how I get there. I like the tools
-          as much as the physics: Inventor, SolidWorks, CATIA and NX for the geometry, Ansys,
-          Nastran/Patran and COMSOL for the numbers, Python and MATLAB for whatever has to be
-          repeated a hundred times.
-        </p>
-        <p>
-          The research side of that is smart materials &ndash; piezoelectric patches to quiet a wing,
-          shape memory alloys to unfold a satellite's solar array. I am at the start of all this and
-          looking forward to the horizons I have not reached yet: missions and structures I have not
-          worked on, tools I have not learned, and the people who will teach me both.
-        </p>
-        <p>
-          Outside engineering: skiing, table tennis, tennis and chess. I am based in Batumi, Georgia,
-          available across Europe and Asia, and open to permanent positions and freelance work alike.
-        </p>
+        <!-- Sega: the team photo stands to the right of the whole About text in a .figure-aside row, the
+             same treatment the project pages give their asides: from 960 px up the paragraphs keep the
+             left column - still the 68 ch measure they had when they ran the whole width - and the photo
+             takes the 21 rem column on the right; below 960 px the photo drops under the last paragraph,
+             at full width, in the order it is written -->
+        <div class="figure-aside">
+          <div class="figure-aside-text">
+            <p>
+              I am a graduate aerospace engineer: a BSc and a first MSc from Bauman Moscow State
+              Technical University (2017&ndash;2023), then a second MSc at École Centrale de Lyon
+              (2023&ndash;2025) focused on aerospace structures. Eight years of higher education and
+              two to three years of project and industry work so far.
+            </p>
+            <p>
+              What I enjoy is the walk from a concept to a structure that survives its loads: a layout
+              on paper, a CAD model in which everything has to fit, and then the analysis that says
+              whether it holds. Structural performance is the thread &ndash; the same bracket, panel
+              or beam for less mass or less deflection &ndash; and optimisation is how I get there. I
+              like the tools as much as the physics: Inventor, SolidWorks, CATIA and NX for the
+              geometry, Ansys, Nastran/Patran and COMSOL for the numbers, Python and MATLAB for
+              whatever has to be repeated a hundred times.
+            </p>
+            <p>
+              Some of that work is done in a team: at École Centrale de Lyon I was part of ECLift,
+              the school's aeronautical and drone engineering club, which designs and builds a
+              fixed-wing UAV of its own. The team won the XtraChallenge 2024 in Valencia and was back
+              in July 2025 for the next edition &ndash; the Spanish university competition for the
+              design, manufacture and flight of UAVs, judged on static tests and flight missions.
+            </p>
+            <p>
+              The research side of that is smart materials &ndash; piezoelectric patches to quiet a
+              wing, shape memory alloys to unfold a satellite's solar array. I am at the start of all
+              this and looking forward to the horizons I have not reached yet: missions and
+              structures I have not worked on, tools I have not learned, and the people who will
+              teach me both.
+            </p>
+            <p>
+              Outside engineering: skiing, table tennis, tennis and chess. I am based in Batumi,
+              Georgia, available across Europe and Asia, and open to permanent positions and
+              freelance work alike.
+            </p>
+          </div>
+
+          <div class="figure-stack">
+            <figure class="figure">
+              <img src="assets/images/about/eclift-xtrachallenge-2025.webp" alt="Five members of the ECLift team in club T-shirts holding the wing of their fixed-wing UAV across the frame, with a purple XtraChallenge banner behind them" width="1200" height="800" loading="lazy" decoding="async">
+              <figcaption>The ECLift team with the wing of its fixed-wing UAV at XtraChallenge 2025, Valencia.</figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 

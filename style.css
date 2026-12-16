@@ -458,7 +458,10 @@ p {
 
 /* a paragraph with its own column of figures: on a wide screen the figures
    stand to the right of the text, one below the other, at one common width;
-   on a narrow one they drop under the paragraph in the same order */
+   on a narrow one they drop under the paragraph in the same order. The
+   homepage About uses the same row for the ECLift team photo: at 960 px the
+   21 rem column leaves the copy its old 68 ch measure, and the photo takes the
+   space that used to sit empty to the right of the paragraphs */
 .figure-aside {
   margin-bottom: 1.5rem;
 }
@@ -674,13 +677,16 @@ figcaption {
 }
 
 /* the homepage sets its prose the same way: the paragraph that opens each
-   section, the note under each entry of the timeline and the project-card
+   section, the About paragraphs (they sit in the .figure-aside-text column
+   beside the team photo, so the rule below no longer reaches them directly),
+   the note under each entry of the timeline and the project-card
    descriptions. Headings, captions, the facts under the portrait and the skill
    rows keep their ragged right, being labels rather than prose - and the "View
    project" line in a card is one line, which justification leaves alone. The
    hero's own copy joins in from 720 px up, in the larger-screens block below,
    where its column is wide enough to justify */
 .section > .wrap > p,
+.figure-aside-text p,
 .timeline p,
 .card p {
   text-align: justify;

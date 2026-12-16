@@ -20,10 +20,10 @@ the CSS: `python -m http.server` sends `Last-Modified` but no `Cache-Control`, s
 to keep serving the copy of the stylesheet it already has (a heuristic cache, roughly 10% of the
 file's age) while it re-fetches the HTML - the page then looks half new, with the new markup and the
 old styling. GitHub Pages behaves the same way for about ten minutes. Every page therefore asks for
-the stylesheet with a version stamp, `style.css?v=20261216f`, which no cache has a copy of: **bump
+the stylesheet with a version stamp, `style.css?v=20261216g`, which no cache has a copy of: **bump
 the stamp in the `<link rel="stylesheet">` of `index.html`, `404.html` and the eight pages in
 `projects/` whenever `style.css` changes** - the date, then a letter for each further edit that day
-(`20261216`, `20261216b`, `20261216c`, `20261216d`, `20261216e`, `20261216f`, and so on).
+(`20261216`, `20261216b`, `20261216c`, `20261216d`, `20261216e`, `20261216f`, `20261216g`, and so on).
 
 ## Deployment
 
@@ -73,13 +73,13 @@ stops working. Remember to update the `canonical` and `og:url` tags afterwards.
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Homepage, in this order: intro with the portrait beside it and the facts (address, age, email, phone, mobility) under the portrait, about, experience and education, one three-column grid of eight project cards, skills, contact |
+| `index.html` | Homepage, in this order: intro with the portrait beside it and the facts (address, age, email, phone, mobility) under the portrait, about (the ECLift team photo beside its text), experience and education, one three-column grid of eight project cards, skills, contact |
 | `projects/*.html` | Eight project pages using the same Objective / Contribution / Approach / Results / Takeaways structure |
 | `style.css` | All styling. Design tokens in `:root` - change `--accent` to restyle the site |
 | `script.js` | Sets the footer year, and the age in the hero facts from the date of birth in `data-age` |
 | `favicon.svg` | Monogram icon |
 | `404.html` | Fallback page for GitHub Pages |
-| `assets/images/` | 31 project figures in eight per-page folders, eight 640x400 card thumbnails in `cards/`, and the homepage portrait in `profile/` |
+| `assets/images/` | 31 project figures in eight per-page folders, eight 640x400 card thumbnails in `cards/`, the homepage portrait in `profile/` and the ECLift team photo in `about/` |
 | `assets/icons/` | The 14 tool marks the Technical skills list puts in front of each name (24x24 SVG), plus `LICENSE.txt` |
 | `.nojekyll` | Stops GitHub Pages from running Jekyll over the files |
 
@@ -91,7 +91,7 @@ used instead (18 EMF vector drawings re-rendered at 2880 px, 12 native rasters).
 figure 24, is the one redraw: the PDF copy is a 342x193 px scan, so the drawing was rebuilt as vector
 at the same 1400x785 size and ships as SVG. The thirty-first - the Pontryagin equation sheet - is set
 as text now instead of shipped as a picture (see *Equations* below).
-The site ships 39 image files totalling about 1.1 MB, and the largest is 78 KB.
+The site ships 40 image files totalling about 1.2 MB, and the largest is 102 KB.
 
 - `assets/images/<page>/figNN-<name>.webp` - the figures of that page, numbered as in the portfolio
   PDF (1-31). 1400 px on the long edge for a full-width figure, 1000 px for a figure inside a
@@ -106,7 +106,14 @@ The site ships 39 image files totalling about 1.1 MB, and the largest is 78 KB.
   inside the finished card: the SMA picture sits 10 px further left and 12 px lower, so the CubeSat
   has the same room above and below and on either side.
 - `assets/images/profile/gleb-koykov.webp` - the homepage portrait, 640x823 from the 796x1024
-  original, at 28 KB. It is the only image on the site that is not a project figure or a card.
+  original, at 28 KB, made from `_ghub_ignore_my_pdfs/My_Photoes/Gleb Koykov 2.jpg`.
+- `assets/images/about/eclift-xtrachallenge-2025.webp` - the ECLift team holding the wing of its
+  fixed-wing UAV at XtraChallenge 2025 in Valencia, beside the About text. 1200x800 WebP at 102 KB
+  from the 6000x4000 `_ghub_ignore_my_pdfs/My_Photoes/ECLift.png` (a Lightroom export dated 7 July
+  2025), so the 3:2 of the source is kept exactly and nothing is cropped; quality 80, like the card
+  thumbnails. `_ghub_ignore_my_pdfs/My_Photoes/make_about_photo.py` rebuilds it.
+  These two photographs are the only images on the site that are neither a project figure nor a
+  card, and both originals stay in the gitignored `_ghub_ignore_my_pdfs/My_Photoes/`.
 
 Every `<img>` carries `width`/`height` so the page does not shift while loading, a real `alt`
 description, and `loading="lazy"` - except the hero image, which is `loading="eager"` with
@@ -126,7 +133,10 @@ Modifiers cover the layouts that do not want the plain full-width treatment:
   21 rem column would halve it twice - with `.figure--narrow` the one exception, where the portrait
   diagram still wants its 28 rem cap once it is back on the full column. `.figure-aside--wide` is the
   same row with the figure column a quarter wider (21 rem x 1.25 = 26.25 rem) - a per-aside opt-in,
-  so the asides that want the bigger plate ask for it and the rest keep 21 rem.
+  so the asides that want the bigger plate ask for it and the rest keep 21 rem. The homepage About
+  uses the plain 21 rem form for the ECLift team photo: beside the text the column is 564 px wide at
+  960 px, which is the 68 ch measure the paragraphs had when they ran the full width, so the copy
+  sets exactly as before and the photo takes the space that used to sit empty to its right.
 - `.figure--narrow` - for a portrait diagram (a flowchart, a cross-section). 28 rem wide, so it
   does not take over the page, and centred - except inside a `.plain-list`, where it keeps the
   bullet's left edge so it reads as part of that point.
@@ -181,8 +191,10 @@ Modifiers cover the layouts that do not want the plain full-width treatment:
 
 The prose is set justified, so every paragraph closes on a straight right edge: on a project page
 the `.project-body` paragraphs, the `.plain-list` bullets and the `.page-head .lede`; on the
-homepage the paragraph that opens each section, the note under each entry of the timeline, the
-project-card descriptions, and - from 720 px up - the hero lede and paragraph. Everything that is a
+homepage the paragraph that opens each section, the About paragraphs (`.figure-aside-text p` - they
+sit in the aside column beside the team photo, out of reach of the `.section > .wrap > p` rule),
+the note under each entry of the timeline, the project-card descriptions, and - from 720 px up -
+the hero lede and paragraph. Everything that is a
 label rather than prose keeps its ragged right: headings, captions, the `.meta` rows, the eyebrow
 (the "All projects" link on a project page), the `.skill-list` rows with their tool pills and the
 facts under the portrait, because justifying a line or two of label only stretches its first line

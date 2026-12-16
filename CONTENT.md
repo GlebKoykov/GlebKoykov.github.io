@@ -63,6 +63,16 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       optimisation, smart materials, looking forward to new horizons - instead of retelling the
       internships, which moved to the **Experience and education** section of their own. Read it in
       your own voice and adjust anything that sounds unlike you.
+- [x] **ECLift and XtraChallenge** - added to the About section: a third paragraph on ECLift, the
+      aeronautical and drone engineering club of École Centrale de Lyon, which won the XtraChallenge
+      2024 in Valencia and came back for the 2025 edition in July, and the team photo
+      `assets/images/about/eclift-xtrachallenge-2025.webp` standing to the right of the About text
+      (1200x800 WebP at 102 KB from the 6000x4000 `_ghub_ignore_my_pdfs/My_Photoes/ECLift.png`, the
+      camera file dated 7 July 2025; the PNG stays gitignored), captioned "The ECLift team with the
+      wing of its fixed-wing UAV at XtraChallenge 2025, Valencia." The competition is spelled
+      **XtraChallenge** by its organisers (Xtra2 UPV) rather than ExtraChallenge, and the 2025 edition
+      ran 8-11 July in Valencia. The paragraph says the photo's team won in 2024 and took part in 2025
+      - nothing about a 2025 result, which is not confirmed anywhere.
 
 ## TODO before publishing
 
