@@ -20,10 +20,10 @@ the CSS: `python -m http.server` sends `Last-Modified` but no `Cache-Control`, s
 to keep serving the copy of the stylesheet it already has (a heuristic cache, roughly 10% of the
 file's age) while it re-fetches the HTML - the page then looks half new, with the new markup and the
 old styling. GitHub Pages behaves the same way for about ten minutes. Every page therefore asks for
-the stylesheet with a version stamp, `style.css?v=20261216c`, which no cache has a copy of: **bump
+the stylesheet with a version stamp, `style.css?v=20261216d`, which no cache has a copy of: **bump
 the stamp in the `<link rel="stylesheet">` of `index.html`, `404.html` and the eight pages in
 `projects/` whenever `style.css` changes** - the date, then a letter for each further edit that day
-(`20261216`, `20261216b`, `20261216c`, and so on).
+(`20261216`, `20261216b`, `20261216c`, `20261216d`, and so on).
 
 ## Deployment
 
@@ -73,10 +73,10 @@ stops working. Remember to update the `canonical` and `og:url` tags afterwards.
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Homepage, in this order: intro with the portrait beside it, about, experience and education, one three-column grid of eight project cards, skills, contact |
+| `index.html` | Homepage, in this order: intro with the portrait beside it and the facts (address, age, email, phone, mobility) under the portrait, about, experience and education, one three-column grid of eight project cards, skills, contact |
 | `projects/*.html` | Eight project pages using the same Objective / Contribution / Approach / Results / Takeaways structure |
 | `style.css` | All styling. Design tokens in `:root` - change `--accent` to restyle the site |
-| `script.js` | Only sets the footer year |
+| `script.js` | Sets the footer year, and the age in the hero facts from the date of birth in `data-age` |
 | `favicon.svg` | Monogram icon |
 | `404.html` | Fallback page for GitHub Pages |
 | `assets/images/` | 31 project figures in eight per-page folders, eight 640x400 card thumbnails in `cards/`, and the homepage portrait in `profile/` |
@@ -137,27 +137,45 @@ Modifiers cover the layouts that do not want the plain full-width treatment:
   close on the same right edge as the `.plain-list` items above and below them. The default `p` is
   capped at 68 ch, which ends its lines short of the column the lists run to; this lifts the cap so
   the paragraphs fill the column. Pages without it keep the 68 ch measure.
-- `.hero-layout` / `.hero-photo` - the homepage intro. At every width the portrait keeps the left of
-  the row in a track of its own and everything else - eyebrow, headline, lede, paragraph, link row -
-  shares the `minmax(0, 1fr)` column beside it, so the whole section reads as one block next to the
-  face. The photo track is `clamp(6rem, 30vw, 15rem)`, so it grows with the viewport, stops at 15 rem
-  on a desktop and holds at 6 rem on the narrowest phone; the gap is `clamp(1rem, 3vw, 2.5rem)`.
-  The portrait is centred on the height of the intro (`align-items: center`): the space above it,
-  beside the eyebrow, equals the space below it, beside the link row, so the left column is balanced
-  rather than hung from the first line with an empty gap under it.
-  There is no breakpoint to fall back to - the portrait never moves above the text. The `<figure>`
-  takes the same hairline border and radius as a `.figure img`, which is what keeps a
-  white-background headshot from floating on the off-white page.
+- `.hero-layout` / `.hero-photo` / `.hero-facts` - the homepage intro. At every width the portrait
+  keeps the left of the row in a track of its own and the intro - headline, lede, paragraph, link
+  row - shares the `minmax(0, 1fr)` column beside it, so the whole section reads as one block next
+  to the face. The photo track is `clamp(6rem, 30vw, 15rem)`, so it grows with the viewport, stops
+  at 15 rem on a desktop and holds at 6 rem on the narrowest phone; the gap is
+  `clamp(1rem, 3vw, 2.5rem)`. The portrait is centred on the height of the intro
+  (`align-items: center`), so the column left of the text is balanced rather than hung from the
+  first line with an empty gap under it.
+  Under the portrait, in the same track, sits `.hero-facts`: the address, the age, the email, the
+  phone and the mobility, one row each, each with a 16 px inline SVG icon in front of it - the
+  icons are written into the page, so there is no icon font and no extra request. The age is the
+  one piece of the block that is not typed into the markup: `script.js` counts it from the date of
+  birth in the row's `data-age` (`1999-12-23`), whole years only, and the `26` in the HTML is what
+  a reader with JS off sees. From 720 px up the facts are the second grid row of the photo's
+  column (`grid-template-rows: auto 1fr`) and the intro takes both rows (`grid-row: 1 / span 2`),
+  so it stays centred on the whole left column - photo plus facts - while the facts hang from the
+  top of their row (`align-self: start`). Below 720 px the photo track is too narrow to carry a
+  five-line list, so the facts step out below both columns at full width
+  (`grid-column: 1 / -1`). The `<figure>` takes the same hairline border and radius as a
+  `.figure img`, which is what keeps a white-background headshot from floating on the off-white
+  page.
+- `.card` / `.card-body` / `.tags` - the homepage project cards are column flex boxes. The
+  description stays where it is and the tags take the height left over (`margin-top: auto`, with
+  0.9 rem under them for the link), so the tags and the "View project" link of all three cards in a
+  row sit at the foot of the card and line up along the row however long the descriptions above
+  them run. The last paragraph drops its own 1 rem bottom margin, which leaves the card's 1.3 rem
+  padding as the indent under the link.
 
 ### Justified text
 
 The prose is set justified, so every paragraph closes on a straight right edge: on a project page
 the `.project-body` paragraphs, the `.plain-list` bullets and the `.page-head .lede`; on the
-homepage the paragraph that opens each section, the note under each entry of the timeline, and -
-from 720 px up - the hero lede and paragraph. Everything that is a label rather than prose keeps
-its ragged right: headings, captions, the `.meta` rows, the eyebrow, the project cards and the
-`.skill-list` rows, because justifying a line or two of caption only stretches its first line
-across the plate. The 68 ch paragraph cap is what keeps the word spacing even; the hero's copy is
+homepage the paragraph that opens each section, the note under each entry of the timeline, the
+project-card descriptions, and - from 720 px up - the hero lede and paragraph. Everything that is a
+label rather than prose keeps its ragged right: headings, captions, the `.meta` rows, the eyebrow
+(the "All projects" link on a project page), the `.skill-list` rows and the facts under the
+portrait, because justifying a line or two of label only stretches its first line across the
+plate. (The "View project" line closes each card, but it is a single line, which justification
+leaves alone.) The 68 ch paragraph cap is what keeps the word spacing even; the hero's copy is
 left ragged on a phone, where its column shares the row with the portrait and is only some 225-350
 px wide, too narrow to justify.
 

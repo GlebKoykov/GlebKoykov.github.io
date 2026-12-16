@@ -204,22 +204,27 @@ p {
   padding-block: clamp(2rem, 7vw, 4rem);
 }
 
-/* Sega: hero layout - the portrait stands to the left of the whole intro (eyebrow, headline,
-   lede, links) at every width, so the section reads as one piece beside the face rather than
-   a photo dropped above the text. The photo keeps a track of its own that grows with the
+/* Sega: hero layout - the portrait stands to the left of the intro (headline, lede,
+   paragraph, links) at every width, so the section reads as one piece beside the face rather
+   than a photo dropped above the text. The photo keeps a track of its own that grows with the
    viewport and stops at 15 rem; on the narrowest phone it holds at 6 rem, and the gap at
-   1 rem, so the headline beside it still has room for a word per line. It is centred on the
-   height of the intro rather than hung from its first line: the space above the portrait,
-   beside the eyebrow, is the space below it, beside the link row, so the column left of the
-   text is balanced instead of carrying an empty gap under the photo. */
+   1 rem, so the headline beside it still has room for a word per line. The portrait is centred
+   on the height of the intro rather than hung from its first line, and the facts - address,
+   age, email, phone, mobility - sit in the photo's track directly under the portrait, so the
+   left column now ends on the last of them instead of on an empty gap below the photo. On a
+   phone that track is far too narrow to carry a five-line list, so there the facts step out
+   below both columns at full width. */
 .hero-layout {
   display: grid;
   grid-template-columns: minmax(0, clamp(6rem, 30vw, 15rem)) minmax(0, 1fr);
-  gap: clamp(1rem, 3vw, 2.5rem);
+  column-gap: clamp(1rem, 3vw, 2.5rem);
+  row-gap: 1rem;
   align-items: center;
 }
 
 .hero-photo {
+  grid-column: 1;
+  grid-row: 1;
   margin: 0;
   width: 100%;
 }
@@ -230,6 +235,49 @@ p {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
+}
+
+.hero-text {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* the facts under the portrait - address, age, email, phone, mobility: one row each, an icon
+   in a fixed column so the text starts on one vertical whichever icon stands beside it, and the
+   icon hung on the first line of a row that wraps; the links keep the block's grey and only
+   turn accent on hover, so the list reads as one quiet block under the photo */
+.hero-facts {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.hero-facts li {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+  column-gap: 0.55rem;
+  align-items: start;
+}
+
+.hero-facts svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.2rem;
+}
+
+.hero-facts a {
+  color: inherit;
+}
+
+.hero-facts a:hover {
+  color: var(--accent);
 }
 
 .hero .lede {
@@ -277,7 +325,14 @@ p {
   gap: var(--gap);
 }
 
+/* project cards: a column flex box, so the tags and the "View project" link sit at the foot of
+   every card - the description keeps its usual 1 rem under it, the tags take up whatever height
+   is left over (margin-top: auto) and so do the lines that follow them. Three cards in a row
+   are the same height, so a card with a shorter description shows the extra space above its
+   tags instead of under its link, and the links line up along the bottom of the row. */
 .card {
+  display: flex;
+  flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -285,7 +340,16 @@ p {
 }
 
 .card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 1.1rem 1.2rem 1.3rem;
+}
+
+/* the link paragraph closes the card, so its own 1 rem bottom margin goes: the 1.3 rem padding
+   is the indent under it */
+.card-body > p:last-child {
+  margin-bottom: 0;
 }
 
 .card h3 {
@@ -312,11 +376,14 @@ p {
   text-decoration: none;
 }
 
+/* margin-top: auto - the tags hang at the foot of the card, whatever height the
+   description above them leaves over, and the 0.9 rem under them keeps the
+   "View project" link off the pills */
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin: 0.9rem 0 0;
+  margin: auto 0 0.9rem;
   padding: 0;
   list-style: none;
 }
@@ -419,9 +486,12 @@ p {
   margin-bottom: 0.25rem;
 }
 
-/* card thumbnails: 640x400 crops, already at the 16:10 the card asks for */
+/* card thumbnails: 640x400 crops, already at the 16:10 the card asks for.
+   flex: none, so the flex column of the card can never squash the picture to
+   make room for the text */
 .card img {
   display: block;
+  flex: none;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;
@@ -557,13 +627,15 @@ figcaption {
 }
 
 /* the homepage sets its prose the same way: the paragraph that opens each
-   section and the note under each entry of the timeline. The eyebrow, the
-   project cards and the skill rows keep their ragged right for the reason above -
-   a card is only some forty characters wide and its copy reads as a caption to
-   the photograph, not as body text. The hero's own copy joins in from 720 px up,
-   in the larger-screens block below, where its column is wide enough to justify */
+   section, the note under each entry of the timeline and the project-card
+   descriptions. Headings, captions, the facts under the portrait and the skill
+   rows keep their ragged right, being labels rather than prose - and the "View
+   project" line in a card is one line, which justification leaves alone. The
+   hero's own copy joins in from 720 px up, in the larger-screens block below,
+   where its column is wide enough to justify */
 .section > .wrap > p,
-.timeline p {
+.timeline p,
+.card p {
   text-align: justify;
 }
 
@@ -612,8 +684,25 @@ figcaption {
      white between the words; from this width up the column clears 420 px and the
      lede and paragraph close on the same straight right edge as the rest of the
      page */
-  .hero-text p:not(.eyebrow) {
+  .hero-text p {
     text-align: justify;
+  }
+
+  /* the facts move into the portrait's own track, directly under the photo, and
+     the intro takes both rows, so it stays centred on the left column as a whole
+     - photo plus facts - rather than on the photo alone. The facts hang from the
+     top of the second row, which takes whatever height the intro leaves over */
+  .hero-layout {
+    grid-template-rows: auto 1fr;
+  }
+
+  .hero-text {
+    grid-row: 1 / span 2;
+  }
+
+  .hero-facts {
+    grid-column: 1;
+    align-self: start;
   }
 
   .card-grid {

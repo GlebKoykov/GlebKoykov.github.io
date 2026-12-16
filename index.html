@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261216c">
+  <link rel="stylesheet" href="style.css?v=20261216d">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -44,13 +44,12 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero">
-      <!-- Sega: the headshot stands to the left of the whole intro - eyebrow, headline, lede, links - at every width, the photo track shrinking to 6 rem on a phone, and is centred on the height of the intro; .hero-layout and .hero-photo in style.css -->
+      <!-- Sega: the headshot stands to the left of the whole intro - headline, lede, paragraph, links - at every width, the photo track shrinking to 6 rem on a phone, and is centred on the height of the intro; the facts sit in the photo's track under the portrait from 720 px up and step out below both columns on a phone; .hero-layout, .hero-photo and .hero-facts in style.css -->
       <div class="wrap hero-layout">
         <figure class="hero-photo">
           <img src="assets/images/profile/gleb-koykov.webp" alt="Portrait photograph of Gleb Koykov in a light blue jacket and white shirt against a white background" width="640" height="823" loading="eager" fetchpriority="high" decoding="async">
         </figure>
         <div class="hero-text">
-          <p class="eyebrow">Batumi, Georgia &middot; Mobility: Europe and Asia &middot; Open to freelance work</p>
           <h1>Aerospace engineer working on mechanical design, FEA and simulation</h1>
           <p class="lede">
             Master's graduate in Aeronautics and Space (École Centrale de Lyon and Bauman Moscow State
@@ -74,6 +73,29 @@
             -->
           </ul>
         </div>
+        <!-- Sega: the facts under the portrait - address, age, email, phone, mobility. The age is written by script.js from the date of birth in data-age; the 26 in the markup is what shows with JS off -->
+        <ul class="hero-facts">
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-7a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v7"/><path d="M3 10a2 2 0 0 1 .71-1.53l7-5.98a2 2 0 0 1 2.58 0l7 5.98A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span>49 Tbel-Abuseridze St, 6000, Batumi, Georgia</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg>
+            <span><span data-age="1999-12-23">26</span> years old</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <a href="mailto:gkojkov@gmail.com">gkojkov@gmail.com</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            <a href="tel:+995511476199">+995 511 47 61 99</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Mobility: Europe</span>
+          </li>
+        </ul>
       </div>
     </section>
 

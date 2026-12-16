@@ -5,18 +5,25 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
 
 ## Confirm or correct
 
-- [ ] **Email** - `gkojkov@gmail.com` is used in the hero and the contact section.
+- [ ] **Email** - `gkojkov@gmail.com` is used in the hero facts, the hero link row and the contact
+      section.
 - [ ] **Phone numbers** - two numbers are public in the contact section: `+995 511 47 61 99`
-      (primary) and `+33 7 86 15 61 99` (France). Phone numbers on public pages attract spam;
-      delete the matching `<li><a href="tel:...">` lines in `index.html` if you change your mind.
+      (primary) and `+33 7 86 15 61 99` (France); the primary one is also in the hero facts.
+      Phone numbers on public pages attract spam; delete the matching `<li><a href="tel:...">`
+      lines in `index.html` if you change your mind.
 - [ ] **LinkedIn URL** - assumed `https://www.linkedin.com/in/gkoykov` (from the `@gkoykov` handle
       on your CV). Check the exact profile slug.
 - [ ] **GitHub URL** - `https://github.com/GlebKoykov` (the account was renamed from
       `Sega7654`; GitHub redirects the old address, but the site and `CONTENT.md` now use the new
       one).
-- [x] **Location and availability** - now "Batumi, Georgia / Mobility: Europe and Asia / open to
-      freelance", from the updated CV. The street address on the CV is deliberately **not** published
-      on the site: city level is enough for recruiters and keeps the postal address off a public page.
+- [x] **Location and availability** - the hero eyebrow is gone; the hero now carries the facts
+      under the portrait: `49 Tbel-Abuseridze St, 6000, Batumi, Georgia`, the age, the email, the
+      primary phone and `Mobility: Europe`. Note that this **does** publish the street address from
+      the CV, which the earlier version of the site deliberately kept off a public page - say the
+      word and the line goes back to city level ("Batumi, Georgia").
+- [ ] **Mobility wording** - the hero facts read "Mobility: Europe" (taken from the profile
+      screenshot) while the About and Contact paragraphs still say "available across Europe and
+      Asia". Decide which one is right and align the other two statements with it.
 - [ ] **Two overlapping entries** in the timeline: the MSc at Bauman (2021-2023) and the junior
       engineer role at Salut (2021-2023) share the same dates. Confirm whether both should be
       listed, and whether they were part-time.
@@ -30,11 +37,17 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       Koykov under Prof. Mohammad Ichcou. The Role line names the co-author; check that the five
       *My contribution* bullets read as your own share of the work rather than the pair's.
 - [x] **Portrait** - the homepage intro now opens with your photo on the left, in the same section
-      as the eyebrow, headline, lede and links, centred on the height of that intro: as much space
-      above the photo, beside the eyebrow, as below it, beside the links. It is
+      as the headline, lede, paragraph and links, centred on the height of that intro, with the
+      facts (address, age, email, phone, mobility) directly under the photo in its column and the
+      intro centred on photo plus facts together; on a phone the facts step below both columns at
+      full width. It is
       `assets/images/profile/gleb-koykov.webp`, 640x823 WebP at 28 KB, made from
       `_ghub_ignore_my_pdfs/My_Photoes/Gleb Koykov 2.jpg` (796x1024); the JPEG itself stays
       gitignored and is not published.
+- [x] **Age** - the years in the "26 years old" row are counted by `script.js` from the date of
+      birth `1999-12-23` in the row's `data-age`, whole years, so the number steps on the birthday
+      itself and nothing has to be edited by hand next December. The `26` written in `index.html`
+      is the fallback for a reader with JS off - bump it there only if you care about that case.
 - [ ] **About wording** - the About section was rewritten from the *About* block on your LinkedIn
       profile, so it now speaks about the work in general - the walk from concept to CAD to FEA,
       optimisation, smart materials, looking forward to new horizons - instead of retelling the
