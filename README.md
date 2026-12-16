@@ -98,9 +98,12 @@ The site ships 39 image files totalling about 1.1 MB, and the largest is 78 KB.
   (`shaft-nonlinear/fig24-shaft-blisk.svg`).
 - `assets/images/cards/<page>.webp` - 640x400 centre crops for the homepage cards, at the same 16:10
   the cards use. Three of them show their figure a little further out than that crop keeps: Psyche
-  by 10 %, the asteroid-belt spacecraft by 15 % and the SMA solar array by 25 %. The window is then
+  by 20 %, the asteroid-belt spacecraft by 38 % and the SMA solar array by 45 %. The window is then
   wider than the figure itself, and the farther sides are filled by repeating the edge column -
-  background only, in these CAD screenshots (`ZOOM` in the scratch `thumbs.py`).
+  background only, in these CAD screenshots (`ZOOM` in the scratch `thumbs.py`). Where the figure's
+  own centre is not the centre of the object it draws, `NUDGE` moves the content a few pixels
+  inside the finished card: the SMA picture sits 10 px further left and 12 px lower, so the CubeSat
+  has the same room above and below and on either side.
 - `assets/images/profile/gleb-koykov.webp` - the homepage portrait, 640x823 from the 796x1024
   original, at 28 KB. It is the only image on the site that is not a project figure or a card.
 
