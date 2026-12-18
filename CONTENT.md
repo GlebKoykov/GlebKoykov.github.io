@@ -47,18 +47,23 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       birth `1999-12-23` in the row's `data-age`, whole years, so the number steps on the birthday
       itself and nothing has to be edited by hand next December. The `26` written in `index.html`
       is the fallback for a reader with JS off - bump it there only if you care about that case.
-- [x] **Skill icons** - the Technical skills list shows a 24 px SVG in front of each tool name,
-      drawn at 18 px inside a pill: real marks for Autodesk Inventor, Ansys, MATLAB, Python and NumPy
-      from the MIT-licensed theSVG and Devicon sets (sources and notices in
-      `assets/icons/LICENSE.txt`); the shape of the mark, hand-drawn on the 24 unit grid after the
-      pictures you sent, for Siemens NX, Femap and COMSOL (wordmarks dropped, the glass cube round
-      COMSOL's cylinder left out); and badges for the rest - SolidWorks, CATIA, Ansys SpaceClaim,
-      Abaqus and PyAnsys as a two-letter rounded square, Nastran/Patran as one crimson tile split
-      "N | P", since your picture of it is two red tiles reading "Na" and "Pa" with no symbol. The
-      CAD, FEA and Programming rows are one pill per tool, so "numerical methods" is a pill without
-      an icon - no skill was added or dropped, and Methods and Languages are unchanged. Icons8 (a
-      footer credit link on every page, and its CATIA file is Dassault's "DS" mark anyway), a
-      Pinterest re-upload of Dassault artwork, the Google-thumbnail and blog copies of the other
+- [x] **Skill icons** - the Technical skills list shows a 24 px SVG in front of each name, drawn at
+      18 px inside a pill: real marks for Autodesk Inventor, Ansys, MATLAB, Python and NumPy from the
+      MIT-licensed theSVG and Devicon sets (sources and notices in `assets/icons/LICENSE.txt`); the
+      shape of the mark, hand-drawn on the 24 unit grid after the pictures you sent, for Siemens NX,
+      Femap and COMSOL (wordmarks dropped, the glass cube round COMSOL's cylinder left out); and
+      badges for the rest - SolidWorks, CATIA, Ansys SpaceClaim, Abaqus and PyAnsys as a two-letter
+      rounded square, Nastran/Patran as one crimson tile split "N | P", since your picture of it is
+      two red tiles reading "Na" and "Pa" with no symbol. Methods got pictures too, as you asked:
+      those six are not products, so each is a pictogram drawn for the idea rather than copied from
+      a set, in the site's own colours - a beam in its second mode for structural dynamics, a
+      frequency-response peak leaning right for non-linear vibration and harmonic balance, Earth,
+      Mars and the transfer arc for space trajectory optimisation, three stacked plies for composite
+      materials, a pulse trace for structural health monitoring and an Ashby chart for material
+      selection. The CAD, FEA, Programming and Methods rows are one pill per entry, so "numerical
+      methods" is a pill without an icon - no skill was added or dropped, and Languages is unchanged.
+      Icons8 (a footer credit link on every page, and its CATIA file is Dassault's "DS" mark anyway),
+      a Pinterest re-upload of Dassault artwork, the Google-thumbnail and blog copies of the other
       marks (all JPEGs on white, and four of the six are wordmarks that would be 4 px letters at
       18 px) were considered and rejected; the colours and geometry are recorded in
       `build_icons.py`, should you want a different one.

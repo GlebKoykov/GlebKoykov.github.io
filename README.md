@@ -80,7 +80,7 @@ stops working. Remember to update the `canonical` and `og:url` tags afterwards.
 | `favicon.svg` | Monogram icon |
 | `404.html` | Fallback page for GitHub Pages |
 | `assets/images/` | 31 project figures in eight per-page folders, eight 640x400 card thumbnails in `cards/`, the homepage portrait in `profile/` and the ECLift team photo in `about/` |
-| `assets/icons/` | The 14 tool marks the Technical skills list puts in front of each name (24x24 SVG), plus `LICENSE.txt` |
+| `assets/icons/` | The 20 icons the Technical skills list puts in front of each name (24x24 SVG), plus `LICENSE.txt` |
 | `.nojekyll` | Stops GitHub Pages from running Jekyll over the files |
 
 ## Images
@@ -252,23 +252,31 @@ on disk, stays under 250 KB, and that no file in `assets/images/` is left unrefe
 
 ## Icons
 
-The Technical skills list on the homepage puts a tool mark in front of every tool name: the CAD, FEA
-and Programming rows are a `<ul class="tool-list">` of pills, one per tool, each pill opening with
-its icon at 18 px. Methods and Languages stay prose - they are not tools.
+The Technical skills list on the homepage puts a mark in front of every name: the CAD, FEA,
+Programming and Methods rows are a `<ul class="tool-list">` of pills, one per entry, each pill opening
+with its icon at 18 px. Languages stays prose - it is a list of levels, not of tools.
 
-Five of the fourteen are real vendor marks: Python, NumPy, MATLAB and Ansys come from Devicon (MIT)
+Five of the twenty are real vendor marks: Python, NumPy, MATLAB and Ansys come from Devicon (MIT)
 and the Autodesk Inventor badge is cropped out of theSVG's lockup (MIT). Three are the shape of a
 mark redrawn by hand on the 24 unit grid after pictures the owner supplied, with no pixel of the
 pictures used: Siemens NX's red and grey star, Femap's magenta triangle with its grey facet, and
 COMSOL's blue cylinder with the yellow field lines - shaded light at the top to dark at the bottom,
 the near end face ringed in pale blue and the far rim an arc just inside the right edge, so the body
 reads as a tube rather than a block, with the field lines a duller gold than the core (the glass
-cube it sits in is left out - an outline that would be gone at 18 px). The last six have neither a
+cube it sits in is left out - an outline that would be gone at 18 px). Six tools have neither a
 licence-clean square icon nor a shape that reads at 18 px - theSVG's Ansys file is a wordmark, and
 SolidWorks, CATIA, Ansys SpaceClaim, Abaqus and PyAnsys exist in none of the free sets - so five of
 those are letter badges drawn for this site, a rounded square in a brand-family colour with the two
 initials in white, and Nastran/Patran is the same badge on one tile split "N | P" (its reference
 picture is two red tiles reading "Na" and "Pa", no symbol, and two 4 px letters would not read).
+The six Methods entries are not tools at all, so nothing is sourced for them either: each icon is a
+pictogram drawn here for the idea, the one picture an engineer would put on the whiteboard - a beam
+in its second mode on two supports for structural dynamics, a frequency-response peak leaning to the
+right for non-linear vibration and harmonic balance, Earth, Mars and the transfer arc for space
+trajectory optimisation, three stacked plies for composite materials, a pulse trace for structural
+health monitoring, and an Ashby chart of property bubbles for material selection. They share the
+site's own colours (accent navy, steel blue, amber, grey) rather than a vendor's, so the row reads
+as one family and claims no logo.
 `assets/icons/LICENSE.txt` records the source and licence of every file, keeps the two MIT notices
 and says what the sets themselves say: the licence covers the artwork, the names and logos stay
 their owners' trademarks, used here only to name the tool in a list of tools.
@@ -276,12 +284,13 @@ their owners' trademarks, used here only to name the tool in a list of tools.
 `_ghub_ignore_my_pdfs/icons/build_icons.py` (scratch, gitignored, beside `figures/tools/thumbs.py`)
 rebuilds the whole folder: it downloads the Devicon and theSVG files into `icons/raw/`, rescales the
 128 viewBoxes into 24x24, crops the Inventor badge out of the lockup, and writes the three hand
-drawings (`SYMBOLS`), the tiled Nastran badge (`TILED`) and the five letter badges (`BADGES`). It
-asserts that each badge colour leaves white text at 4.5:1 or better. The scratch `sheet.py` lays
-all fourteen out at 96 px and at 18 px for eyeballing (`zoom_pills.py` blows the 18 px pills up 6x),
-`preview.py comsol` puts one icon at 160, 72, 36, 24 and 18 px with a 4x blow-up of the small sizes
-for a single iteration, and `shots.py` serves the site, checks that every icon returns 200 and parses
-as XML, and screenshots the skills section at 1280 px and 390 px.
+drawings (`SYMBOLS`), the six Methods pictograms (`METHODS`), the tiled Nastran badge (`TILED`) and
+the five letter badges (`BADGES`). It asserts that each badge colour leaves white text at 4.5:1 or
+better. The scratch `sheet.py` lays all twenty out at 96 px and at 18 px for eyeballing
+(`zoom_pills.py` blows the 18 px pills up 6x), `preview.py comsol` puts one icon at 160, 72, 36, 24
+and 18 px with a 4x blow-up of the small sizes for a single iteration, and `shots.py` serves the
+site, checks that every icon returns 200 and parses as XML, and screenshots the skills section at
+1280 px and 390 px.
 
 Every icon is one self-contained file: a 24x24 square viewBox, `width`/`height="24"`, colour baked
 into the fills (Python, MATLAB and COMSOL carry a `<linearGradient>` defined in the same file), no
@@ -293,11 +302,13 @@ into the fills (Python, MATLAB and COMSOL carry a `<linearGradient>` defined in 
 
 `alt=""` because the name beside it is the label a screen reader reads, and no `loading="lazy"` or
 `decoding="async"` because the files are a few hundred bytes and a lazy icon would pop in after its
-own name - the deliberate exception to the `<img>` rule under *Images*. A skill that is not a tool
-("numerical methods") is a pill with no icon rather than a picture invented for it. The pill itself
-is `.tool-list` in `style.css`: the `.tags` look a step larger, wrapping inside the two-column
-`.skill-list` grid. Note for the outside `check_site.py`: these `src`s sit under `assets/icons/`,
-not `assets/images/`, and carry an empty `alt` on purpose - the checker needs to allow both.
+own name - the deliberate exception to the `<img>` rule under *Images*. A skill with nothing to
+picture ("numerical methods") is a pill with no icon rather than a borrowed one; the Methods
+pictograms are the one place a picture is made up, and each draws the idea, never a product. The
+pill itself is `.tool-list` in `style.css`: the `.tags` look a step larger, wrapping inside the
+two-column `.skill-list` grid. Note for the outside `check_site.py`: these `src`s sit under
+`assets/icons/`, not `assets/images/`, and carry an empty `alt` on purpose - the checker needs to
+allow both.
 
 ## Enabling the CV download
 
