@@ -2,12 +2,13 @@ Tool icons - sources and licences
 =================================
 
 The Technical skills section of the homepage (index.html) shows one 24x24 SVG
-in front of each name in the CAD, FEA, Programming and Methods rows. Five of
-them reproduce a vendor mark from a free, open-source icon set; three redraw
-the shape of a mark; seven are pictograms drawn for this site - six for the
-Methods row, which is not tools but ideas, and one for "numerical methods" in
-the Programming row, the one skill there that is not a tool; the other six are
-badges drawn for this site.
+in front of each name in the CAD, FEA, Programming and Methods rows, and the
+project cards above it show the same files, at 16 px, in the tags that name
+one of those skills. Five of them reproduce a vendor mark from a free,
+open-source icon set; three redraw the shape of a mark; seven are pictograms
+drawn for this site - six for the Methods row, which is not tools but ideas,
+and one for "numerical methods" in the Programming row, the one skill there
+that is not a tool; the other six are badges drawn for this site.
 
 Reproduced marks (MIT)
 ----------------------

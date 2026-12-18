@@ -400,13 +400,29 @@ p {
   list-style: none;
 }
 
+/* the card tags are the `.tool-list` pills of the skills section one step
+   smaller: a tag naming a skill from that list opens with the same icon at
+   16 px, pulled 0.25 rem into the left padding so it sits as close to the
+   pill's edge as its text does on the right. A tag that is not in the list
+   (electric propulsion, smart materials, mechanism design, optimal control,
+   propellant budget, matplotlib) stays a plain pill */
 .tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-size: 0.78rem;
   letter-spacing: 0.02em;
   color: var(--accent);
   background: var(--accent-soft);
   border-radius: 999px;
   padding: 0.15rem 0.6rem;
+}
+
+.tags img {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-left: -0.25rem;
 }
 
 /* ---------- figures ---------- */
@@ -518,8 +534,10 @@ p {
 
 /* card thumbnails: 640x400 crops, already at the 16:10 the card asks for.
    flex: none, so the flex column of the card can never squash the picture to
-   make room for the text */
-.card img {
+   make room for the text. The rule is tied to the anchor the picture hangs
+   under, not to the card, so the 16 px tag icons in `.card-body` are left to
+   their own pill rule instead of being blown up to the full card width */
+.card > a img {
   display: block;
   flex: none;
   width: 100%;
@@ -562,12 +580,13 @@ figcaption {
   margin: 0.2rem 0 0;
 }
 
-/* the tool pills: the same speech as the card `.tags`, a step larger because
-   here the name is the content. One pill per tool, with its 18 px mark - or
-   letter badge - in front of the name; a skill that is not a tool ("numerical
-   methods") is a pill without one. The icon is pulled 0.25 rem into the left
-   padding so it sits as close to the pill's edge as its text does on the right.
-   Rows wrap, so a two-column `.skill-list` fills its cell top to bottom */
+/* the tool pills: the same speech as the card `.tags` (which take these marks
+   too, at 16 px), a step larger because here the name is the content. One pill
+   per tool, with its 18 px mark - or letter badge - in front of the name; a
+   skill that is not a tool ("numerical methods") is a pill without one. The
+   icon is pulled 0.25 rem into the left padding so it sits as close to the
+   pill's edge as its text does on the right. Rows wrap, so a two-column
+   `.skill-list` fills its cell top to bottom */
 .tool-list {
   display: flex;
   flex-wrap: wrap;

@@ -20,7 +20,7 @@ the CSS: `python -m http.server` sends `Last-Modified` but no `Cache-Control`, s
 to keep serving the copy of the stylesheet it already has (a heuristic cache, roughly 10% of the
 file's age) while it re-fetches the HTML - the page then looks half new, with the new markup and the
 old styling. GitHub Pages behaves the same way for about ten minutes. Every page therefore asks for
-the stylesheet with a version stamp, `style.css?v=20261216h`, which no cache has a copy of: **bump
+the stylesheet with a version stamp, `style.css?v=20261216i`, which no cache has a copy of: **bump
 the stamp in the `<link rel="stylesheet">` of `index.html`, `404.html` and the eight pages in
 `projects/` whenever `style.css` changes** - the date, then a letter for each further edit that day
 (`20261216`, `20261216b`, `20261216c`, `20261216d`, `20261216e`, `20261216f`, `20261216g`, `20261216h`, and so on).
@@ -80,7 +80,7 @@ stops working. Remember to update the `canonical` and `og:url` tags afterwards.
 | `favicon.svg` | Monogram icon |
 | `404.html` | Fallback page for GitHub Pages |
 | `assets/images/` | 31 project figures in eight per-page folders, eight 640x400 card thumbnails in `cards/`, the homepage portrait in `profile/` and the ECLift team photo in `about/` |
-| `assets/icons/` | The 21 icons the Technical skills list puts in front of each name (24x24 SVG), plus `LICENSE.txt` |
+| `assets/icons/` | The 21 icons the Technical skills list and the project cards' tags put in front of a name (24x24 SVG), plus `LICENSE.txt` |
 | `.nojekyll` | Stops GitHub Pages from running Jekyll over the files |
 
 ## Images
@@ -192,7 +192,11 @@ Modifiers cover the layouts that do not want the plain full-width treatment:
   project, so a card offers three ways into the page - picture, heading, "View project". The anchor
   is blockified as a flex item (`.card > a`) and needs no other styling; the card hides its
   overflow, so the focus ring of that link is drawn 4 px inside the picture
-  (`.card > a:focus-visible`) instead of being clipped at the card edge.
+  (`.card > a:focus-visible`) instead of being clipped at the card edge. A tag that names a skill
+  of the Technical skills list opens with the same icon as that list, at 16 px (`.tags img`), while
+  a tag that is not in the list - "optimal control", "electric propulsion", "matplotlib" - stays a
+  plain pill. The thumbnail rule is `.card > a img` rather than `.card img` for that reason: the tag
+  icons live in `.card-body` and would otherwise be stretched to the full width of the card.
 
 ### Justified text
 
@@ -254,7 +258,15 @@ on disk, stays under 250 KB, and that no file in `assets/images/` is left unrefe
 
 The Technical skills list on the homepage puts a mark in front of every name: the CAD, FEA,
 Programming and Methods rows are a `<ul class="tool-list">` of pills, one per entry, each pill opening
-with its icon at 18 px. Languages stays prose - it is a list of levels, not of tools.
+with its icon at 18 px. Languages stays prose - it is a list of levels, not of tools. The "My
+projects" cards above the list take the same twenty-one files in their `.tags` pills, at 16 px: a tag
+that names a skill of the list opens with that skill's icon, and "Astrodynamics", "Non-linear
+dynamics" and "HBM", which are in the cards but not in the list, borrow the closest pictogram it has -
+the Earth-to-Mars transfer arc of space trajectory optimisation, the beam of structural dynamics and
+the leaning resonance peak of non-linear vibration and harmonic balance. The tags that are neither a
+tool nor a skill of the list - "optimal control", "electric propulsion", "propellant budget", "smart
+materials", "mechanism design" and "matplotlib" - stay plain pills, matplotlib as in the Programming
+row.
 
 Five of the twenty-one are real vendor marks: Python, NumPy, MATLAB and Ansys come from Devicon (MIT)
 and the Autodesk Inventor badge is cropped out of theSVG's lockup (MIT). Three are the shape of a
@@ -290,8 +302,9 @@ drawings (`SYMBOLS`), the seven pictograms (`PICTOGRAMS`: the six of the Methods
 It asserts that each badge colour leaves white text at 4.5:1 or better. The scratch `sheet.py` lays
 all twenty-one out at 96 px and at 18 px for eyeballing (`zoom_pills.py` blows the 18 px pills up
 6x), `preview.py comsol` puts one icon at 160, 72, 36, 24 and 18 px with a 4x blow-up of the small
-sizes for a single iteration, and `shots.py` serves the site, checks that every icon returns 200 and
-parses as XML, and screenshots the skills section at 1280 px and 390 px.
+sizes for a single iteration, `shots.py` serves the site, checks that every icon returns 200 and
+parses as XML, and screenshots the skills section at 1280 px and 390 px, and `shot_cards.py` does
+the same for the project-card grid, one tall shot at 1280 px and two cards per shot at 390 px.
 
 Every icon is one self-contained file: a 24x24 square viewBox, `width`/`height="24"`, colour baked
 into the fills (Python, MATLAB and COMSOL carry a `<linearGradient>` defined in the same file), no
@@ -301,14 +314,22 @@ into the fills (Python, MATLAB and COMSOL carry a `<linearGradient>` defined in 
 <li><img src="assets/icons/inventor.svg" width="18" height="18" alt="">Autodesk Inventor</li>
 ```
 
+and a card tag asks for 16 px the same way:
+
+```html
+<li><img src="assets/icons/trajectory.svg" width="16" height="16" alt="">Astrodynamics</li>
+```
+
 `alt=""` because the name beside it is the label a screen reader reads, and no `loading="lazy"` or
 `decoding="async"` because the files are a few hundred bytes and a lazy icon would pop in after its
 own name - the deliberate exception to the `<img>` rule under *Images*. Every pill in the list opens
 with an icon; the Methods pictograms and the one for "numerical methods" are where a picture is made
 up rather than found, and each draws the idea, never a product. The pill itself is `.tool-list` in
-`style.css`: the `.tags` look a step larger, wrapping inside the two-column `.skill-list` grid. Note
-for the outside `check_site.py`: these `src`s sit under `assets/icons/`, not `assets/images/`, and
-carry an empty `alt` on purpose - the checker needs to allow both.
+`style.css`, wrapping inside the two-column `.skill-list` grid; `.tags` on the cards is the same
+pill a step smaller (0.78 rem against 0.85 rem, the icon 16 px against 18 px, the pull into the left
+padding the same 0.25 rem). Note for the outside `check_site.py`: these `src`s sit under
+`assets/icons/`, not `assets/images/`, and carry an empty `alt` on purpose - the checker needs to
+allow both.
 
 ## Enabling the CV download
 

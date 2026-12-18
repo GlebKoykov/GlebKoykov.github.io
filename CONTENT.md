@@ -72,6 +72,20 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       marks (all JPEGs on white, and four of the six are wordmarks that would be 4 px letters at
       18 px) were considered and rejected; the colours and geometry are recorded in
       `build_icons.py`, should you want a different one.
+- [x] **Card tag icons** - the project cards above the skills list now open a tag with the same icon
+      as the skills list, a step smaller: 16 px in the 0.78 rem card pills against 18 px in the
+      0.85 rem skills pills, the same `alt=""` and no lazy loading, pulled the same 0.25 rem into the
+      left padding. A tag naming a skill of the list takes that skill's own icon (Python, PyAnsys,
+      Ansys Mechanical, MATLAB, COMSOL, NumPy, Autodesk Inventor), and three topical tags borrow the
+      closest pictogram the list already has: "Astrodynamics" the Earth-to-Mars transfer arc of space
+      trajectory optimisation, "Non-linear dynamics" the beam of structural dynamics and "HBM" the
+      leaning resonance peak of non-linear vibration and harmonic balance. Fourteen of the twenty
+      tags carry an icon; the six that are not skills of the list - "Optimal control", "Electric
+      propulsion", "Propellant budget", "Smart materials", "Mechanism design" and "matplotlib" - stay
+      plain pills, no new icon was drawn and no tag was renamed. The stylesheet keeps the rules
+      apart: the card thumbnail is now `.card > a img` instead of `.card img`, which had been
+      catching the tag icons and stretching them to the full width of the card, and `.tags img`
+      fixes their 16 px.
 - [ ] **About wording** - the About section was rewritten from the *About* block on your LinkedIn
       profile, so it now speaks about the work in general - the walk from concept to CAD to FEA,
       optimisation, smart materials, looking forward to new horizons - instead of retelling the
