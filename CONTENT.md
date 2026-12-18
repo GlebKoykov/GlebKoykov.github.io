@@ -72,20 +72,38 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       marks (all JPEGs on white, and four of the six are wordmarks that would be 4 px letters at
       18 px) were considered and rejected; the colours and geometry are recorded in
       `build_icons.py`, should you want a different one.
-- [x] **Card tag icons** - the project cards above the skills list now open a tag with the same icon
-      as the skills list, a step smaller: 16 px in the 0.78 rem card pills against 18 px in the
+- [x] **Card tag icons** - the project cards above the skills list open every tag with an icon, a
+      step smaller than the skills list: 16 px in the 0.78 rem card pills against 18 px in the
       0.85 rem skills pills, the same `alt=""` and no lazy loading, pulled the same 0.25 rem into the
       left padding. A tag naming a skill of the list takes that skill's own icon (Python, PyAnsys,
       Ansys Mechanical, MATLAB, COMSOL, NumPy, Autodesk Inventor), and three topical tags borrow the
       closest pictogram the list already has: "Astrodynamics" the Earth-to-Mars transfer arc of space
       trajectory optimisation, "Non-linear dynamics" the beam of structural dynamics and "HBM" the
-      leaning resonance peak of non-linear vibration and harmonic balance. Fourteen of the twenty
-      tags carry an icon; the six that are not skills of the list - "Optimal control", "Electric
-      propulsion", "Propellant budget", "Smart materials", "Mechanism design" and "matplotlib" - stay
-      plain pills, no new icon was drawn and no tag was renamed. The stylesheet keeps the rules
-      apart: the card thumbnail is now `.card > a img` instead of `.card img`, which had been
-      catching the tag icons and stretching them to the full width of the card, and `.tags img`
-      fixes their 16 px.
+      leaning resonance peak of non-linear vibration and harmonic balance. The five tags that are not
+      skills of the list got a pictogram each, drawn for the site in the same family: "Optimal
+      control" a feedback control loop (grey in and out arrows, navy block, amber return), "Electric
+      propulsion" a thruster with its plume of amber ions, "Propellant budget" a capsule tank half
+      full beside a three-mark gauge, "Smart materials" a strip lifted out of its dashed flat shape,
+      and "Mechanism design" a four-bar linkage with amber pins. "matplotlib" was taken off the
+      Solar System simulation in Python card at your request - the card now reads Python, NumPy - so
+      all nineteen tags across the eight cards carry an icon, and the icon folder holds 26 files (21
+      for the skills list and card tags plus these five). The stylesheet keeps the rules apart: the
+      card thumbnail is `.card > a img` instead of `.card img`, which had been catching the tag icons
+      and stretching them to the full width of the card, and `.tags img` fixes their 16 px.
+- [x] **Language pills** - the Languages row is no longer prose: it is a `<ul class="tool-list">` like
+      the four rows above it, three pills each opening with a letter badge drawn for the site - RU,
+      EN and FR on the same rounded square as SW, CT, AB and PA, in the site's accent navy, since a
+      language belongs to no brand and a flag would claim a country the row does not mean. The levels
+      stay as they were written, Russian (native), English (C1), French (B1–B2). No star rating or
+      other self-graded scale was added to any row: the list stays categorical, and the evidence of
+      depth is the project cards, not a number.
+- [x] **Skills column gap** - the Languages row sat far below Programming because the two-column
+      list was one grid: the tall Methods row on the right set the height of the row the left shared,
+      and the leftover went under Programming. The list is now two columns of their own
+      (`<dl class="skill-col">` each, CAD/Programming/Languages left, FEA and simulation/Methods
+      right), so every gap between rows is the same 1rem; below 720 px the columns dissolve and the
+      rows come back in one list in their original order. Nothing in the list was reworded or
+      reordered: it reads CAD, FEA and simulation, Programming, Methods, Languages as before.
 - [ ] **About wording** - the About section was rewritten from the *About* block on your LinkedIn
       profile, so it now speaks about the work in general - the walk from concept to CAD to FEA,
       optimisation, smart materials, looking forward to new horizons - instead of retelling the
@@ -103,6 +121,25 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       **XtraChallenge** by its organisers (Xtra2 UPV) rather than ExtraChallenge, and the 2025 edition
       ran 8-11 July in Valencia. The paragraph says the photo's team won in 2024 and took part in 2025
       - nothing about a 2025 result, which is not confirmed anywhere.
+- [x] **Establishment marks in the timeline - added, then removed** - each heading of the Experience
+      and education timeline briefly carried a mark of the establishment it names, right after the
+      name at 20 px: Ziegler Aerospace, École Centrale de Lyon, LTDS, Bauman Moscow State Technical
+      University (the same file on both the MSc and the BSc) and Salut design bureau, each redrawn by
+      eye on the 24 unit grid after the pictures you sent (`ESTABLISHMENTS` in `build_icons.py`),
+      since none of the five exists as a square icon in any free set. On 18 Dec. 2026 you asked for
+      them to come out rather than stand there as redrawings, so the timeline is plain text again:
+      `ziegler.svg`, `ecl.svg`, `ltds.svg`, `bmstu.svg` and `salut.svg` are deleted,
+      `ESTABLISHMENTS` is gone from `build_icons.py`, `.timeline .role img` and
+      `.timeline .role .nowrap` are gone from `style.css` (the stamp was bumped again), and
+      `README.md` and `assets/icons/LICENSE.txt` no longer describe the marks. The folder went from
+      29 files to 34 for the marks, to 33 with the SpaceClaim change, and is back to 28 now.
+- [x] **Ansys SpaceClaim wears the Ansys mark** - the CAD row's "Ansys SpaceClaim" pill showed a
+      "SC" letter badge; it now shows the same `ansys.svg` as "Ansys Mechanical" in the FEA and
+      simulation row, because SpaceClaim is an Ansys product and the yellow and black Ansys symbol
+      says more at 18 px than two initials. `spaceclaim.svg` was deleted, the `BADGES` table in
+      `build_icons.py` lost its entry, and the counts in `LICENSE.txt` and `README.md` went from 34
+      to 33 files (nine badges to eight, six tool badges to five). The skills list still has the
+      same twenty-four pills, twenty-three of them with a file of their own.
 
 ## TODO before publishing
 

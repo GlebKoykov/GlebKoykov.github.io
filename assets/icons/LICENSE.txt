@@ -2,13 +2,15 @@ Tool icons - sources and licences
 =================================
 
 The Technical skills section of the homepage (index.html) shows one 24x24 SVG
-in front of each name in the CAD, FEA, Programming and Methods rows, and the
-project cards above it show the same files, at 16 px, in the tags that name
-one of those skills. Five of them reproduce a vendor mark from a free,
-open-source icon set; three redraw the shape of a mark; seven are pictograms
+in front of each name in the CAD, FEA, Programming, Methods and Languages rows,
+and the project cards above it show the same files, at 16 px, in the tags that
+name one of those skills, plus five pictograms of their own for the tags that
+name an idea. Five of the files reproduce a vendor mark from a free,
+open-source icon set; three redraw the shape of a mark; twelve are pictograms
 drawn for this site - six for the Methods row, which is not tools but ideas,
-and one for "numerical methods" in the Programming row, the one skill there
-that is not a tool; the other six are badges drawn for this site.
+one for "numerical methods" in the Programming row, the one skill there that is
+not a tool, and five for the project-card tags; the other eight are badges drawn
+for this site - five for tools, three for the languages.
 
 Reproduced marks (MIT)
 ----------------------
@@ -21,6 +23,11 @@ Reproduced marks (MIT)
   numpy.svg      NumPy - Devicon, icons/numpy/numpy-original.svg
   matlab.svg     MATLAB - Devicon, icons/matlab/matlab-original.svg
   ansys.svg      Ansys - Devicon, icons/ansys/ansys-original.svg
+
+ansys.svg is the one file shown twice: the two Ansys pills of the skills list -
+Ansys Mechanical in the FEA and simulation row and Ansys SpaceClaim in the CAD
+row - are both Ansys products and carry the same Devicon badge, since a second
+tile of their own said less than the mark.
 
 Both sets are MIT licensed. The copyright notice and permission notice of each
 are kept here, as the licence asks:
@@ -63,20 +70,22 @@ only the shape reads. No pixel of the reference pictures is used:
               inside the right edge, the lines a duller gold than the core (the
               glass cube it sits in is left out)
 
-Own pictograms: the Methods row and numerical methods
------------------------------------------------------
+Own pictograms: the Methods row, numerical methods and the card tags
+-------------------------------------------------------------------
 
 The Methods row of the skills list names ideas, not products - structural
 dynamics, non-linear vibration and harmonic balance, space trajectory
 optimisation, composite materials, structural health monitoring, material
 selection - so there is no mark to reproduce and no set to take one from, and
 the same goes for "numerical methods", the one skill in the Programming row
-that is not a tool. Each icon is a pictogram invented for this site in
-build_icons.py (the PICTOGRAMS table): the one picture an engineer would draw
-on the whiteboard for the idea, on the same 24 unit grid, in the site's own
-colours (accent navy #0F4C81, steel blue #4A7CD0, amber #E8A317, grey
-#8A94A3). None of them copies a product logo or a third-party icon, and none
-of them is a trademark of anyone.
+that is not a tool, and for the five project-card tags that are ideas too:
+"Optimal control", "Electric propulsion", "Propellant budget", "Smart
+materials" and "Mechanism design". Each icon is a pictogram invented for this
+site in build_icons.py (the PICTOGRAMS table): the one picture an engineer
+would draw on the whiteboard for the idea, on the same 24 unit grid, in the
+site's own colours (accent navy #0F4C81, steel blue #4A7CD0, amber #E8A317,
+grey #8A94A3). None of them copies a product logo or a third-party icon, and
+none of them is a trademark of anyone.
 
   vibration.svg   Structural dynamics - a beam in its second mode, one full
                   wave pinned on two grey supports
@@ -94,16 +103,34 @@ of them is a trademark of anyone.
                   the site's navy: the quadrature the subject opens with, and
                   the one glyph that still reads at 18 px
 
+The five drawn for the project cards, which show them at 16 px:
+
+  control.svg     Optimal control - a feedback control loop: the grey input
+                  arrow, the navy block, the grey output arrow and the amber
+                  measurement coming back underneath
+  thruster.svg    Electric propulsion - a thruster seen from the side: the
+                  navy body, its steel-blue exit plane and the plume leaving
+                  it as three widening rows of amber ions
+  propellant.svg  Propellant budget - a tank half full of amber with a gauge
+                  of three marks beside it, the reading at the level in amber
+  smart.svg       Smart materials - a strip held in a grey clamp, flat as a
+                  dashed ghost and lifted in navy once actuated, with the
+                  amber arrow giving the travel of the free tip
+  mechanism.svg   Mechanism design - a four-bar linkage: the grey ground, a
+                  crank and a rocker on it, the coupler across the top and the
+                  four pins in amber
+
 Own letter badges
 -----------------
 
-The remaining tools have no licence-clean square icon and no shape that reads
-at 18 px (theSVG's Ansys file is a wordmark, and nothing else free exists for
-them). For those the icon is a rounded square in a brand-family colour with two
-white initials, drawn for this site by build_icons.py:
+Four tools have no licence-clean square icon and no shape that reads at 18 px
+(theSVG's Ansys file is a wordmark, and nothing else free exists for them).
+Ansys SpaceClaim is not among them: it is an Ansys product and wears the Ansys
+mark above (the "SC" tile it carried at first said neither to anyone). For the
+four the icon is a rounded square in a brand-family colour with two white
+initials, drawn for this site by build_icons.py:
 
-  solidworks.svg (SW)  catia.svg (CT)  spaceclaim.svg (SC)  abaqus.svg (AB)
-  pyansys.svg (PA)
+  solidworks.svg (SW)  catia.svg (CT)  abaqus.svg (AB)  pyansys.svg (PA)
 
 Nastran/Patran's reference picture is two red-framed tiles reading "Na" and
 "Pa" - two letters, no symbol - and at 18 px two of those letters would be 4 px
@@ -111,6 +138,12 @@ tall. It becomes the same badge idea on one tile: a crimson square split down
 the middle, "N | P":
 
   nastran.svg (N | P)
+
+The Languages row is the same rounded square, in the site's own navy rather
+than a brand colour and with no flag (a flag would claim a country the row does
+not mean): the two-letter code of each language it lists.
+
+  ru.svg (RU)  en.svg (EN)  fr.svg (FR)
 
 Trademarks
 ----------

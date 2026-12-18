@@ -403,9 +403,9 @@ p {
 /* the card tags are the `.tool-list` pills of the skills section one step
    smaller: a tag naming a skill from that list opens with the same icon at
    16 px, pulled 0.25 rem into the left padding so it sits as close to the
-   pill's edge as its text does on the right. A tag that is not in the list
-   (electric propulsion, smart materials, mechanism design, optimal control,
-   propellant budget, matplotlib) stays a plain pill */
+   pill's edge as its text does on the right. A tag that is in the cards but
+   not in the list (electric propulsion, propellant budget, smart materials,
+   mechanism design, optimal control) opens with a pictogram of its own */
 .tags li {
   display: inline-flex;
   align-items: center;
@@ -562,11 +562,32 @@ figcaption {
 
 /* ---------- definitions (skills) ---------- */
 
+/* the rows of definitions: on a narrow screen one list, from 720 px up two
+   columns - each a stack of its own (`.skill-col`), not half of a shared row.
+   A shared row takes the height of its taller member, so the Methods row on
+   the right pushed Languages far down the left, and the gap under Programming
+   grew to whatever Methods needed; as two stacks every gap between two rows is
+   the same 1rem. The rows are written column by column for that, so on a
+   narrow screen the two `<dl>`s dissolve (`display: contents`) and `order`
+   puts their rows back in the reading order of the list: CAD, FEA and
+   simulation, Programming, Methods, Languages. */
 .skill-list {
   margin: 0;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 1rem;
 }
+
+.skill-col {
+  margin: 0;
+  display: contents;
+}
+
+.skill-col:nth-child(1) > div:nth-child(1) { order: 1; } /* CAD */
+.skill-col:nth-child(1) > div:nth-child(2) { order: 3; } /* Programming */
+.skill-col:nth-child(1) > div:nth-child(3) { order: 5; } /* Languages */
+.skill-col:nth-child(2) > div:nth-child(1) { order: 2; } /* FEA and simulation */
+.skill-col:nth-child(2) > div:nth-child(2) { order: 4; } /* Methods */
 
 .skill-list dt {
   font-weight: 650;
@@ -582,11 +603,12 @@ figcaption {
 
 /* the tool pills: the same speech as the card `.tags` (which take these marks
    too, at 16 px), a step larger because here the name is the content. One pill
-   per tool, with its 18 px mark - or letter badge - in front of the name; a
-   skill that is not a tool ("numerical methods") is a pill without one. The
-   icon is pulled 0.25 rem into the left padding so it sits as close to the
-   pill's edge as its text does on the right. Rows wrap, so a two-column
-   `.skill-list` fills its cell top to bottom */
+   per entry, with its 18 px mark - a logo, a hand-drawn pictogram or a letter
+   badge - in front of the name; the Languages row is the same list, its pills
+   carrying the RU, EN and FR badges of the language codes. The icon is pulled
+   0.25 rem into the left padding so it sits as close to the pill's edge as its
+   text does on the right. Rows wrap, so each `.skill-col` is only as tall as
+   its own rows */
 .tool-list {
   display: flex;
   flex-wrap: wrap;
@@ -842,7 +864,15 @@ figcaption {
   }
 
   .skill-list {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .skill-col {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
   }
 
   .timeline {

@@ -20,10 +20,10 @@ the CSS: `python -m http.server` sends `Last-Modified` but no `Cache-Control`, s
 to keep serving the copy of the stylesheet it already has (a heuristic cache, roughly 10% of the
 file's age) while it re-fetches the HTML - the page then looks half new, with the new markup and the
 old styling. GitHub Pages behaves the same way for about ten minutes. Every page therefore asks for
-the stylesheet with a version stamp, `style.css?v=20261216i`, which no cache has a copy of: **bump
+the stylesheet with a version stamp, `style.css?v=20261216n`, which no cache has a copy of: **bump
 the stamp in the `<link rel="stylesheet">` of `index.html`, `404.html` and the eight pages in
 `projects/` whenever `style.css` changes** - the date, then a letter for each further edit that day
-(`20261216`, `20261216b`, `20261216c`, `20261216d`, `20261216e`, `20261216f`, `20261216g`, `20261216h`, and so on).
+(`20261216`, `20261216b`, `20261216c`, `20261216d`, `20261216e`, `20261216f`, `20261216g`, `20261216h`, `20261216i`, `20261216j`, and so on).
 
 ## Deployment
 
@@ -80,7 +80,7 @@ stops working. Remember to update the `canonical` and `og:url` tags afterwards.
 | `favicon.svg` | Monogram icon |
 | `404.html` | Fallback page for GitHub Pages |
 | `assets/images/` | 31 project figures in eight per-page folders, eight 640x400 card thumbnails in `cards/`, the homepage portrait in `profile/` and the ECLift team photo in `about/` |
-| `assets/icons/` | The 21 icons the Technical skills list and the project cards' tags put in front of a name (24x24 SVG), plus `LICENSE.txt` |
+| `assets/icons/` | The 28 icons (24x24 SVG) the Technical skills list and the project cards' tags put in front of a name, plus `LICENSE.txt` |
 | `.nojekyll` | Stops GitHub Pages from running Jekyll over the files |
 
 ## Images
@@ -122,8 +122,9 @@ description, and `loading="lazy"` - except the hero image, which is `loading="ea
 `fetchpriority="high"`: the portrait on the homepage, the opening figure on a project page. The
 first project card is also `loading="eager"` (it sits in the first screen) but leaves the priority
 to the portrait. `style.css` sets `.figure img { width: 100%; height: auto }`, so an image never
-needs sizing of its own. The one deliberate exception to the `alt` and lazy rules is the 18 px tool
-icon of the skills list, which is a label's picture rather than a picture (see *Icons* below).
+needs sizing of its own. The one deliberate exception to the `alt` and lazy rules is the tool icon
+of the skills list at 18 px and the card tag's at 16 px, which are labels' pictures rather than
+pictures (see *Icons* below).
 
 Modifiers cover the layouts that do not want the plain full-width treatment:
 
@@ -192,11 +193,13 @@ Modifiers cover the layouts that do not want the plain full-width treatment:
   project, so a card offers three ways into the page - picture, heading, "View project". The anchor
   is blockified as a flex item (`.card > a`) and needs no other styling; the card hides its
   overflow, so the focus ring of that link is drawn 4 px inside the picture
-  (`.card > a:focus-visible`) instead of being clipped at the card edge. A tag that names a skill
-  of the Technical skills list opens with the same icon as that list, at 16 px (`.tags img`), while
-  a tag that is not in the list - "optimal control", "electric propulsion", "matplotlib" - stays a
-  plain pill. The thumbnail rule is `.card > a img` rather than `.card img` for that reason: the tag
-  icons live in `.card-body` and would otherwise be stretched to the full width of the card.
+  (`.card > a:focus-visible`) instead of being clipped at the card edge. Every tag opens with an
+  icon at 16 px (`.tags img`): a tag that names a skill of the Technical skills list takes that
+  skill's icon, and a tag that names an idea rather than a skill - "optimal control", "electric
+  propulsion", "propellant budget", "smart materials", "mechanism design" - takes a pictogram of
+  its own from the same family. The thumbnail rule is `.card > a img` rather than `.card img` for
+  that reason: the tag icons live in `.card-body` and would otherwise be stretched to the full
+  width of the card.
 
 ### Justified text
 
@@ -256,31 +259,37 @@ on disk, stays under 250 KB, and that no file in `assets/images/` is left unrefe
 
 ## Icons
 
-The Technical skills list on the homepage puts a mark in front of every name: the CAD, FEA,
-Programming and Methods rows are a `<ul class="tool-list">` of pills, one per entry, each pill opening
-with its icon at 18 px. Languages stays prose - it is a list of levels, not of tools. The "My
-projects" cards above the list take the same twenty-one files in their `.tags` pills, at 16 px: a tag
-that names a skill of the list opens with that skill's icon, and "Astrodynamics", "Non-linear
-dynamics" and "HBM", which are in the cards but not in the list, borrow the closest pictogram it has -
-the Earth-to-Mars transfer arc of space trajectory optimisation, the beam of structural dynamics and
-the leaning resonance peak of non-linear vibration and harmonic balance. The tags that are neither a
-tool nor a skill of the list - "optimal control", "electric propulsion", "propellant budget", "smart
-materials", "mechanism design" and "matplotlib" - stay plain pills, matplotlib as in the Programming
-row.
+The Technical skills list on the homepage puts a mark in front of every name: all five rows - CAD,
+FEA, Programming, Methods and Languages - are a `<ul class="tool-list">` of pills, one per entry,
+each pill opening with its icon at 18 px. The "My projects" cards above the list use the same files
+in their `.tags` pills, at 16 px, and every tag opens with one: a tag that names a skill of the list
+takes that skill's icon, "Astrodynamics", "Non-linear dynamics" and "HBM", which are in the cards
+but not in the list, borrow the closest pictogram it has - the Earth-to-Mars transfer arc of space
+trajectory optimisation, the beam of structural dynamics and the leaning resonance peak of
+non-linear vibration and harmonic balance - and the five tags that are ideas of their own, "optimal
+control", "electric propulsion", "propellant budget", "smart materials" and "mechanism design", have
+a pictogram each drawn for them (see below). The folder holds twenty-eight files: twenty-three files
+behind the twenty-four pills of the skills list (the Ansys mark serves two of them), fifteen in the
+card tags, five of those in the cards only.
 
-Five of the twenty-one are real vendor marks: Python, NumPy, MATLAB and Ansys come from Devicon (MIT)
+Five of the twenty-eight are real vendor marks: Python, NumPy, MATLAB and Ansys come from Devicon (MIT)
 and the Autodesk Inventor badge is cropped out of theSVG's lockup (MIT). Three are the shape of a
 mark redrawn by hand on the 24 unit grid after pictures the owner supplied, with no pixel of the
 pictures used: Siemens NX's red and grey star, Femap's magenta triangle with its grey facet, and
 COMSOL's blue cylinder with the yellow field lines - shaded light at the top to dark at the bottom,
 the near end face ringed in pale blue and the far rim an arc just inside the right edge, so the body
 reads as a tube rather than a block, with the field lines a duller gold than the core (the glass
-cube it sits in is left out - an outline that would be gone at 18 px). Six tools have neither a
+cube it sits in is left out - an outline that would be gone at 18 px). Five tools have neither a
 licence-clean square icon nor a shape that reads at 18 px - theSVG's Ansys file is a wordmark, and
-SolidWorks, CATIA, Ansys SpaceClaim, Abaqus and PyAnsys exist in none of the free sets - so five of
-those are letter badges drawn for this site, a rounded square in a brand-family colour with the two
-initials in white, and Nastran/Patran is the same badge on one tile split "N | P" (its reference
-picture is two red tiles reading "Na" and "Pa", no symbol, and two 4 px letters would not read).
+SolidWorks, CATIA, Abaqus and PyAnsys exist in none of the free sets - so four of those are letter
+badges drawn for this site, a rounded square in a brand-family colour with the two initials in white,
+and Nastran/Patran is the same badge on one tile split "N | P" (its reference picture is two red tiles
+reading "Na" and "Pa", no symbol, and two 4 px letters would not read). The fifth CAD pill, Ansys
+SpaceClaim, is an Ansys product and wears the Ansys mark itself - the same `ansys.svg` as Ansys
+Mechanical in the FEA row, one file for the two pills, which sit in different rows of the list.
+The Languages row is the same badge three times over, in the site's own navy rather than a brand
+colour: RU, EN and FR, the two-letter code of each language, because a language is no more a product
+than a method is and a flag would claim a country the row does not mean.
 The six Methods entries are not tools at all, so nothing is sourced for them either: each icon is a
 pictogram drawn here for the idea, the one picture an engineer would put on the whiteboard - a beam
 in its second mode on two supports for structural dynamics, a frequency-response peak leaning to the
@@ -288,8 +297,14 @@ right for non-linear vibration and harmonic balance, Earth, Mars and the transfe
 trajectory optimisation, three stacked plies for composite materials, a pulse trace for structural
 health monitoring, and an Ashby chart of property bubbles for material selection. The one skill in
 the Programming row that is not a tool, "numerical methods", gets the same treatment: an integral
-sign in the site's navy. They share the site's own colours (accent navy, steel blue, amber, grey)
+sign in the site's navy. The five tags the cards needed for the same reason draw theirs from the
+same hand: a feedback control loop for optimal control (grey in and out arrows either side of a navy
+block, the amber measurement returning underneath), a thruster with its plume of amber ions for
+electric propulsion, a capsule tank half full beside a three-mark gauge for propellant budget, a
+strip lifted out of its dashed flat shape for smart materials, and a four-bar linkage with amber
+pins for mechanism design. They share the site's own colours (accent navy, steel blue, amber, grey)
 rather than a vendor's, so the rows read as one family and claim no logo.
+
 `assets/icons/LICENSE.txt` records the source and licence of every file, keeps the two MIT notices
 and says what the sets themselves say: the licence covers the artwork, the names and logos stay
 their owners' trademarks, used here only to name the tool in a list of tools.
@@ -297,10 +312,11 @@ their owners' trademarks, used here only to name the tool in a list of tools.
 `_ghub_ignore_my_pdfs/icons/build_icons.py` (scratch, gitignored, beside `figures/tools/thumbs.py`)
 rebuilds the whole folder: it downloads the Devicon and theSVG files into `icons/raw/`, rescales the
 128 viewBoxes into 24x24, crops the Inventor badge out of the lockup, and writes the three hand
-drawings (`SYMBOLS`), the seven pictograms (`PICTOGRAMS`: the six of the Methods row and the
-"numerical methods" pill), the tiled Nastran badge (`TILED`) and the five letter badges (`BADGES`).
+drawings (`SYMBOLS`), the twelve pictograms (`PICTOGRAMS`: the six of the Methods row, the
+"numerical methods" pill and the five project-card tags), the tiled Nastran badge (`TILED`), the
+four tool letter badges (`BADGES`) and the three language badges (`LANGUAGES`).
 It asserts that each badge colour leaves white text at 4.5:1 or better. The scratch `sheet.py` lays
-all twenty-one out at 96 px and at 18 px for eyeballing (`zoom_pills.py` blows the 18 px pills up
+every file in the folder out at 96 px and at 18 px for eyeballing (`zoom_pills.py` blows the 18 px pills up
 6x), `preview.py comsol` puts one icon at 160, 72, 36, 24 and 18 px with a 4x blow-up of the small
 sizes for a single iteration, `shots.py` serves the site, checks that every icon returns 200 and
 parses as XML, and screenshots the skills section at 1280 px and 390 px, and `shot_cards.py` does
@@ -322,14 +338,26 @@ and a card tag asks for 16 px the same way:
 
 `alt=""` because the name beside it is the label a screen reader reads, and no `loading="lazy"` or
 `decoding="async"` because the files are a few hundred bytes and a lazy icon would pop in after its
-own name - the deliberate exception to the `<img>` rule under *Images*. Every pill in the list opens
-with an icon; the Methods pictograms and the one for "numerical methods" are where a picture is made
-up rather than found, and each draws the idea, never a product. The pill itself is `.tool-list` in
-`style.css`, wrapping inside the two-column `.skill-list` grid; `.tags` on the cards is the same
+own name - the deliberate exception to the `<img>` rule under *Images*. Every pill in the list and
+every tag on the cards opens with an icon; the Methods pictograms, the one for "numerical methods"
+and the five card-tag pictograms are where a picture is made up rather than found, and each draws
+the idea, never a product. The pill itself is `.tool-list` in
+`style.css`, wrapping inside `.skill-list`; `.tags` on the cards is the same
 pill a step smaller (0.78 rem against 0.85 rem, the icon 16 px against 18 px, the pull into the left
 padding the same 0.25 rem). Note for the outside `check_site.py`: these `src`s sit under
 `assets/icons/`, not `assets/images/`, and carry an empty `alt` on purpose - the checker needs to
 allow both.
+
+From 720 px up `.skill-list` is two columns of rows, and each column is a stack of its own: two
+`<dl class="skill-col">` side by side - CAD, Programming and Languages on the left, FEA and
+simulation and Methods on the right - instead of one grid where the rows of the left and the right
+share a height. A shared row takes the height of its taller member, and the six Methods pills on the
+right were stretching the Programming row until the gap under it, before Languages, was several
+times the one between CAD and Programming. As two stacks every gap is the same 1rem. The rows are
+therefore written column by column in the HTML; below 720 px the two `<dl>`s dissolve
+(`display: contents`) so their rows become items of the one flex column again, and `order` in
+`style.css` puts them back in the reading order of the list: CAD, FEA and simulation, Programming,
+Methods, Languages.
 
 ## Enabling the CV download
 
