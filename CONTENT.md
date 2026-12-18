@@ -60,8 +60,9 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       frequency-response peak leaning right for non-linear vibration and harmonic balance, Earth,
       Mars and the transfer arc for space trajectory optimisation, three stacked plies for composite
       materials, a pulse trace for structural health monitoring and an Ashby chart for material
-      selection. The CAD, FEA, Programming and Methods rows are one pill per entry, so "numerical
-      methods" is a pill without an icon - no skill was added or dropped, and Languages is unchanged.
+      selection. "numerical methods" in the Programming row is not a tool either and had been left
+      as a pill with no icon; it now has one in the same style, a navy integral sign, so every pill
+      in the list opens with an icon - no skill was added or dropped, and Languages is unchanged.
       Icons8 (a footer credit link on every page, and its CATIA file is Dassault's "DS" mark anyway),
       a Pinterest re-upload of Dassault artwork, the Google-thumbnail and blog copies of the other
       marks (all JPEGs on white, and four of the six are wordmarks that would be 4 px letters at

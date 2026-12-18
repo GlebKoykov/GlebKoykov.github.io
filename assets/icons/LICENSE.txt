@@ -4,9 +4,10 @@ Tool icons - sources and licences
 The Technical skills section of the homepage (index.html) shows one 24x24 SVG
 in front of each name in the CAD, FEA, Programming and Methods rows. Five of
 them reproduce a vendor mark from a free, open-source icon set; three redraw
-the shape of a mark; six are pictograms drawn for this site for the Methods
-row, which is not tools but ideas; the other six are badges drawn for this
-site.
+the shape of a mark; seven are pictograms drawn for this site - six for the
+Methods row, which is not tools but ideas, and one for "numerical methods" in
+the Programming row, the one skill there that is not a tool; the other six are
+badges drawn for this site.
 
 Reproduced marks (MIT)
 ----------------------
@@ -61,18 +62,20 @@ only the shape reads. No pixel of the reference pictures is used:
               inside the right edge, the lines a duller gold than the core (the
               glass cube it sits in is left out)
 
-Own pictograms for the Methods row
-----------------------------------
+Own pictograms: the Methods row and numerical methods
+-----------------------------------------------------
 
 The Methods row of the skills list names ideas, not products - structural
 dynamics, non-linear vibration and harmonic balance, space trajectory
 optimisation, composite materials, structural health monitoring, material
-selection - so there is no mark to reproduce and no set to take one from. Each
-icon is a pictogram invented for this site in build_icons.py (the METHODS
-table): the one picture an engineer would draw on the whiteboard for the idea,
-on the same 24 unit grid, in the site's own colours (accent navy #0F4C81,
-steel blue #4A7CD0, amber #E8A317, grey #8A94A3). None of them copies a
-product logo or a third-party icon, and none of them is a trademark of anyone.
+selection - so there is no mark to reproduce and no set to take one from, and
+the same goes for "numerical methods", the one skill in the Programming row
+that is not a tool. Each icon is a pictogram invented for this site in
+build_icons.py (the PICTOGRAMS table): the one picture an engineer would draw
+on the whiteboard for the idea, on the same 24 unit grid, in the site's own
+colours (accent navy #0F4C81, steel blue #4A7CD0, amber #E8A317, grey
+#8A94A3). None of them copies a product logo or a third-party icon, and none
+of them is a trademark of anyone.
 
   vibration.svg   Structural dynamics - a beam in its second mode, one full
                   wave pinned on two grey supports
@@ -86,6 +89,9 @@ product logo or a third-party icon, and none of them is a trademark of anyone.
   monitoring.svg  Structural health monitoring - a pulse trace
   ashby.svg       Material selection (Granta EduPack) - an Ashby chart: grey
                   axes and a diagonal chain of property bubbles
+  numerics.svg    Numerical methods (Programming row) - an integral sign, in
+                  the site's navy: the quadrature the subject opens with, and
+                  the one glyph that still reads at 18 px
 
 Own letter badges
 -----------------
