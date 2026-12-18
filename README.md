@@ -257,21 +257,28 @@ and Programming rows are a `<ul class="tool-list">` of pills, one per tool, each
 its icon at 18 px. Methods and Languages stay prose - they are not tools.
 
 Five of the fourteen are real vendor marks: Python, NumPy, MATLAB and Ansys come from Devicon (MIT)
-and the Autodesk Inventor badge is cropped out of theSVG's lockup (MIT). Nine tools have no
-licence-clean square icon anywhere - theSVG's Ansys and COMSOL files are wordmarks that are
-unreadable at 18 px and its CATIA file is white on transparent; SolidWorks, NX, Ansys SpaceClaim,
-Abaqus, Femap, Nastran/Patran and PyAnsys exist in none of the free sets - so those are letter
-badges drawn for this site: a rounded square in a brand-family colour with the two initials in white.
-`assets/icons/LICENSE.txt` records the source and licence of every file, keeps the two MIT notices
-and says what the sets themselves say: the licence covers the artwork, the names and logos stay
-their owners' trademarks, used here only to name the tool in a list of tools.
+and the Autodesk Inventor badge is cropped out of theSVG's lockup (MIT). Three are the shape of a
+mark redrawn by hand on the 24 unit grid after pictures the owner supplied, with no pixel of the
+pictures used: Siemens NX's red and grey star, Femap's magenta triangle with its grey facet, and
+COMSOL's blue cylinder with the yellow field lines (the glass cube it sits in is left out - it is an
+outline that would be gone at 18 px). The last six have neither a licence-clean square icon nor a
+shape that reads at 18 px - theSVG's Ansys file is a wordmark, and SolidWorks, CATIA, Ansys
+SpaceClaim, Abaqus and PyAnsys exist in none of the free sets - so five of those are letter badges
+drawn for this site, a rounded square in a brand-family colour with the two initials in white, and
+Nastran/Patran is the same badge on one tile split "N | P" (its reference picture is two red tiles
+reading "Na" and "Pa", no symbol, and two 4 px letters would not read). `assets/icons/LICENSE.txt`
+records the source and licence of every file, keeps the two MIT notices and says what the sets
+themselves say: the licence covers the artwork, the names and logos stay their owners' trademarks,
+used here only to name the tool in a list of tools.
 
 `_ghub_ignore_my_pdfs/icons/build_icons.py` (scratch, gitignored, beside `figures/tools/thumbs.py`)
 rebuilds the whole folder: it downloads the Devicon and theSVG files into `icons/raw/`, rescales the
-128 viewBoxes into 24x24, crops the Inventor badge out of the lockup and draws the nine badges, and
-it asserts that each badge colour leaves white text at 4.5:1 or better. The scratch `sheet.py` lays
-all fourteen out at 96 px and at 18 px for eyeballing, and `shots.py` serves the site, checks that
-every icon returns 200 and parses as XML, and screenshots the skills section at 1280 px and 390 px.
+128 viewBoxes into 24x24, crops the Inventor badge out of the lockup, and writes the three hand
+drawings (`SYMBOLS`), the tiled Nastran badge (`TILED`) and the five letter badges (`BADGES`). It
+asserts that each badge colour leaves white text at 4.5:1 or better. The scratch `sheet.py` lays
+all fourteen out at 96 px and at 18 px for eyeballing (`zoom_pills.py` blows the 18 px pills up 6x),
+and `shots.py` serves the site, checks that every icon returns 200 and parses as XML, and screenshots
+the skills section at 1280 px and 390 px.
 
 Every icon is one self-contained file: a 24x24 square viewBox, `width`/`height="24"`, colour baked
 into the fills, no `<title>`, nothing external. The page asks for 18 px and writes the name next to

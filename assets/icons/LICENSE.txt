@@ -3,7 +3,8 @@ Tool icons - sources and licences
 
 The Technical skills section of the homepage (index.html) shows one 24x24 SVG
 in front of each tool name. Five of them reproduce a vendor mark from a free,
-open-source icon set; the other nine are letter badges drawn for this site.
+open-source icon set; three redraw the shape of a mark; the other six are
+badges drawn for this site.
 
 Reproduced marks (MIT)
 ----------------------
@@ -41,18 +42,37 @@ are kept here, as the licence asks:
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
 
+Own drawings of the marks
+-------------------------
+
+Three tools have a recognisable shape but no licence-clean square icon
+anywhere. The portfolio's owner supplied a picture of each mark; the shape was
+then redrawn by hand, by eye, on the 24 unit grid in
+_ghub_ignore_my_pdfs/icons/build_icons.py, and the wordmark dropped - at 18 px
+only the shape reads. No pixel of the reference pictures is used:
+
+  nx.svg      Siemens NX - the red and grey faceted star
+  femap.svg   Femap - the magenta triangle and the grey facet behind it
+  comsol.svg  COMSOL Multiphysics - the blue cylinder with the yellow core and
+              three field lines (the glass cube it sits in is left out)
+
 Own letter badges
 -----------------
 
-Nine tools have no licence-clean square icon anywhere (theSVG's Ansys, COMSOL
-and CATIA files are wordmarks that are unreadable at 18 px, and nothing else
-free exists for them). For those the icon is a rounded square in a
-brand-family colour with the two initials in white, drawn for this site by
-_ghub_ignore_my_pdfs/icons/build_icons.py:
+The remaining tools have no licence-clean square icon and no shape that reads
+at 18 px (theSVG's Ansys file is a wordmark, and nothing else free exists for
+them). For those the icon is a rounded square in a brand-family colour with two
+white initials, drawn for this site by build_icons.py:
 
-  solidworks.svg (SW)  catia.svg (CT)  nx.svg (NX)  spaceclaim.svg (SC)
-  comsol.svg (CM)      abaqus.svg (AB)  femap.svg (FM)  nastran.svg (NA)
+  solidworks.svg (SW)  catia.svg (CT)  spaceclaim.svg (SC)  abaqus.svg (AB)
   pyansys.svg (PA)
+
+Nastran/Patran's reference picture is two red-framed tiles reading "Na" and
+"Pa" - two letters, no symbol - and at 18 px two of those letters would be 4 px
+tall. It becomes the same badge idea on one tile: a crimson square split down
+the middle, "N | P":
+
+  nastran.svg (N | P)
 
 Trademarks
 ----------

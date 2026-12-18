@@ -47,16 +47,20 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       birth `1999-12-23` in the row's `data-age`, whole years, so the number steps on the birthday
       itself and nothing has to be edited by hand next December. The `26` written in `index.html`
       is the fallback for a reader with JS off - bump it there only if you care about that case.
-- [x] **Skill icons** - the Technical skills list now shows a 24 px SVG in front of each tool name,
+- [x] **Skill icons** - the Technical skills list shows a 24 px SVG in front of each tool name,
       drawn at 18 px inside a pill: real marks for Autodesk Inventor, Ansys, MATLAB, Python and NumPy
       from the MIT-licensed theSVG and Devicon sets (sources and notices in
-      `assets/icons/LICENSE.txt`), and home-made two-letter badges for SolidWorks, CATIA, NX, Ansys
-      SpaceClaim, COMSOL, Abaqus, Femap, Nastran/Patran and PyAnsys, which have no licence-clean
-      square icon anywhere. The CAD, FEA and Programming rows became one pill per tool, so
-      "Python (PyAnsys, NumPy)" reads as separate Python, PyAnsys and NumPy pills and "numerical
-      methods" is a pill without an icon - no skill was added or dropped, and Methods and Languages
-      are unchanged. Icons8 (a footer credit link on every page) and a Pinterest re-upload of
-      Dassault artwork were considered and rejected; the badge colours are recorded in
+      `assets/icons/LICENSE.txt`); the shape of the mark, hand-drawn on the 24 unit grid after the
+      pictures you sent, for Siemens NX, Femap and COMSOL (wordmarks dropped, the glass cube round
+      COMSOL's cylinder left out); and badges for the rest - SolidWorks, CATIA, Ansys SpaceClaim,
+      Abaqus and PyAnsys as a two-letter rounded square, Nastran/Patran as one crimson tile split
+      "N | P", since your picture of it is two red tiles reading "Na" and "Pa" with no symbol. The
+      CAD, FEA and Programming rows are one pill per tool, so "numerical methods" is a pill without
+      an icon - no skill was added or dropped, and Methods and Languages are unchanged. Icons8 (a
+      footer credit link on every page, and its CATIA file is Dassault's "DS" mark anyway), a
+      Pinterest re-upload of Dassault artwork, the Google-thumbnail and blog copies of the other
+      marks (all JPEGs on white, and four of the six are wordmarks that would be 4 px letters at
+      18 px) were considered and rejected; the colours and geometry are recorded in
       `build_icons.py`, should you want a different one.
 - [ ] **About wording** - the About section was rewritten from the *About* block on your LinkedIn
       profile, so it now speaks about the work in general - the walk from concept to CAD to FEA,
