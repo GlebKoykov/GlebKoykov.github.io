@@ -33,8 +33,12 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       their sources: the bachelor's thesis, the electric-propulsion project, the smart-materials
       report, the SMA deployment report (57 pages) and, for Solar System, the repository itself.
 - [ ] **SMA deployment is a two-author project** - the report cover lists Manaf Abualghanam and Gleb
-      Koykov under Prof. Mohammad Ichcou. The Role line names the co-author; check that the five
-      *My contribution* bullets read as your own share of the work rather than the pair's.
+      Koykov under Prof. Mohammad Ichcou. The abstract names the co-author, linked to his LinkedIn
+      profile (`https://www.linkedin.com/in/manafabualghanam/`), and links the published report on
+      DUMAS (`https://dumas.ccsd.cnrs.fr/dumas-05050156`); the Role line also names the co-author, and
+      the closing note now says the page summarises the published report instead of offering it on
+      request. Check that the five *My contribution* bullets read as your own share of the work
+      rather than the pair's.
 - [x] **Portrait** - the homepage intro now opens with your photo on the left, in the same section
       as the headline, lede, paragraph and links, centred on the height of that intro, with the
       facts (address, age, email, phone, mobility) directly under the photo in its column and the
