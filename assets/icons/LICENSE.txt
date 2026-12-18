@@ -54,7 +54,10 @@ only the shape reads. No pixel of the reference pictures is used:
   nx.svg      Siemens NX - the red and grey faceted star
   femap.svg   Femap - the magenta triangle and the grey facet behind it
   comsol.svg  COMSOL Multiphysics - the blue cylinder with the yellow core and
-              three field lines (the glass cube it sits in is left out)
+              three field lines: shaded light at the top to dark at the bottom,
+              the near end face ringed in pale blue and the far rim an arc
+              inside the right edge, the lines a duller gold than the core (the
+              glass cube it sits in is left out)
 
 Own letter badges
 -----------------
