@@ -140,6 +140,35 @@ and `Portfolio 1.docx`. Items marked **TODO** still need a decision or a file fr
       `build_icons.py` lost its entry, and the counts in `LICENSE.txt` and `README.md` went from 34
       to 33 files (nine badges to eight, six tool badges to five). The skills list still has the
       same twenty-four pills, twenty-three of them with a file of their own.
+- [x] **Courses under the degrees** - on 18 Dec. 2026 the three university entries of the
+      Experience and education timeline dropped their one-line summary and now read
+      `Place. Courses: ...` with the five courses closest to that university and program, taken
+      from `_ghub_ignore_my_pdfs/Gleb KOYKOV all transcripts.pdf` (which stays gitignored). The
+      place and the other three timeline entries are untouched; both theses are still described
+      on their project cards, which the timeline never repeated.
+      - École Centrale de Lyon, MSc Aeronautics and Space, parcours Aerostructures: from the ECTS
+        summaries on pages 1-2 - `ELC_A06` rotor dynamics in mechanical engineering, `MOD_08_1`
+        fluid-structure interactions, `MOD_09_2` mechanics of composite materials and structures,
+        `MOS_01_4` active control of noise and vibration (those four are in French on the
+        transcript) and `S1_SCC_4` numerical simulations for solid and fluid mechanics, already
+        written in English there.
+      - Bauman Moscow State Technical University, MSc Rocket complexes and cosmonautics
+        (2021-2023): from the course table on page 16 and its notarised English translation on
+        pages 20-23 - spacecraft propulsion systems (term paper of the same name), design of
+        spacecraft elements using composite materials (term project of the same name),
+        optimisation of composite structures in rocket systems, dynamics of unfolding large-size
+        space structures and design of transportation space systems.
+      - Bauman Moscow State Technical University, BSc (2017-2021): from the course table on
+        pages 3-5 and its notarised English translation on pages 8-11 - fundamentals of spacecraft
+        design and spacecraft design and modelling (both with a term paper), dynamics of
+        spacecraft, structural mechanics of spacecraft and software packages for structural
+        analysis.
+      The two Bauman entries follow the notarised translation, with the site's British spelling
+      (`optimisation`, `modelling`); two calques were put into English - "construction mechanics
+      of spacecraft" (`Строительная механика космических аппаратов`) and "software complexes for
+      calculating structures" (`Программные комплексы расчета конструкций`). Every course named
+      is listed on the transcript with a passing grade. No markup or style changed: the courses
+      sit in the same `.timeline p` note as the place, so the stylesheet stamp stands.
 
 ## TODO before publishing
 
